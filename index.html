@@ -151,7 +151,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
 </head>
 <body>
 <div class="wrap">
-  <header><h1>KETA</h1><span class="demo">גרסת הדגמה</span></header>
+  <header><h1>KETA</h1><span class="demo"></span></header>
   <nav class="rail" id="rail" aria-label="שלבים"></nav>
   <main id="main"></main>
 </div>
@@ -396,7 +396,7 @@ $("main").addEventListener("change",e=>{ const t=e.target;
   else if(t.id==="ok1"||t.id==="ok2"){ S[t.id]=t.checked; render(); } else if(t.id==="boothLead"){ S.boothLead=t.checked; } });
 $("rail").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&!S.sent){ S.step=+b.dataset.go; err=""; render(); } });
 $("back").onclick=()=>{ S.step=Math.max(0,S.step-1); err=""; render(); scrollTo(0,0); };
-const ORDER_ENDPOINT="";   // the web-app address of the events sheet script; empty = demo, nothing is sent
+const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwChNxCTsP5VY8h49w_1n83_hSrmYgAkScK9FjJirBesWzrS_4wXxASEZ_su9VkbiuX/exec";   // the web-app address of the events sheet script; empty = demo, nothing is sent
 function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null?"":CH[id].name;
   return {v:1, type:S.type, lang:S.lang, display:fullName(), heName:(S.lang==="he"?fullName():S.heName).trim(), date:S.date, hall:S.hall.trim(), phone:S.phone.trim(),
     src:S.src, srcName:S.srcName.trim(), pack:PACK.map(x=>x[0]).filter(has), extra:EXTRA.filter(x=>S.extra[x[0]]).map(x=>x[1]),
