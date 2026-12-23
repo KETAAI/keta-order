@@ -180,7 +180,7 @@ function catsOf(target){ if(target==="after") return ["after"]; if(target.starts
 const NOT_IN={floor:["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","מלך האריות","בית המקדש","ברסלב"],after:["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","מלך האריות","ברסלב","LION"]};  // removed from a section by Avi
 function listFor(target){ const k=catsOf(target), ex=NOT_IN[target]||[]; return (k?CH.filter(c=>k.some(x=>hasCat(c,x))):CH).filter(c=>!ex.includes(c.name)); }
 function demoOf(c,target){ const k=catsOf(target)||[]; for(const x of k){ const id=(YT[c.name]||{})[x]; if(id) return id; } return null; }
-const DJS=["DJ לדוגמה 1","DJ לדוגמה 2","DJ לדוגמה 3"], ARTISTS=["אייל גולן", "עומר אדם", "ליאור נרקיס", "עדן בן זקן", "עדן חסון", "אושר כהן", "משה פרץ", "דודו אהרון", "שרית חדד", "איתי לוי", "פאר טסי", "קובי פרץ", "נסרין קדרי", "סטטיק", "בן אל תבורי", "נועה קירל", "אנה זק", "אודיה", "אגם בוחבוט", "ששון איפרם שאולוב", "חנן בן ארי", "ישי ריבו", "עידן רייכל", "מרגי", "שחר סאול", "טונה", "רביד פלוטניק", "נונו", "יסמין מועלם", "אליעד"];
+const DJS=["ADAM SELLOUK", "ADAM TEN", "ADELLA", "ADIR LAKTIVI", "ADIROS", "AHRCO", "ALICHO", "ALON HALPERIN", "ALONA APOLLONOVA", "AMIAD", "AMIR UDAI", "AMIT ELDAD", "AMIT ELIMELECH", "AMITE MUSIC", "ANTYA", "ASHER HELENA", "ASKYOURSELF", "ASLN", "ASTRAL PROJECTION", "ATALLAH KHOURY", "AVI PAKADO", "AVISHAI", "AVIV BENS - AVIV BEN SAADON", "AVIV HORESH", "BAGO", "BEN AVIV", "BEN BIBAS", "BEN GUTER", "BEN HENSON", "BEN MIREL", "BEN ZUR", "BENDA", "BENNY GAZIT", "BENNY GLAV", "BPM", "COEN", "CROCOLOKO", "DALI", "DANI & SHATS", "DANI AMORE", "DANIEL ASSOR", "DANIEL GUETTA", "DANIEL MALKI", "DANNILO", "DARCO", "DAVID ISRAELI", "DEAN MIROSHNIKOV", "DIN ADAR", "DIN GAFNI", "DINO", "DJ ALEX NYC", "ECHONOMIST", "EDEN BEN SIMON", "EFRAT NAAMAN", "EHOD SABAN", "EILAI MALKA", "ELBO", "ELDAR SHAHAR", "ELI & DANI", "ELI KADUSI", "ELI SAMUEL", "ELI ZUR & BAREL ZUR", "ELIOR ELIMELECH", "ELIRAN AZRAN", "ELIRAN MALKA", "ELKANA MARZIANO", "ELON MATANA", "EMMA EL SHIR", "ERAN KOSASHVILI", "ERAN SAYAG", "EREZ JERBI", "EREZ MALKI", "EREZ SHITRIT", "EVE HAKMON", "EYAL DAVID", "FREDI", "GAL SHIRAZI", "GAVRIEL", "GENISH", "GOLAN MALKA", "GOLDBAUM", "GOLIS & AHRCO", "GOZLAN", "HOCUS POCUS", "IDAN PEREZ", "IDO NIV", "ILAY SIDI", "IMRI BEN SADON", "IMRU", "INGADOS", "ITAY GALO", "ITAYGA", "ITZIK GOODADY", "JACOB", "JEDRI", "JENIA TARSOL", "JONI-V", "JOS & ELI", "JUV", "KANIZO", "KFIR SHELI", "KFIR ZNATI", "KINO TODO", "KOBI COHEN", "KOBI DOR", "KOBI MALKA", "KOBI SHALTIEL", "KOSTA", "KUPIDOX", "LADY L LUDA", "LIAD MORI", "LIAV", "LIAV DHAN", "LIAV YEHUDA", "LIEL HACMON", "LIOR COHEN", "LIOR EDRI", "LIOR ZEEVI", "LIRAZ SIMAN TOV", "LIRIX", "LIRON", "LIRON HADAD", "LUNO", "M2", "MANOR", "MAOR BUZAGLO", "MAOR EDRI", "MARCELA & SISI", "MARCO & POLO", "MARIKO", "MATAN AMAR", "MATAN NUNA", "ME EL", "MIA", "MIKEL M", "MISHEL", "MITA GAMI", "MIYARA", "MOGLI", "MONAR", "MONRO", "MOR AVRAHAMI", "MORAN NAGAR", "MORRIS & NATALIE WAMBA", "MOSHE", "MOSHE B", "MOSHE BUSKILA", "MOSHE KADOSH", "MOSHICO PLOTKE", "MOSHIK AFIA", "MOSHIKO MOR", "MOSHIKO STERN", "NATALIE WAMBA", "NATI BITON", "NEVOS", "NIR ROZENBERG", "NISIM KADOSH", "NITZAN MEIRI", "NIV EDRI", "NIV YEFET", "NONO - NOAH OAHYON", "NOYA CHEKORAL", "ODED EL", "ODIN BUSKILA", "OFEK BEN OR", "OFEK GOZLAN", "OFEK OHAYON", "OFEK YOM TOV", "OFIR AFUTA", "OMER KAHALON", "OMER PASHAREL", "OMNIA", "OMRI HAIM", "OMRI MORDECHAI", "OMRI ZELIG", "OR ASHKENAZI", "OR AYANO", "OR BARUCH", "OR MEIR", "OR PILO", "OREL EDRI", "OREN TURGEMAN", "ORIN ZION", "OZ COHEN", "PANDA", "PUMPUI MUSIC", "RAN ZIV", "RANDOREE", "RANYO", "RAZ BANJO", "RAZ SIMON", "RAZ SISSO", "RAZ YOSEF", "REBRN", "REGEV HOD", "RINAT BAR", "ROEY BRACHA", "ROI ARIS", "RON EDRI", "RONEN LAVI", "RONIUS", "ROY SHRIKI", "ROYA", "SAGI ABITBUL", "SAGI MEMI", "SAGI YAKOBI", "SAHAR SAX", "SAIMON MICHAELI", "SHAGGY", "SHAHAR BAR", "SHALOS", "SHAMA", "SHARON AMOR", "SHARON GAL - MONRO", "SHAY DAHAN", "SHIBER", "SHLOMI ATIYA", "SHLOMI ILOK", "SHLOMI SHREM", "SKAZI ASHER SWISSA", "SOUND 77", "SPACHO&LAMOR", "STANGA", "STEVE LEVI", "TAL DADON", "TAL SUISSA", "TAMIX", "TAYO", "TOMER ELIMELECH", "TURG", "UDI SHIMSHI", "URI BARZILAY", "VA MO LA", "VOX", "VOYAGE & DUSTY", "X-NOIZE", "YAGEL SOFER", "YAKIR GANON", "YAKIR MAG", "YAM GOLD", "YANIV PREISS", "YARON & BAR LUGASI", "YEONATAN RAHAMIM", "YINON ZALMAN", "YOCHAI EDRI", "YON", "YONI BARON", "YOSSI GUETTA", "YUVAL LOG", "YUVAL TAL", "ZAROS", "ZIRK"], ARTISTS=["אייל גולן", "עומר אדם", "ליאור נרקיס", "עדן בן זקן", "עדן חסון", "אושר כהן", "משה פרץ", "דודו אהרון", "שרית חדד", "איתי לוי", "פאר טסי", "קובי פרץ", "נסרין קדרי", "סטטיק", "בן אל תבורי", "נועה קירל", "אנה זק", "אודיה", "אגם בוחבוט", "ששון איפרם שאולוב", "חנן בן ארי", "ישי ריבו", "עידן רייכל", "מרגי", "שחר סאול", "טונה", "רביד פלוטניק", "נונו", "יסמין מועלם", "אליעד"];
 const PACK=[["entrance","פתיח כניסה"],["floor","פתיח רחבת ריקודים"],["after","פתיח אפטר"],["artist","הצגת אמן אורח"],["logo","עיצוב לוגו"]];
 const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops20","לופים וויזואלים 20 דקות"],["loops55","לופים וויזואלים 55 דקות"],["vj","VJ במהלך כל הערב"]];
 const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
@@ -295,9 +295,8 @@ function render(){
     <div class="cards">${[1,2,3,4,5,6].map(i=>`<div class="soon"><span>סגנון ${i}<br>בקרוב</span></div>`).join("")}</div></div>`;
   } else if(key==="after"){
     h=`<h2>פתיח אפטר</h2><p class="lead">כאן הרחבה נדלקת. ניתן לבחור דמות אחת בלבד, והיא תכריז על שני שמות: שלכם ושל הדי-ג'יי.</p>
-    <div class="grid2"><label class="f">שם הדי-ג'יי באפטר${selectHTML("afterDj",DJS,S.after.dj,"בחירה מהרשימה")}</label>
-    ${S.after.dj==="אחר"?`<label class="f">שם הדי-ג'יי באנגלית<input class="ltr" type="text" id="afterDjOther" value="${esc(S.after.djOther)}" autocomplete="off"></label>`:""}</div>
-    <p class="hint">די-ג'יי מהרשימה עולה עם הלוגו שלו. לא מצאתם אותו? בחרו "אחר" ונכתוב את השם.</p>
+    <div class="grid2"><label class="f">שם הדי-ג'יי באפטר, באנגלית<input class="ltr up" type="text" id="afterDj" list="djlist" value="${esc(S.after.dj)}" placeholder="DJ NAME" autocomplete="off"><datalist id="djlist">${DJS.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></label></div>
+    <p class="hint">התחילו לכתוב ובחרו מהרשימה. לא מצאתם אותו? פשוט כתבו את השם המלא באנגלית.</p>
     <div class="group"><h3>ומי מציגה את האפטר?</h3>${pickedHTML(S.after.ch)}${cardsHTML("after",S.after.ch)}</div>`;
   } else if(key==="artist"){
     h=`<h2>הצגת אמן אורח</h2><p class="lead">הפתעה על הבמה! לכל אמן בוחרים דמות אחת שתכריז עליו. לא מצאתם אותו ברשימה? בחרו "אחר" וכתבו את השם.</p>`+
@@ -316,7 +315,7 @@ function render(){
     if(has("std")) rows.push(["Save the Date","הסגנון ייבחר בהמשך"+(S.std.line.trim()?`<br>${esc(S.std.line)}`:"")]);
     if(has("entrance")) rows.push(["פתיח כניסה",th(S.entrance)]);
     if(has("floor")) rows.push(["פתיח רחבת ריקודים",th(S.floor)]);
-    if(has("after")) rows.push(["פתיח אפטר",`${th(S.after.ch)}<br><span dir="ltr">${esc(S.after.name||fullName())}</span> · ${esc(S.after.dj==="אחר"?S.after.djOther:S.after.dj)}`]);
+    if(has("after")) rows.push(["פתיח אפטר",`${th(S.after.ch)}<br><span dir="ltr">${esc(S.after.name||fullName())}</span> · ${esc(S.after.dj.trim().toUpperCase())}`]);
     if(has("artist")) S.artists.slice(0,S.artistCount).forEach((a,i)=>rows.push([`אמן אורח ${i+1}`,`${th(a.ch)}<br>${esc(a.name==="אחר"?a.other:a.name)}`]));
     if(has("logo")) rows.push(["לוגו",`<span class="th"><i>${logoSVG(S.logo)}</i><b>אפשרות ${S.logo+1} · רקע ${S.logoBg==="blue"?"כוכבים כחול":"כוכבים שחור"}</b></span>`]);
     const ex=EXTRA.filter(([k])=>S.extra[k]).map(x=>x[1]); if(ex.length) rows.push(["שירותים נוספים",ex.join(", ")]);
@@ -357,7 +356,7 @@ function validate(key){
   }
   if(key==="pack"&&!PACK.some(([k])=>S.pack[k])&&!EXTRA.some(([k])=>S.extra[k])) return "סמנו לפחות דבר אחד שסגרנו.";
   if((key==="entrance"||key==="floor")&&S[key]==null) return "עוד לא בחרתם דמות.";
-  if(key==="after"){ if(S.after.ch==null) return "עוד לא בחרתם דמות לאפטר."; if(!S.after.dj||(S.after.dj==="אחר"&&!S.after.djOther.trim())) return "מי הדי-ג'יי? חסר שם."; }
+  if(key==="after"){ if(S.after.ch==null) return "עוד לא בחרתם דמות לאפטר."; if(!S.after.dj.trim()) return "מי הדי-ג'יי? חסר שם."; if(/[^A-Za-z0-9 .&\-']/.test(S.after.dj)) return "את שם הדי-ג'יי כותבים באנגלית."; }
   if(key==="artist") for(let i=0;i<S.artistCount;i++){ const a=S.artists[i]; if(!a.name||(a.name==="אחר"&&!a.other.trim())) return `חסר שם לאמן ${i+1}.`; if(a.ch==null) return `עוד לא בחרתם דמות לאמן ${i+1}.`; }
   if(key==="logo"&&S.logo==null) return "עוד לא בחרתם לוגו.";
   return "";
@@ -393,11 +392,11 @@ $("main").addEventListener("click",e=>{
   else if(b.dataset.logobg){ S.logoBg=b.dataset.logobg; } else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
   err=""; render();
 });
-const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,stdLine:v=>S.std.line=v,afterDjOther:v=>S.after.djOther=v};
+const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,afterDj:v=>S.after.dj=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,stdLine:v=>S.std.line=v,afterDjOther:v=>S.after.djOther=v};
 $("main").addEventListener("input",e=>{ const t=e.target;
   if(FIELDS[t.id]) FIELDS[t.id](t.value); else if(t.id.startsWith("artistOther")) S.artists[+t.id.slice(11)].other=t.value; });
 $("main").addEventListener("change",e=>{ const t=e.target;
-  if(t.id==="afterDj"){ S.after.dj=t.value; render(); } else if(/^artist\d$/.test(t.id)){ S.artists[+t.id.slice(6)].name=t.value; render(); }
+  if(t.id==="afterDj"){ S.after.dj=t.value; } else if(/^artist\d$/.test(t.id)){ S.artists[+t.id.slice(6)].name=t.value; render(); }
   else if(t.id==="ok1"||t.id==="ok2"){ S[t.id]=t.checked; render(); } else if(t.id==="boothLead"){ S.boothLead=t.checked; } });
 $("rail").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&!S.sent){ S.step=+b.dataset.go; err=""; render(); } });
 $("back").onclick=()=>{ S.step=Math.max(0,S.step-1); err=""; render(); scrollTo(0,0); };
@@ -406,7 +405,7 @@ function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null
   return {v:1, type:S.type, lang:S.lang, display:fullName(), heName:(S.lang==="he"?fullName():S.heName).trim(), date:S.date, hall:S.hall.trim(), phone:S.phone.trim(),
     src:S.src, srcName:S.srcName.trim(), pack:PACK.map(x=>x[0]).filter(has), extra:EXTRA.filter(x=>S.extra[x[0]]).map(x=>x[1]),
     entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
-    after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj==="אחר"?S.after.djOther.trim():S.after.dj}:null,
+    after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj.trim().toUpperCase()}:null,
     artists:has("artist")?S.artists.slice(0,S.artistCount).map(a=>({ch:nm(a.ch), name:a.name==="אחר"?a.other.trim():a.name})):[],
     logo:has("logo")?(S.logo+1)+" · רקע "+(S.logoBg==="blue"?"כוכבים כחול":"כוכבים שחור"):null, std:has("std")?{line:S.std.line.trim()}:null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
 let sending=false;
