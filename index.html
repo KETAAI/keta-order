@@ -246,7 +246,7 @@ function logoSVG(i){
 /* ---------- rendering ---------- */
 function cardsHTML(target,sel){
   const L=listFor(target);
-  return `<div class="cards">${L.map(c=>`<button class="card ${sel===c.id?"on":""}" data-view="${c.id}" data-target="${target}"><img src="${c.img}" alt="" loading="lazy">${demoOf(c,target)?`<i class="play" aria-hidden="true">▶ סרטון</i>`:""}<span>${esc(c.name)}</span></button>`).join("")}</div>`;
+  return `<div class="cards">${L.map(c=>`<button class="card ${sel===c.id?"on":""}" data-view="${c.id}" data-target="${target}"><img src="${c.img}" alt="" loading="lazy">${demoOf(c,target)?`<i class="play" aria-hidden="true">▶ לצפייה</i>`:""}<span>${esc(c.name)}</span></button>`).join("")}</div>`;
 }
 function pickedHTML(id){ if(id==null) return `<p class="hint">לחצו על דמות כדי לראות אותה מקרוב ולצפות בסרטון הדוגמה שלה. מצאתם את האחת? בוחרים באותו מסך.</p>`;
   const c=CH[id]; return `<div class="picked"><img src="${c.img}" alt=""><div><span class="hint">זו הדמות שבחרנו</span><br><b>${esc(c.name)}</b></div></div>`; }
