@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KETA · בחירת פתיחים</title>
+<meta name="claude:search" content="Prototype of a Hebrew client order form for event opener videos. The client enters event details, marks what the package includes, picks an avatar character for each opener, builds a monogram logo live from the names, and confirms a final locked summary. Dark stage-style multi-step wizard with character cards and a full-screen viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@700;800;900&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Italiana&display=swap" rel="stylesheet">
+<style>
+/* layout: one centred column wizard, sticky step rail on top, sticky action bar at the bottom */
+:root{
+  --bg:#06070d; --surface:#0c1024cc; --raised:#131a3a; --line:#2c3a70;
+  --text:#ffffff; --muted:#b8c0da; --accent:#5b8cff; --accent-ink:#020a22; --cyan:#5b8cff; --ok:#5b8cff; --bad:#ff9a8a;
+  --display:"Rubik","Heebo",system-ui,sans-serif; --body:"Heebo",system-ui,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:#06070d linear-gradient(135deg,#15307f 0%,#0a0e22 30%,#07070b 58%,#3d1a10 100%) fixed;min-height:100%}
+html,body{margin:0}
+body{min-height:100vh;color:var(--text);font-family:var(--body);font-size:20px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 120px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:22px;letter-spacing:.08em;border:2px solid #fff;padding:4px 14px}
+.demo{font-size:13px;letter-spacing:.2em;color:var(--accent);background:none;border-radius:0;padding:2px 12px;font-weight:700}
+.rail{display:flex;gap:5px;margin-bottom:22px}
+.rail button{flex:1;height:16px;padding:0;border:0;font-size:0;background:linear-gradient(#ffffff26,#ffffff26) center/100% 2px no-repeat}
+.rail button.done{background-image:linear-gradient(#ffffff99,#ffffff99)}
+.rail button.on{background-image:linear-gradient(var(--accent),var(--accent))}
+.rail button:disabled{cursor:default}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.22em;margin-bottom:10px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--accent);opacity:.5}
+.step h2{font-size:44px;margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 30px;max-width:60ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:18px}
+input[type=text],input[type=tel],input[type=date],select{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:11px 12px;color:var(--text);font:inherit;width:100%}
+.ltr{direction:ltr;text-align:left}
+input.up{text-transform:uppercase}
+input.up::placeholder{text-transform:none}
+input::placeholder{color:#ffffff;opacity:.2;font-weight:400}
+.lang{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:15px;color:var(--muted)}
+.lang button{font:inherit;font-size:15px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--text);border-color:var(--accent);background:#10204f}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:10px 16px}
+.chip.on{border-color:var(--accent);background:#10204f;color:var(--accent);font-weight:700}
+.group{margin-top:40px}
+.group>h3{font-weight:700;font-size:22px;margin-bottom:16px}
+.hint{font-size:17px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.card{background:var(--surface);border:2px solid transparent;border-radius:0;padding:0;overflow:hidden;text-align:center;position:relative}
+.card img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover}
+.card span{display:block;padding:8px 6px 10px;font-size:15px;font-weight:700;letter-spacing:.14em}
+.card.on{border-color:var(--accent)}
+.card.on::after{content:"נבחר";position:absolute;top:8px;inset-inline-start:8px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;border-radius:0;padding:1px 10px}
+.card .play{position:absolute;top:8px;inset-inline-end:8px;border-radius:99px;background:#fff;color:#000;font-style:normal;font-weight:700;padding:2px 10px;font-size:13px}
+.soon{aspect-ratio:9/14;border:1px dashed #ffffff55;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:16px;background:#ffffff08}
+.picked{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:0;padding:10px;margin-bottom:14px}
+.picked img{width:54px;height:80px;object-fit:cover;border-radius:0}
+.picked b{font-size:18px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:16px;margin-bottom:16px}
+.row h3{font-size:22px;margin-bottom:12px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.logo{background:#000;border:2px solid var(--line);border-radius:0;padding:6px;aspect-ratio:1}
+.logo.on{border-color:var(--accent)}
+.logo svg,.stage svg{width:100%;height:100%;display:block}
+.stage{position:relative;border-radius:0;overflow:hidden;aspect-ratio:16/9;background:#000;margin-top:16px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.45);transform:scale(1.2)}
+.stage .lg{position:absolute;inset:8% 33.3%;}
+.stage .thirds{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,#fff3 33.2%,#fff3 33.4%,transparent 33.4%,transparent 66.6%,#fff3 66.6%,#fff3 66.8%,transparent 66.8%)}
+table.sum{width:100%;border-collapse:collapse}
+table.sum td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.sum td:first-child{color:var(--muted);width:38%}
+.offer{margin-top:28px;border:1px solid #ffffff55;padding:22px;background:linear-gradient(135deg,#15307f88,#07070b88 55%,#3d1a1088)}
+.offer .otop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.offer h3{font-size:36px;margin-bottom:8px}
+.offer p{margin:0;color:var(--text);max-width:42ch}
+.offer .pct{flex:none;text-align:left;color:var(--accent);font-family:var(--display);line-height:1}
+.offer .pct b{display:block;font-size:76px;font-weight:900;direction:ltr}
+.offer .pct span{display:block;font-size:22px;font-weight:800;margin-top:4px;color:#fff}
+.offer .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.offer figure{margin:0;border-bottom:2px solid var(--accent)}
+.offer figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.offer figcaption{padding:10px 0 8px}
+.offer figcaption b{display:block;font-family:var(--display);font-weight:800;font-size:22px}
+.offer figcaption i{font-style:normal;color:var(--accent);font-size:12px;letter-spacing:.25em;font-weight:700}
+.offer .acts{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.offer a.cta{text-decoration:none;display:inline-block;background:#fff;color:#000;font-weight:700;padding:14px 26px}
+.offer a.cta:hover{background:var(--accent);color:#fff}
+.offer label{display:flex;gap:8px;align-items:center;font-weight:500;font-size:18px}
+.offer label input{width:20px;height:20px;accent-color:var(--accent)}
+@media (max-width:560px){.offer .otop{flex-direction:column-reverse}.offer .pct b{font-size:60px}.offer h3{font-size:30px}.step h2{font-size:34px}}
+.th{display:inline-flex;align-items:center;gap:10px}
+.th img,.th i{width:40px;height:40px;border-radius:0;object-fit:cover;object-position:top;flex:none;border:1px solid var(--line);background:#000;display:block}
+.th i{width:72px;height:72px}
+.th i svg{width:100%;height:100%}
+.final{margin-top:52px}
+.final h3{font-size:32px;margin-bottom:6px}
+.final .lead{margin-bottom:14px}
+.confirm{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:0;padding:14px;margin-top:12px;font-weight:600}
+.confirm input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.warn{border-color:#8a4a2c;background:#1f100acc}
+.err{color:var(--bad);font-weight:700;min-height:1.5em;margin:10px 0 0}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#06070df2;border-top:1px solid var(--line);padding:12px 16px}
+.bar div{max-width:860px;margin:0 auto;display:flex;gap:10px;justify-content:space-between}
+.btn{border-radius:0;padding:12px 26px;border:1px solid var(--line);background:var(--surface);font-weight:700}
+.btn.main{background:#fff;color:#000;border-color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+#next{display:inline-flex;align-items:center;gap:10px}
+#next small{font-size:13px;font-weight:500;opacity:.6;letter-spacing:.06em}
+#next i{font-style:normal}
+@media (prefers-reduced-motion:no-preference){
+  .step.enter{animation:stepin .38s cubic-bezier(.2,.7,.2,1)}
+  .step.enter .eyebrow{animation:flash .9s ease-out}
+  @keyframes stepin{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+  @keyframes flash{from{color:#fff}to{color:var(--accent)}}
+}
+.viewer{position:fixed;inset:0;background:#05060cf7;display:none;flex-direction:column;z-index:5}
+.viewer.open{display:flex}
+.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.viewer .top b{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:.05em}
+.viewer .mid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+.viewer .screen{position:relative;height:100%;max-height:70vh;aspect-ratio:9/16;border-radius:0;overflow:hidden;background:#000}
+.viewer .screen img{width:100%;height:100%;object-fit:cover}
+.viewer .screen.wide{aspect-ratio:16/9;height:auto;width:min(100%,1100px);max-height:70vh}
+.viewer .screen iframe{width:100%;height:100%;border:0;display:block}
+.viewer .vid{position:absolute;inset:0;display:block;color:#fff;text-decoration:none}
+.viewer .vid img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer .vid .pbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:34px;padding-inline-start:6px;box-shadow:0 8px 30px #000a}
+.viewer .vid:hover .pbtn{background:var(--accent);color:#fff}
+.viewer .vid em{position:absolute;inset-inline:0;bottom:0;font-style:normal;font-weight:700;text-align:center;padding:30px 12px 14px;background:linear-gradient(transparent,#000d);font-size:18px}
+.viewer .watch{position:absolute;inset-inline:14px;bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#000;font-weight:700;text-decoration:none;padding:14px 12px;border-radius:6px;font-size:18px}
+.viewer .watch i{font-style:normal;font-size:14px}
+.viewer .watch:hover{background:var(--accent);color:#fff}
+#vcount{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums;margin-inline-start:auto;margin-inline-end:14px}
+.viewer .screen p{position:absolute;inset-inline:0;bottom:0;margin:0;padding:26px 12px 12px;background:linear-gradient(transparent,#000d);font-size:16px;text-align:center}
+.nav{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;flex:none}
+.viewer .bot{padding:14px 16px 22px;display:flex;justify-content:center}
+.sent{text-align:center;padding:60px 0}
+.sent h2{font-size:34px;color:var(--cyan);margin-bottom:10px}
+.btn,.chip,.offer a.cta{border-radius:6px}
+@media (prefers-reduced-motion:no-preference){.card,.chip,.logo{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>KETA</h1><span class="demo">גרסת הדגמה</span></header>
+  <nav class="rail" id="rail" aria-label="שלבים"></nav>
+  <main id="main"></main>
+</div>
+<div class="bar"><div><button class="btn" id="back">חזרה</button><button class="btn main" id="next">המשך</button></div></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="צפייה בדמות">
+  <div class="top"><b id="vname"></b><span id="vcount" dir="ltr"></span><button class="btn" id="vclose">סגירה</button></div>
+  <div class="mid">
+    <button class="nav" id="vprev" aria-label="הדמות הקודמת">›</button>
+    <div class="screen" id="vscreen"></div>
+    <button class="nav" id="vnext" aria-label="הדמות הבאה">‹</button>
+  </div>
+  <div class="bot"><button class="btn main" id="vpick">זו הדמות שלנו</button></div>
+</div>
+
+<script>
+const NAMES=["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","MELENA","SOLINA","RIHANA","LIZI","SEYFAN","ROSE","ZINA","JULLY","LORA","ZUMA","LION","BECHY","JESS","KIRA","EDNA","ELLA","ANGEL","ברסלב","מלך האריות","בית המקדש","CHIKITA","AMARA","TEKNA","ASTRA","AQUA","ZORO","ZEUS","KATALINA","KRISTY","VEGA","SIREN","TITAN","ZARA"];
+const CH=NAMES.map((n,i)=>({id:i,name:n,img:"img/c"+String(i).padStart(2,"0")+".jpg"}));
+const AV={"AMARA": "artist bat after wedding", "ASTRA": "after wedding", "ANGEL": "bat bar after wedding", "BECHY": "wedding", "CHIKITA": "artist after wedding", "EDNA": "artist bat bar after wedding", "ELLA": "bat bar after wedding", "JESS": "artist bat bar after wedding", "JULLY": "family artist bat bar after wedding", "LION": "bar wedding", "LIZI": "artist bar after", "LORA": "wedding after", "MELENA": "after", "SEYFAN": "artist bat bar after wedding", "SOLINA": "bar after wedding", "TEKNA": "artist bat bar after wedding", "TITAN": "bar after wedding", "VEGA": "artist bat bar after", "RIHANA": "artist after wedding", "ZEUS": "artist bar after wedding", "ZINA": "artist bar after wedding", "ZORO": "artist after wedding", "ZUMA": "artist after wedding", "מלך האריות": "wedding", "ברסלב": "wedding", "אדם וחוה": "wedding", "שורש נשמתך": "wedding", "אהבה שלא תלויה בדבר": "wedding"};   // which master openers exist per character (from the catalogue)
+const YT={"AMARA": {"after": "Q4rFMQpC4C4"}, "ANGEL": {"wedding": "Qg-Or-eAaP0", "after": "RhrwDXWFbuU"}, "AQUA": {"wedding": "TB0vdm-TjiQ", "bar": "t6ppcphtU48", "after": "pCzSB4cZEcs"}, "ASTRA": {"wedding": "XbP0CbZ014w", "after": "zzQMWiMBXmA"}, "BECHY": {"wedding": "-SVotyMnmTA"}, "JULLY": {"wedding": "6GL2OIai3BA", "after": "rTwqghtCHUM", "family": "V18R_ONA0nM"}, "KATALINA": {"bar": "KG1SxOn9zeI"}, "KIRA": {"bar": "OHm4zM6q_PA"}, "KRISTY": {"wedding": "B4H7s9PurtU"}, "LION": {"after": "o5RhDeOSFHY"}, "LIZI": {"after": "H6fvRkETQyk", "family": "y-M5dqIFXB8"}, "LORA": {"after": "1wsVY8SjSpQ", "wedding": "EohiqERiD2Q"}, "MELENA": {"wedding": "3eAoBXptdU0", "after": "Q5Fj_CqX--U"}, "RIHANA": {"artist": "m7Jb27t7Evw"}, "SEYFAN": {"wedding": "FVgecg4aH5A", "after": "1OJA-SfQa18"}, "SOLINA": {"wedding": "50RxiJ-w5ns", "after": "oit1v-Olz_g"}, "VEGA": {"after": "U18dh7sKvB0"}, "ZEUS": {"after": "RvObYa8exuM"}, "ZORO": {"after": "ByKrLpqK23Y"}, "ZUMA": {"after": "xtPsvNEWOv8"}, "מלך האריות": {"wedding": "oZ3l_OClTbk", "bar": "X6VtcFKmQL4"}, "ברסלב": {"wedding": "huKAKw280Gc"}, "אדם וחוה": {"wedding": "Zyy-pSn9O64"}, "שורש נשמתך": {"wedding": "Tl4FxP-8TaU"}, "אהבה שלא תלויה בדבר": {"wedding": "wPf6cCm4QKk"}, "בית המקדש": {"wedding": "1H_gHJnjsHE"}};   // demo video on YouTube per character and opener type
+const EMBED=true;   // true on the real site: the demo plays inside the page. This preview cannot embed other sites.
+const hasCat=(c,k)=>(AV[c.name]||"").split(" ").includes(k)||!!(YT[c.name]||{})[k];
+function catsOf(target){ if(target==="after") return ["after"]; if(target.startsWith("artist")) return ["artist"]; if(target==="floor"||target==="std") return null;
+  return S.type==="חתונה"?["wedding"]:S.type==="בר מצווה"?["bar"]:S.type==="בת מצווה"?["bat"]:["wedding","bar","bat"]; }
+const NOT_IN={after:["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","מלך האריות","ברסלב","LION"]};  // removed from a section by Avi
+function listFor(target){ const k=catsOf(target), ex=NOT_IN[target]||[]; return (k?CH.filter(c=>k.some(x=>hasCat(c,x))):CH).filter(c=>!ex.includes(c.name)); }
+function demoOf(c,target){ const k=catsOf(target)||[]; for(const x of k){ const id=(YT[c.name]||{})[x]; if(id) return id; } return null; }
+const DJS=["DJ לדוגמה 1","DJ לדוגמה 2","DJ לדוגמה 3"], ARTISTS=["אמן לדוגמה 1","אמן לדוגמה 2","אמן לדוגמה 3"];
+const PACK=[["entrance","פתיח כניסה"],["floor","פתיח רחבת ריקודים"],["after","פתיח אפטר"],["artist","הצגת אמן אורח"],["logo","עיצוב לוגו"]];
+const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops20","לופים וויזואלים 20 דקות"],["loops55","לופים וויזואלים 55 דקות"],["vj","VJ במהלך כל הערב"]];
+const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
+const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Save the Date","אחר"];
+
+let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",phone:"",pack:{},extra:{},
+  std:{ch:null,line:""},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
+  artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
+  logo:null,ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
+let err="", pickTarget=null, vIndex=0, lastKey="";
+const BOOTH_URL="https://linktr.ee/keta.ai"; // gallery link for the after-party booths, to be filled in
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isStd=()=>S.type==="Save the Date";
+const couple=()=>S.type==="חתונה"||isStd();
+const A=()=>(couple()?S.bride:S.single).trim().toUpperCase()||"NAME", B=()=>S.groom.trim().toUpperCase()||"NAME";
+const fullName=()=>couple()?`${A()} & ${B()}`:A();
+
+function steps(){
+  if(isStd()) return [["details","פרטי האירוע"],["std","Save the Date"],["summary","סיכום ואישור"]];
+  const s=[["details","פרטי האירוע"],["pack","החבילה שלנו"]];
+  for(const [k,l] of PACK) if(S.pack[k]) s.push([k,l]);
+  s.push(["summary","סיכום ואישור"]); return s;
+}
+
+/* ---------- live logo templates (rebuilt approximations) ---------- */
+function logoSVG(i){
+  const a=esc(A()), b=esc(B()), ia=a[0], ib=b[0], two=couple();
+  const d=S.date?S.date.split("-").reverse().join(" . "):"DD . MM . YYYY";
+  const names=two?`${a} &amp; ${b}`:a, W='fill="#fff"', L='stroke="#fff" fill="none"';
+  const mono=two?`${ia}<tspan dx="14" font-size="60" dy="-6">|</tspan><tspan dx="14" dy="6">${ib}</tspan>`:ia;
+  const T=[
+   `<defs><path id="c1" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/><path id="c2" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>
+    <text font-family="Cinzel" font-size="9" letter-spacing="3" ${W}><textPath href="#c1" startOffset="50%" text-anchor="middle">${names}</textPath></text>
+    <text font-family="Cinzel" font-size="8" letter-spacing="3" ${W}><textPath href="#c2" startOffset="50%" text-anchor="middle">${d}</textPath></text>
+    <text x="100" y="118" text-anchor="middle" font-family="Cormorant Garamond" font-size="56" ${W}>${mono}</text>`,
+   `<line x1="24" y1="78" x2="80" y2="78" ${L}/><line x1="120" y1="78" x2="176" y2="78" ${L}/><circle cx="95" cy="78" r="6" ${L}/><circle cx="105" cy="78" r="6" ${L}/>
+    <text x="100" y="108" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="15" letter-spacing="1.5" ${W} ${names.length>16?'textLength="150" lengthAdjust="spacingAndGlyphs"':""}>${names}</text>
+    <line x1="24" y1="126" x2="60" y2="126" ${L}/><line x1="140" y1="126" x2="176" y2="126" ${L}/>
+    <text x="100" y="130" text-anchor="middle" font-family="Cinzel" font-size="9" letter-spacing="4" ${W}>${S.type==="חתונה"?"WEDDING":"CELEBRATION"}</text>`,
+   `<path d="M52,44 h96 v62 q0,40 -48,58 q-48,-18 -48,-58 z" ${L} stroke-width="1.5"/><path d="M60,52 h80 v54 q0,33 -40,48 q-40,-15 -40,-48 z" ${L} stroke-width=".6"/>
+    <text x="100" y="86" text-anchor="middle" font-family="Cinzel" font-size="12" letter-spacing="2" ${W}>${a}</text>
+    ${two?`<text x="100" y="104" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" ${W}>&amp;</text><text x="100" y="122" text-anchor="middle" font-family="Cinzel" font-size="12" letter-spacing="2" ${W}>${b}</text>`:""}`,
+   `<text x="100" y="62" text-anchor="middle" font-family="Great Vibes" font-size="15" ${W}>${S.type==="חתונה"?"The Wedding":"The Celebration"}</text>
+    <text x="${two?88:100}" y="124" text-anchor="middle" font-family="Italiana" font-size="68" ${W}>${ia}</text>${two?`<text x="114" y="132" text-anchor="middle" font-family="Italiana" font-size="68" ${W} opacity=".85">${ib}</text>`:""}
+    <text x="100" y="158" text-anchor="middle" font-family="Cinzel" font-size="10" letter-spacing="3" ${W}>${names}</text>`,
+   `<rect x="62" y="30" width="76" height="104" rx="6" ${L}/><rect x="56" y="24" width="88" height="116" rx="10" ${L} stroke-width=".5" stroke-dasharray="2 3"/>
+    <text x="100" y="${two?78:98}" text-anchor="middle" font-family="Cormorant Garamond" font-size="44" ${W}>${ia}</text>${two?`<text x="100" y="120" text-anchor="middle" font-family="Cormorant Garamond" font-size="44" ${W}>${ib}</text>`:""}
+    <text x="100" y="164" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="12" letter-spacing="1" ${W}>${names}</text>`,
+   `<rect x="68" y="26" width="64" height="100" rx="32" ${L} stroke-width="1.4"/><rect x="74" y="32" width="52" height="88" rx="26" ${L} stroke-width=".5"/>
+    <text x="100" y="${two?70:90}" text-anchor="middle" font-family="Italiana" font-size="30" ${W}>${ia}</text>${two?`<line x1="88" y1="78" x2="112" y2="78" ${L} stroke-width=".7"/><text x="100" y="108" text-anchor="middle" font-family="Italiana" font-size="30" ${W}>${ib}</text>`:""}
+    <text x="100" y="158" text-anchor="middle" font-family="Italiana" font-size="15" ${W} ${names.length>14?'textLength="150" lengthAdjust="spacingAndGlyphs"':""}>${names}</text>`,
+   `<path d="M100,26 l52,18 v44 q0,34 -52,56 q-52,-22 -52,-56 v-44 z" ${L}/>
+    <text x="${two?90:100}" y="102" text-anchor="middle" font-family="Cormorant Garamond" font-size="54" ${W} opacity=".9">${ia}</text>${two?`<text x="112" y="116" text-anchor="middle" font-family="Cormorant Garamond" font-size="54" ${W}>${ib}</text>`:""}
+    <text x="100" y="170" text-anchor="middle" font-family="Cinzel" font-size="9" letter-spacing="4" ${W}>${names}</text>`,
+   `<ellipse cx="100" cy="84" rx="40" ry="56" ${L} stroke-width="1.3"/><ellipse cx="100" cy="84" rx="46" ry="62" ${L} stroke-width=".5" stroke-dasharray="1 4"/>
+    <text x="100" y="${two?78:98}" text-anchor="middle" font-family="Great Vibes" font-size="38" ${W}>${ia}</text>${two?`<text x="100" y="116" text-anchor="middle" font-family="Great Vibes" font-size="38" ${W}>${ib}</text>`:""}
+    <text x="100" y="170" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="11" letter-spacing="2" ${W}>${names}</text>`];
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="לוגו אפשרות ${i+1}">${T[i]}</svg>`;
+}
+
+/* ---------- rendering ---------- */
+function cardsHTML(target,sel){
+  const L=listFor(target);
+  return `<div class="cards">${L.map(c=>`<button class="card ${sel===c.id?"on":""}" data-view="${c.id}" data-target="${target}"><img src="${c.img}" alt="" loading="lazy">${demoOf(c,target)?`<i class="play" aria-hidden="true">▶ סרטון</i>`:""}<span>${esc(c.name)}</span></button>`).join("")}</div>`;
+}
+function pickedHTML(id){ if(id==null) return `<p class="hint">לחצו על דמות כדי לראות אותה מקרוב ולצפות בסרטון הדוגמה שלה. מצאתם את האחת? בוחרים באותו מסך.</p>`;
+  const c=CH[id]; return `<div class="picked"><img src="${c.img}" alt=""><div><span class="hint">זו הדמות שבחרנו</span><br><b>${esc(c.name)}</b></div></div>`; }
+function selectHTML(id,list,val,ph){ return `<select id="${id}"><option value="">${ph}</option>${list.map(x=>`<option ${val===x?"selected":""}>${x}</option>`).join("")}<option ${val==="אחר"?"selected":""}>אחר</option></select>`; }
+
+function render(){
+  const st=steps(); S.step=Math.min(S.step,st.length-1); const [key,label]=st[S.step];
+  $("rail").innerHTML=st.map(([k,l],i)=>`<button data-go="${i}" class="${i===S.step?"on":i<S.step?"done":""}" ${i>S.step?"disabled":""} aria-label="שלב ${i+1}: ${l}" title="${l}"></button>`).join("");
+  let h="";
+  if(S.sent){
+    h=`<div class="sent"><h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">באתר האמיתי, בשלב הזה ההזמנה נכנסת למערכת וההפקה יוצאת לדרך.</p><p><button class="btn" id="restart">התחלה מחדש (לבדיקה)</button></p></div>`;
+  } else if(key==="details"){
+    h=`<h2>קודם כל, מזל טוב!</h2><p class="lead">KETA מזמינה אתכם לבחור את הדמויות שיפתחו לכם את הערב. כמה פרטים קטנים ומתחילים. השמות שתכתבו כאן יעלו על המסך בדיוק כמו שכתבתם, אז שווה לבדוק איות.</p>
+    <div class="group"><h3>מה חוגגים?</h3><div class="chips">${TYPES.map(t=>`<button class="chip ${S.type===t?"on":""}" data-type="${t}">${t}</button>`).join("")}</div></div>
+    <div class="lang"><span>השם על המסך:</span>
+      <button data-lang="en" aria-pressed="${S.lang==="en"}">אנגלית · מומלץ</button><button data-lang="he" aria-pressed="${S.lang==="he"}">עברית</button></div>
+    <div class="group grid2" style="margin-top:8px">
+     ${couple()?`<label class="f">שם הכלה<input class="${S.lang==="en"?"ltr up":""}" type="text" id="bride" value="${esc(S.bride)}" placeholder="${S.lang==="en"?"MAAYAN":"מעיין"}" autocomplete="off"></label>
+      <label class="f">שם החתן<input class="${S.lang==="en"?"ltr up":""}" type="text" id="groom" value="${esc(S.groom)}" placeholder="${S.lang==="en"?"EVE":"איב"}" autocomplete="off"></label>`
+     :`<label class="f">שם החוגג/ת<input class="${S.lang==="en"?"ltr up":""}" type="text" id="single" value="${esc(S.single)}" placeholder="${S.lang==="en"?"DANIEL":"דניאל"}" autocomplete="off"></label>`}
+     ${S.lang==="en"?`<label class="f">ואיך כותבים את זה בעברית?<input type="text" id="heName" value="${esc(S.heName)}" placeholder="${couple()?"מעיין ואיב":"דניאל"}" autocomplete="off"><small class="hint" style="font-size:14px;font-weight:400">לא חובה. עוזר לנו להגות את השם נכון בקריינות.</small></label>`:""}
+     <label class="f">מתי זה קורה?<input type="date" id="date" value="${esc(S.date)}" min="${dayISO(1)}" max="${dayISO(365*3)}"></label>
+     <label class="f">איפה חוגגים?<input type="text" id="hall" value="${esc(S.hall)}" placeholder="שם האולם (הגדול או הקטן?)"></label>
+     <label class="f">טלפון לחזרה<input class="ltr" type="tel" id="phone" value="${esc(S.phone)}" placeholder="05X-XXXXXXX"></label>
+    </div>
+    <div class="group"><h3>איך הגעתם אלינו?</h3><div class="chips">${SOURCES.map(x=>`<button class="chip ${S.src===x[0]?"on":""}" data-src="${x[0]}" aria-pressed="${S.src===x[0]}">${x[0]}</button>`).join("")}</div>
+    ${S.src?`<label class="f" style="margin-top:14px;max-width:420px">${(SOURCES.find(x=>x[0]===S.src)||[])[1]}<input type="text" id="srcName" value="${esc(S.srcName)}" placeholder="${(SOURCES.find(x=>x[0]===S.src)||[])[2]}" autocomplete="off"></label>`:""}</div>`;
+  } else if(key==="pack"){
+    h=`<h2>מה סגרנו ביחד?</h2><p class="lead">סמנו רק את מה שיש לכם בחבילה, ו-KETA תיקח אתכם לבחור דמות לכל פתיח.</p>
+    <div class="group"><h3>פתיחים ולוגו</h3><div class="chips">${PACK.map(([k,l])=>`<button class="chip ${S.pack[k]?"on":""}" data-pack="${k}" aria-pressed="${!!S.pack[k]}">${l}</button>`).join("")}</div></div>
+    ${S.pack.artist?`<div class="group"><h3>כמה אמנים מפתיעים אתכם?</h3><div class="chips">${[1,2,3].map(n=>`<button class="chip ${S.artistCount===n?"on":""}" data-count="${n}">${n}</button>`).join("")}</div></div>`:""}
+    <div class="group"><h3>וסגרנו גם…</h3><div class="chips">${EXTRA.map(([k,l])=>`<button class="chip ${S.extra[k]?"on":""}" data-extra="${k}" aria-pressed="${!!S.extra[k]}">${l}</button>`).join("")}</div></div>`;
+  } else if(key==="entrance"||key==="floor"){
+    h=`<h2>${label}</h2><p class="lead">החלק הכיפי: מי תפתח לכם את הערב? ניתן לבחור דמות אחת בלבד. על המסך ובקריינות יופיע: <b class="ltr" dir="ltr">${esc(fullName())}</b></p>${pickedHTML(S[key])}${cardsHTML(key,S[key])}`;
+  } else if(key==="std"){
+    const d=S.date.split("-").reverse().join(".");
+    h=`<h2>Save the Date</h2><p class="lead">ההזמנה הראשונה שהאורחים שלכם יקבלו, עם השמות והתאריך שלכם.</p>
+    <div class="row"><h3>מה יופיע בסרטון</h3><table class="sum"><tbody>
+      <tr><td>שמות</td><td><span dir="ltr">${esc(fullName())}</span></td></tr><tr><td>תאריך</td><td>${d}</td></tr><tr><td>איפה</td><td>${esc(S.hall)}</td></tr></tbody></table>
+      <p class="hint" style="margin:10px 0 0">משהו לא נכון? חוזרים לשלב הראשון ומתקנים שם.</p></div>
+    <label class="f">משפט קצר משלכם (לא חובה)<input type="text" id="stdLine" maxlength="40" value="${esc(S.std.line)}" placeholder="למשל: שריינו את התאריך!"></label>
+    <div class="group"><h3>הסגנונות בדרך</h3><p class="hint">כאן יופיעו סגנונות ה-Save the Date לבחירה.</p>
+    <div class="cards">${[1,2,3,4,5,6].map(i=>`<div class="soon"><span>סגנון ${i}<br>בקרוב</span></div>`).join("")}</div></div>`;
+  } else if(key==="after"){
+    h=`<h2>פתיח אפטר</h2><p class="lead">כאן הרחבה נדלקת. ניתן לבחור דמות אחת בלבד, והיא תכריז על שני שמות: שלכם ושל הדי-ג'יי.</p>
+    <div class="grid2"><label class="f">שם החוגג/ת לאפטר, באנגלית<input class="ltr" type="text" id="afterName" value="${esc(S.after.name)}" placeholder="${esc(fullName())}" autocomplete="off"></label>
+    <label class="f">מי על העמדה?${selectHTML("afterDj",DJS,S.after.dj,"בחירה מהרשימה")}</label>
+    ${S.after.dj==="אחר"?`<label class="f">שם הדי-ג'יי באנגלית<input class="ltr" type="text" id="afterDjOther" value="${esc(S.after.djOther)}" autocomplete="off"></label>`:""}</div>
+    <p class="hint">די-ג'יי מהרשימה עולה עם הלוגו שלו. לא מצאתם אותו? בחרו "אחר" ונכתוב את השם.</p>
+    <div class="group"><h3>ומי מציגה את האפטר?</h3>${pickedHTML(S.after.ch)}${cardsHTML("after",S.after.ch)}</div>`;
+  } else if(key==="artist"){
+    h=`<h2>הצגת אמן אורח</h2><p class="lead">הפתעה על הבמה! לכל אמן בוחרים דמות אחת שתכריז עליו. אמן מהרשימה עולה עם הלוגו שלו.</p>`+
+    S.artists.slice(0,S.artistCount).map((a,i)=>`<div class="row"><h3>אמן ${i+1}</h3>
+      <div class="grid2"><label class="f">מי מגיע?${selectHTML("artist"+i,ARTISTS,a.name,"בחירה מהרשימה")}</label>
+      ${a.name==="אחר"?`<label class="f">שם האמן באנגלית<input class="ltr" type="text" id="artistOther${i}" value="${esc(a.other)}" autocomplete="off"></label>`:""}</div>
+      <div class="group">${pickedHTML(a.ch)}${cardsHTML("artist"+i,a.ch)}</div></div>`).join("");
+  } else if(key==="logo"){
+    const bg=CH[S.entrance??20].img;
+    h=`<h2>הלוגו שלכם, כבר מוכן</h2><p class="lead">KETA כבר בנתה אותו מהשמות שכתבתם. בחרו את הסגנון שהכי אתם ותראו אותו על המסך.</p>
+    <div class="logos">${[0,1,2,3,4,5,6,7].map(i=>`<button class="logo ${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
+    ${S.logo!=null?`<div class="stage"><img src="${bg}" alt=""><div class="thirds"></div><div class="lg">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
+  } else {
+    const rows=[["סוג האירוע",S.type],["שמות",`<span dir="ltr">${esc(fullName())}</span>`],["תאריך",S.date.split("-").reverse().join("/")],["אולם",esc(S.hall)],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):"")]];
+    const has=k=>st.some(x=>x[0]===k);
+    if(has("std")) rows.push(["Save the Date","הסגנון ייבחר בהמשך"+(S.std.line.trim()?`<br>${esc(S.std.line)}`:"")]);
+    if(has("entrance")) rows.push(["פתיח כניסה",th(S.entrance)]);
+    if(has("floor")) rows.push(["פתיח רחבת ריקודים",th(S.floor)]);
+    if(has("after")) rows.push(["פתיח אפטר",`${th(S.after.ch)}<br><span dir="ltr">${esc(S.after.name||fullName())}</span> · ${esc(S.after.dj==="אחר"?S.after.djOther:S.after.dj)}`]);
+    if(has("artist")) S.artists.slice(0,S.artistCount).forEach((a,i)=>rows.push([`אמן אורח ${i+1}`,`${th(a.ch)}<br>${esc(a.name==="אחר"?a.other:a.name)}`]));
+    if(has("logo")) rows.push(["לוגו",`<span class="th"><i>${logoSVG(S.logo)}</i><b>אפשרות ${S.logo+1}</b></span>`]);
+    const ex=EXTRA.filter(([k])=>S.extra[k]).map(x=>x[1]); if(ex.length) rows.push(["שירותים נוספים",ex.join(", ")]);
+    h=`<h2>רגע לפני שיוצאים לדרך</h2><p class="lead">תעיפו מבט אחרון על הכול. ברגע ששולחים, KETA מתחילה לעבוד על הסרטונים שלכם, ואי אפשר לשנות שמות או בחירות.</p>
+    <table class="sum"><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]||"—"}</td></tr>`).join("")}</tbody></table>
+    ${S.extra.booth?"":`<aside class="offer"><div class="eyebrow">◆ הטבה ללקוחות AVATAR AI</div>
+      <div class="otop"><div><h3>ומה עם עמדת אפטר?</h3><p>יש רגע אחד בערב שבו כל הטלפונים עולים לאוויר. סגרתם איתנו AI, אז את הרגע הזה אתם מקבלים בהנחה.</p></div>
+      <div class="pct"><b>20%</b><span>הנחה על הכל</span></div></div>
+      <div class="pics">${[["b_eagle","נשר","EAGLE"],["b_tree","העץ הלבן","WHITE TREE"],["b_petra","פטרה","PETRA"]].map(b=>`<figure><img src="img/${b[0]}.jpg" alt="עמדת ${b[1]}" loading="lazy"><figcaption><b>${b[1]}</b><i>${b[2]}</i></figcaption></figure>`).join("")}</div>
+      <div class="acts"><a class="cta" ${BOOTH_URL?`href="${BOOTH_URL}" target="_blank" rel="noopener"`:`role="link" aria-disabled="true"`}>לצפייה בגלריית העמדות שלנו</a>
+      <label><input type="checkbox" id="boothLead" ${S.boothLead?"checked":""}>מעניין אותנו, דברו איתנו</label></div></aside>`}
+    <div class="final"><div class="eyebrow">◆ אישור אחרון</div><h3>עוד רגע מסיימים</h3>
+    <p class="lead">נשאר רק לאשר. סמנו את ${isStd()?"התיבה":"שתי התיבות"} למטה, ואז לוחצים "סיימנו, זה סופי".</p></div>
+    ${isStd()?"":`<label class="confirm"><input type="checkbox" id="ok1" ${S.ok1?"checked":""}><span>סימנתי רק את מה שסגרנו בחבילה.</span></label>`}
+    <label class="confirm warn"><input type="checkbox" id="ok2" ${S.ok2?"checked":""}><span>השמות והבחירות סופיים. ברור לי שאחרי השליחה אי אפשר לשנות.</span></label>`;
+  }
+  const enter=lastKey!==key+"|"+S.sent; lastKey=key+"|"+S.sent;
+  $("main").innerHTML=`<section class="step ${enter?"enter":""}">${S.sent?"":`<div class="eyebrow">◆ <span dir="ltr">${String(S.step+1).padStart(2,"0")} / ${String(st.length).padStart(2,"0")}</span></div>`}${h}<p class="err" role="alert">${esc(err)}</p></section>`;
+  const last=S.step===st.length-1;
+  $("back").disabled=S.step===0||S.sent; $("next").innerHTML=last?"סיימנו, זה סופי":`<small>הבא</small>${esc(st[S.step+1][1])}<i aria-hidden="true">←</i>`;
+  $("next").disabled=S.sent||(last&&!((S.ok1||isStd())&&S.ok2));
+  document.querySelector(".bar").style.display=S.sent?"none":"";
+}
+
+const th=id=>`<span class="th"><img src="${CH[id].img}" alt=""><b>${esc(CH[id].name)}</b></span>`;
+function dayISO(plus){ const d=new Date(); d.setDate(d.getDate()+plus); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+const badName=v=>!(S.lang==="en"?/^[A-Za-z][A-Za-z '\-]*$/:/^[\u05D0-\u05EA][\u05D0-\u05EA '\-"״׳]*$/).test(v.trim());
+function validate(key){
+  if(key==="details"){
+    if(couple()?!(S.bride.trim()&&S.groom.trim()):!S.single.trim()) return "רגע, חסר שם. כותבים אותו באנגלית.";
+    if((couple()?[S.bride,S.groom]:[S.single]).some(badName)) return S.lang==="en"?"את השם כותבים באותיות באנגלית בלבד. רוצים בעברית? בחרו \"עברית\" מעל השדה.":"את השם כותבים באותיות בעברית בלבד. רוצים באנגלית? בחרו \"אנגלית\" מעל השדה.";
+    if(!S.date) return "מתי האירוע? חסר תאריך.";
+    if(S.date<dayISO(1)) return "התאריך צריך להיות בעתיד. בדקו את היום, החודש והשנה.";
+    if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
+    if(!S.src) return "רגע, איך הגעתם אלינו? בחרו אפשרות אחת.";
+    if(["מפיק/ה","די-ג'יי","אולם","המלצה מחברים","אחר"].includes(S.src)&&!S.srcName.trim()) return "ודרך מי? כתבו שם בשורה שמתחת.";
+    if(!/^0\d{8,9}$/.test(S.phone.replace(/[\s\-]/g,""))) return "מספר הטלפון לא נראה תקין. לדוגמה: 050-1234567.";
+  }
+  if(key==="pack"&&!PACK.some(([k])=>S.pack[k])&&!EXTRA.some(([k])=>S.extra[k])) return "סמנו לפחות דבר אחד שסגרנו.";
+  if((key==="entrance"||key==="floor")&&S[key]==null) return "עוד לא בחרתם דמות.";
+  if(key==="after"){ if(S.after.ch==null) return "עוד לא בחרתם דמות לאפטר."; if(!S.after.dj||(S.after.dj==="אחר"&&!S.after.djOther.trim())) return "מי הדי-ג'יי? חסר שם."; }
+  if(key==="artist") for(let i=0;i<S.artistCount;i++){ const a=S.artists[i]; if(!a.name||(a.name==="אחר"&&!a.other.trim())) return `חסר שם לאמן ${i+1}.`; if(a.ch==null) return `עוד לא בחרתם דמות לאמן ${i+1}.`; }
+  if(key==="logo"&&S.logo==null) return "עוד לא בחרתם לוגו.";
+  return "";
+}
+
+/* ---------- viewer ---------- */
+let vList=[];
+function openViewer(i,target){ vIndex=i; pickTarget=target; vList=listFor(target).map(c=>c.id); showViewer(); $("viewer").classList.add("open"); $("vpick").focus(); }
+function showViewer(){ const c=CH[vIndex], id=demoOf(c,pickTarget), scr=$("vscreen");
+  $("vname").textContent=c.name; $("vcount").textContent=(vList.indexOf(vIndex)+1)+" / "+vList.length;
+  scr.classList.toggle("wide",!!id);
+  scr.innerHTML=EMBED&&id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+    :id?`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="לצפייה בסרטון הדוגמה של ${esc(c.name)} ביוטיוב"><img src="yt/${id}.jpg" alt=""><span class="pbtn" aria-hidden="true">▶</span><em>לחצו לצפייה בסרטון הדוגמה</em></a>`
+    :`<img src="${c.img}" alt=""><p>סרטון הדוגמה של הדמות הזו יעלה בקרוב</p>`; }
+function stepViewer(d){ const k=vList.indexOf(vIndex); vIndex=vList[(k+d+vList.length)%vList.length]; showViewer(); }
+function closeViewer(){ $("viewer").classList.remove("open"); $("vscreen").innerHTML=""; }
+$("viewer").addEventListener("click",e=>{ if(e.target.id==="viewer"||e.target.classList.contains("mid")) closeViewer(); });
+$("vclose").onclick=closeViewer; $("vprev").onclick=()=>stepViewer(-1); $("vnext").onclick=()=>stepViewer(1);
+$("vpick").onclick=()=>{ const t=pickTarget;
+  if(t==="entrance"||t==="floor") S[t]=vIndex; else if(t==="after") S.after.ch=vIndex; else if(t==="std") S.std.ch=vIndex; else S.artists[+t.slice(6)].ch=vIndex;
+  err=""; closeViewer(); render(); };
+addEventListener("keydown",e=>{ if(!$("viewer").classList.contains("open")) return;
+  if(e.key==="Escape") closeViewer(); if(e.key==="ArrowRight") stepViewer(-1); if(e.key==="ArrowLeft") stepViewer(1); });
+
+/* ---------- events ---------- */
+$("main").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(d.view!=null) return openViewer(+d.view,d.target);
+  if(d.src){ if(S.src!==d.src){ S.src=d.src; S.srcName=""; } }
+  else if(d.lang){ if(S.lang!==d.lang){ S.lang=d.lang; S.bride=S.groom=S.single=""; } }
+  else if(d.type){ S.type=d.type; } else if(d.pack){ S.pack[d.pack]=!S.pack[d.pack]; } else if(d.extra){ S.extra[d.extra]=!S.extra[d.extra]; }
+  else if(d.count){ S.artistCount=+d.count; } else if(d.logo!=null){ S.logo=+d.logo; }
+  else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
+  err=""; render();
+});
+const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,stdLine:v=>S.std.line=v,afterDjOther:v=>S.after.djOther=v};
+$("main").addEventListener("input",e=>{ const t=e.target;
+  if(FIELDS[t.id]) FIELDS[t.id](t.value); else if(t.id.startsWith("artistOther")) S.artists[+t.id.slice(11)].other=t.value; });
+$("main").addEventListener("change",e=>{ const t=e.target;
+  if(t.id==="afterDj"){ S.after.dj=t.value; render(); } else if(/^artist\d$/.test(t.id)){ S.artists[+t.id.slice(6)].name=t.value; render(); }
+  else if(t.id==="ok1"||t.id==="ok2"){ S[t.id]=t.checked; render(); } else if(t.id==="boothLead"){ S.boothLead=t.checked; } });
+$("rail").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&!S.sent){ S.step=+b.dataset.go; err=""; render(); } });
+$("back").onclick=()=>{ S.step=Math.max(0,S.step-1); err=""; render(); scrollTo(0,0); };
+$("next").onclick=()=>{ const st=steps(); err=validate(st[S.step][0]);
+  if(!err){ if(S.step===st.length-1) S.sent=true; else S.step++; scrollTo(0,0); } render(); };
+
+function start(d){ if(d&&d.type) S=Object.assign(S,d); render(); }
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
