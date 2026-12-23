@@ -155,6 +155,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
   <nav class="rail" id="rail" aria-label="שלבים"></nav>
   <main id="main"></main>
 </div>
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="bar"><div><button class="btn" id="back">חזרה</button><button class="btn main" id="next">המשך</button></div></div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="צפייה בדמות">
   <div class="top"><b id="vname"></b><span id="vcount" dir="ltr"></span><button class="btn" id="vclose">סגירה</button></div>
@@ -395,8 +396,21 @@ $("main").addEventListener("change",e=>{ const t=e.target;
   else if(t.id==="ok1"||t.id==="ok2"){ S[t.id]=t.checked; render(); } else if(t.id==="boothLead"){ S.boothLead=t.checked; } });
 $("rail").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&!S.sent){ S.step=+b.dataset.go; err=""; render(); } });
 $("back").onclick=()=>{ S.step=Math.max(0,S.step-1); err=""; render(); scrollTo(0,0); };
-$("next").onclick=()=>{ const st=steps(); err=validate(st[S.step][0]);
-  if(!err){ if(S.step===st.length-1) S.sent=true; else S.step++; scrollTo(0,0); } render(); };
+const ORDER_ENDPOINT="";   // the web-app address of the events sheet script; empty = demo, nothing is sent
+function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null?"":CH[id].name;
+  return {v:1, type:S.type, lang:S.lang, display:fullName(), heName:(S.lang==="he"?fullName():S.heName).trim(), date:S.date, hall:S.hall.trim(), phone:S.phone.trim(),
+    src:S.src, srcName:S.srcName.trim(), pack:PACK.map(x=>x[0]).filter(has), extra:EXTRA.filter(x=>S.extra[x[0]]).map(x=>x[1]),
+    entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
+    after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj==="אחר"?S.after.djOther.trim():S.after.dj}:null,
+    artists:has("artist")?S.artists.slice(0,S.artistCount).map(a=>({ch:nm(a.ch), name:a.name==="אחר"?a.other.trim():a.name})):[],
+    logo:has("logo")?S.logo+1:null, std:has("std")?{line:S.std.line.trim()}:null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
+let sending=false;
+async function sendOrder(){ if(!ORDER_ENDPOINT) return true;
+  try{ const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
+$("next").onclick=async()=>{ if(sending) return; const st=steps(); err=validate(st[S.step][0]);
+  if(!err){ if(S.step===st.length-1){ sending=true; $("next").disabled=true; $("next").textContent="שולחים…";
+      const ok=await sendOrder(); sending=false; if(ok) S.sent=true; else err="לא הצלחנו לשלוח את הבחירה. בדקו את החיבור לאינטרנט ונסו שוב."; }
+    else S.step++; scrollTo(0,0); } render(); };
 
 function start(d){ if(d&&d.type) S=Object.assign(S,d); render(); }
 window.claude?.hot?.snapshot?.(()=>S);
