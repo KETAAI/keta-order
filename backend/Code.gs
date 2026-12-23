@@ -1,16 +1,18 @@
 /**
  * KETA ORDER – receives orders from the order page and writes them into the events sheet.
- * Lives inside the spreadsheet "עריכת סרטונים KETA" (Extensions → Apps Script).
+ * Lives inside the spreadsheet "עריכת סרטונים KETA" (Extensions → Apps Script), as its OWN file
+ * next to the existing scripts. Do not replace them. Every name here starts with ko_/KO_ so it cannot
+ * collide with other code; only doGet/doPost keep their required names.
  * Deploy as a web app: Execute as "Me", Who has access "Anyone".
  */
-var LOG_TAB = '_הזמנות KETA ORDER';
-var MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-var DAILY_AUTO_LIMIT = 10;          // orders per day that go straight to production; the rest wait for approval
-var SOURCE_COL = 16;                // column P: "מקור"
-var NOTE_COL = 11;                  // column K: free notes
+var KO_LOG_TAB = '_הזמנות KETA ORDER';
+var KO_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+var KO_DAILY_AUTO_LIMIT = 10;          // orders per day that go straight to production; the rest wait for approval
+var KO_SOURCE_COL = 16;                // column P: "מקור"
+var KO_NOTE_COL = 11;                  // column K: free notes
 
 function doGet() {
-  return json({ ok: true, service: 'KETA ORDER' });
+  return ko_json({ ok: true, service: 'KETA ORDER' });
 }
 
 function doPost(e) {
@@ -18,34 +20,34 @@ function doPost(e) {
   try {
     lock.waitLock(20000);
     var o = JSON.parse(e.postData.contents);
-    var problem = validate(o);
-    if (problem) return json({ ok: false, error: problem });
-    if (o.hp) return json({ ok: true });                       // honeypot: pretend success, store nothing
+    var problem = ko_validate(o);
+    if (problem) return ko_json({ ok: false, error: problem });
+    if (o.hp) return ko_json({ ok: true });                       // honeypot: pretend success, store nothing
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var status = overDailyLimit() ? 'ממתין לאישור (תקרה יומית)' : 'חדש';
-    var placed = placeInMonthTab(ss, o);
-    var log = ss.getSheetByName(LOG_TAB);
+    var status = ko_overDailyLimit() ? 'ממתין לאישור (תקרה יומית)' : 'חדש';
+    var placed = ko_placeInMonthTab(ss, o);
+    var log = ss.getSheetByName(KO_LOG_TAB);
     log.appendRow([
       Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm:ss'),
-      o.display, o.heName || '', displayDate(o.date), o.type, o.hall, "'" + o.phone,
+      o.display, o.heName || '', ko_displayDate(o.date), o.type, o.hall, "'" + o.phone,
       o.src + (o.srcName ? ' · ' + o.srcName : ''),
-      summary(o), placed.where, placed.found ? 'כן' : 'לא נמצא ביומן האירועים', '', status
+      ko_summary(o), placed.where, placed.found ? 'כן' : 'לא נמצא ביומן האירועים', '', status
     ]);
-    return json({ ok: true, status: status });
+    return ko_json({ ok: true, status: status });
   } catch (err) {
-    return json({ ok: false, error: 'server' });
+    return ko_json({ ok: false, error: 'server' });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
 }
 
-function json(obj) {
+function ko_json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 /* ---------- checks ---------- */
-function validate(o) {
+function ko_validate(o) {
   if (!o || o.v !== 1) return 'bad request';
   var s = function (x, max) { return typeof x === 'string' && x.length > 0 && x.length <= max; };
   if (!s(o.display, 80) || !s(o.type, 30) || !s(o.hall, 80) || !s(o.phone, 20) || !s(o.src, 30)) return 'missing fields';
@@ -56,39 +58,39 @@ function validate(o) {
   return '';
 }
 
-function overDailyLimit() {
+function ko_overDailyLimit() {
   var p = PropertiesService.getScriptProperties();
   var key = 'n_' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyyMMdd');
   var n = Number(p.getProperty(key) || 0) + 1;
   p.setProperty(key, String(n));
-  return n > DAILY_AUTO_LIMIT;
+  return n > KO_DAILY_AUTO_LIMIT;
 }
 
 /* ---------- writing into the month tab ---------- */
-function tabName(iso) { return MONTHS[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(2, 4); }
-function sheetDate(iso) { return Number(iso.slice(8, 10)) + '.' + Number(iso.slice(5, 7)); }      // 2027-01-05 -> 5.1
-function displayDate(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4); }
+function ko_tabName(iso) { return KO_MONTHS[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(2, 4); }
+function ko_sheetDate(iso) { return Number(iso.slice(8, 10)) + '.' + Number(iso.slice(5, 7)); }      // 2027-01-05 -> 5.1
+function ko_displayDate(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4); }
 
-function nameTokens(text) {
+function ko_nameTokens(text) {
   return String(text || '').replace(/[&+,\/]/g, ' ').split(/\s+/)
     .map(function (t) { return t.replace(/^ו(?=.{2,})/, ''); })
     .filter(function (t) { return t.length > 1; });
 }
-function sameCouple(orderNames, rowNames) {
-  var a = nameTokens(orderNames), b = nameTokens(rowNames);
+function ko_sameCouple(orderNames, rowNames) {
+  var a = ko_nameTokens(orderNames), b = ko_nameTokens(rowNames);
   if (!a.length || !b.length) return false;
   return a.every(function (t) { return b.indexOf(t) >= 0; });
 }
 
-function placeInMonthTab(ss, o) {
-  var name = tabName(o.date), sh = ss.getSheetByName(name);
+function ko_placeInMonthTab(ss, o) {
+  var name = ko_tabName(o.date), sh = ss.getSheetByName(name);
   if (!sh) return { found: false, where: 'אין לשונית "' + name + '"' };
   var last = Math.max(sh.getLastRow(), 1);
   var rows = sh.getRange(1, 1, last, 2).getDisplayValues();
-  var day = sheetDate(o.date), hit = 0, after = 1;
+  var day = ko_sheetDate(o.date), hit = 0, after = 1;
   for (var i = 1; i < rows.length; i++) {
     var d = rows[i][0].trim();
-    if (d === day && !hit && o.heName && sameCouple(o.heName, rows[i][1])) hit = i + 1;
+    if (d === day && !hit && o.heName && ko_sameCouple(o.heName, rows[i][1])) hit = i + 1;
     var p = d.split('.');
     if (p.length === 2 && Number(p[1]) === Number(o.date.slice(5, 7)) && Number(p[0]) <= Number(o.date.slice(8, 10))) after = i + 1;
   }
@@ -97,19 +99,19 @@ function placeInMonthTab(ss, o) {
   if (hit) {
     var cur = sh.getRange(hit, 4, 1, 4).getDisplayValues()[0];
     for (var c = 0; c < 4; c++) if (!cur[c]) sh.getRange(hit, 4 + c).setValue(picks[c]);      // never overwrite what is already there
-    sh.getRange(hit, SOURCE_COL).setValue('KETA ORDER · ' + summary(o));
+    sh.getRange(hit, KO_SOURCE_COL).setValue('KETA ORDER · ' + ko_summary(o));
     return { found: true, where: name + ' · שורה ' + hit };
   }
   sh.insertRowAfter(after);
   var r = after + 1;
   sh.getRange(r, 1, 1, 7).setValues([[day, o.heName || o.display, o.hall].concat(picks)]);
   sh.getRange(r, 1).setNumberFormat('@');
-  sh.getRange(r, NOTE_COL).setValue('לא נמצא ביומן האירועים');
-  sh.getRange(r, SOURCE_COL).setValue('KETA ORDER · ' + summary(o));
+  sh.getRange(r, KO_NOTE_COL).setValue('לא נמצא ביומן האירועים');
+  sh.getRange(r, KO_SOURCE_COL).setValue('KETA ORDER · ' + ko_summary(o));
   return { found: false, where: name + ' · שורה חדשה ' + r };
 }
 
-function summary(o) {
+function ko_summary(o) {
   var parts = [];
   if (o.entrance) parts.push('כניסה: ' + o.entrance);
   if (o.floor) parts.push('רחבה: ' + o.floor);
