@@ -107,6 +107,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
 .confirm input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
 .warn{border-color:#8a4a2c;background:#1f100acc}
 .err{color:var(--bad);font-weight:700;min-height:1.5em;margin:10px 0 0}
+.err:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:40;background:var(--bad);color:#fff;padding:12px 18px;border-radius:6px;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 30px #000a;min-height:0}
 .bar{position:fixed;inset-inline:0;bottom:0;background:#06070df2;border-top:1px solid var(--line);padding:12px 16px}
 .bar div{max-width:860px;margin:0 auto;display:flex;gap:10px;justify-content:space-between}
 .btn{border-radius:0;padding:12px 26px;border:1px solid var(--line);background:var(--surface);font-weight:700}
@@ -155,7 +156,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
   <nav class="rail" id="rail" aria-label="שלבים"></nav>
   <main id="main"></main>
 </div>
-<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0">
 <div class="bar"><div><button class="btn" id="back">חזרה</button><button class="btn main" id="next">המשך</button></div></div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="צפייה בדמות">
   <div class="top"><b id="vname"></b><span id="vcount" dir="ltr"></span><button class="btn" id="vclose">סגירה</button></div>
@@ -176,10 +177,10 @@ const EMBED=true;   // true on the real site: the demo plays inside the page. Th
 const hasCat=(c,k)=>(AV[c.name]||"").split(" ").includes(k)||!!(YT[c.name]||{})[k];
 function catsOf(target){ if(target==="after") return ["after"]; if(target.startsWith("artist")) return ["artist"]; if(target==="floor"||target==="std") return null;
   return S.type==="חתונה"?["wedding"]:S.type==="בר מצווה"?["bar"]:S.type==="בת מצווה"?["bat"]:["wedding","bar","bat"]; }
-const NOT_IN={after:["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","מלך האריות","ברסלב","LION"]};  // removed from a section by Avi
+const NOT_IN={floor:["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","מלך האריות","בית המקדש","ברסלב"],after:["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","מלך האריות","ברסלב","LION"]};  // removed from a section by Avi
 function listFor(target){ const k=catsOf(target), ex=NOT_IN[target]||[]; return (k?CH.filter(c=>k.some(x=>hasCat(c,x))):CH).filter(c=>!ex.includes(c.name)); }
 function demoOf(c,target){ const k=catsOf(target)||[]; for(const x of k){ const id=(YT[c.name]||{})[x]; if(id) return id; } return null; }
-const DJS=["DJ לדוגמה 1","DJ לדוגמה 2","DJ לדוגמה 3"], ARTISTS=["אמן לדוגמה 1","אמן לדוגמה 2","אמן לדוגמה 3"];
+const DJS=["DJ לדוגמה 1","DJ לדוגמה 2","DJ לדוגמה 3"], ARTISTS=["אייל גולן", "עומר אדם", "ליאור נרקיס", "עדן בן זקן", "עדן חסון", "אושר כהן", "משה פרץ", "דודו אהרון", "שרית חדד", "איתי לוי", "פאר טסי", "קובי פרץ", "נסרין קדרי", "סטטיק", "בן אל תבורי", "נועה קירל", "אנה זק", "אודיה", "אגם בוחבוט", "ששון איפרם שאולוב", "חנן בן ארי", "ישי ריבו", "עידן רייכל", "מרגי", "שחר סאול", "טונה", "רביד פלוטניק", "נונו", "יסמין מועלם", "אליעד"];
 const PACK=[["entrance","פתיח כניסה"],["floor","פתיח רחבת ריקודים"],["after","פתיח אפטר"],["artist","הצגת אמן אורח"],["logo","עיצוב לוגו"]];
 const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops20","לופים וויזואלים 20 דקות"],["loops55","לופים וויזואלים 55 דקות"],["vj","VJ במהלך כל הערב"]];
 const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
@@ -188,7 +189,7 @@ const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Sav
 let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",phone:"",pack:{},extra:{},
   std:{ch:null,line:""},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
   artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
-  logo:null,ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
+  logo:null,logoBg:"blue",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 let err="", pickTarget=null, vIndex=0, lastKey="";
 const BOOTH_URL="https://linktr.ee/keta.ai"; // gallery link for the after-party booths, to be filled in
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -254,7 +255,12 @@ function render(){
   $("rail").innerHTML=st.map(([k,l],i)=>`<button data-go="${i}" class="${i===S.step?"on":i<S.step?"done":""}" ${i>S.step?"disabled":""} aria-label="שלב ${i+1}: ${l}" title="${l}"></button>`).join("");
   let h="";
   if(S.sent){
-    h=`<div class="sent"><h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">באתר האמיתי, בשלב הזה ההזמנה נכנסת למערכת וההפקה יוצאת לדרך.</p><p><button class="btn" id="restart">התחלה מחדש (לבדיקה)</button></p></div>`;
+    h=`<div class="sent"><h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">הבחירה שלכם אצלנו, וההפקה יוצאת לדרך. כשהסרטונים מוכנים, שולחים לכם אותם.</p></div>
+    ${S.extra.booth?"":`<aside class="offer" style="text-align:start"><div class="eyebrow">◆ הטבה ללקוחות AVATAR AI</div>
+      <div class="otop"><div><h3>עדיין מתלבטים לגבי עמדת אפטר?</h3><p>דברו איתנו. סגרתם איתנו AI, אז העמדה שלכם בהנחה.</p></div>
+      <div class="pct"><b>20%</b><span>הנחה על הכל</span></div></div>
+      <div class="pics">${[["b_eagle","נשר","EAGLE"],["b_tree","העץ הלבן","WHITE TREE"],["b_petra","פטרה","PETRA"]].map(b=>`<figure><img src="img/${b[0]}.jpg" alt="עמדת ${b[1]}" loading="lazy"><figcaption><b>${b[1]}</b><i>${b[2]}</i></figcaption></figure>`).join("")}</div>
+      <div class="acts"><a class="cta" href="${BOOTH_URL}" target="_blank" rel="noopener">לצפייה בגלריית העמדות שלנו</a></div></aside>`}`;
   } else if(key==="details"){
     h=`<h2>קודם כל, מזל טוב!</h2><p class="lead">KETA מזמינה אתכם לבחור את הדמויות שיפתחו לכם את הערב. כמה פרטים קטנים ומתחילים. השמות שתכתבו כאן יעלו על המסך בדיוק כמו שכתבתם, אז שווה לבדוק איות.</p>
     <div class="group"><h3>מה חוגגים?</h3><div class="chips">${TYPES.map(t=>`<button class="chip ${S.type===t?"on":""}" data-type="${t}">${t}</button>`).join("")}<button class="chip soonchip" disabled aria-disabled="true">סרטון הזמנה לבר/בת מצווה<em>בקרוב</em></button></div></div>
@@ -289,22 +295,21 @@ function render(){
     <div class="cards">${[1,2,3,4,5,6].map(i=>`<div class="soon"><span>סגנון ${i}<br>בקרוב</span></div>`).join("")}</div></div>`;
   } else if(key==="after"){
     h=`<h2>פתיח אפטר</h2><p class="lead">כאן הרחבה נדלקת. ניתן לבחור דמות אחת בלבד, והיא תכריז על שני שמות: שלכם ושל הדי-ג'יי.</p>
-    <div class="grid2"><label class="f">שם החוגג/ת לאפטר, באנגלית<input class="ltr" type="text" id="afterName" value="${esc(S.after.name)}" placeholder="${esc(fullName())}" autocomplete="off"></label>
-    <label class="f">מי על העמדה?${selectHTML("afterDj",DJS,S.after.dj,"בחירה מהרשימה")}</label>
+    <div class="grid2"><label class="f">שם הדי-ג'יי באפטר${selectHTML("afterDj",DJS,S.after.dj,"בחירה מהרשימה")}</label>
     ${S.after.dj==="אחר"?`<label class="f">שם הדי-ג'יי באנגלית<input class="ltr" type="text" id="afterDjOther" value="${esc(S.after.djOther)}" autocomplete="off"></label>`:""}</div>
     <p class="hint">די-ג'יי מהרשימה עולה עם הלוגו שלו. לא מצאתם אותו? בחרו "אחר" ונכתוב את השם.</p>
     <div class="group"><h3>ומי מציגה את האפטר?</h3>${pickedHTML(S.after.ch)}${cardsHTML("after",S.after.ch)}</div>`;
   } else if(key==="artist"){
-    h=`<h2>הצגת אמן אורח</h2><p class="lead">הפתעה על הבמה! לכל אמן בוחרים דמות אחת שתכריז עליו. אמן מהרשימה עולה עם הלוגו שלו.</p>`+
+    h=`<h2>הצגת אמן אורח</h2><p class="lead">הפתעה על הבמה! לכל אמן בוחרים דמות אחת שתכריז עליו. לא מצאתם אותו ברשימה? בחרו "אחר" וכתבו את השם.</p>`+
     S.artists.slice(0,S.artistCount).map((a,i)=>`<div class="row"><h3>אמן ${i+1}</h3>
       <div class="grid2"><label class="f">מי מגיע?${selectHTML("artist"+i,ARTISTS,a.name,"בחירה מהרשימה")}</label>
       ${a.name==="אחר"?`<label class="f">שם האמן באנגלית<input class="ltr" type="text" id="artistOther${i}" value="${esc(a.other)}" autocomplete="off"></label>`:""}</div>
       <div class="group">${pickedHTML(a.ch)}${cardsHTML("artist"+i,a.ch)}</div></div>`).join("");
   } else if(key==="logo"){
-    const bg=CH[S.entrance??20].img;
     h=`<h2>הלוגו שלכם, כבר מוכן</h2><p class="lead">KETA כבר בנתה אותו מהשמות שכתבתם. בחרו את הסגנון שהכי אתם ותראו אותו על המסך.</p>
     <div class="logos">${[0,1,2,3,4,5,6,7].map(i=>`<button class="logo ${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
-    ${S.logo!=null?`<div class="stage"><img src="${bg}" alt=""><div class="thirds"></div><div class="lg">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
+    ${S.logo!=null?`<div class="group"><h3>ועל איזה רקע?</h3><div class="chips"><button class="chip ${S.logoBg==="blue"?"on":""}" data-logobg="blue">כוכבים כחול</button><button class="chip ${S.logoBg==="black"?"on":""}" data-logobg="black">כוכבים שחור</button></div></div>
+    <div class="stage"><img src="bg_${S.logoBg}.jpg" alt="" style="filter:none;transform:none"><div class="thirds"></div><div class="lg">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
   } else {
     const rows=[["סוג האירוע",S.type],["שמות",`<span dir="ltr">${esc(fullName())}</span>`],["תאריך",S.date.split("-").reverse().join("/")],["אולם",esc(S.hall)],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):"")]];
     const has=k=>st.some(x=>x[0]===k);
@@ -313,7 +318,7 @@ function render(){
     if(has("floor")) rows.push(["פתיח רחבת ריקודים",th(S.floor)]);
     if(has("after")) rows.push(["פתיח אפטר",`${th(S.after.ch)}<br><span dir="ltr">${esc(S.after.name||fullName())}</span> · ${esc(S.after.dj==="אחר"?S.after.djOther:S.after.dj)}`]);
     if(has("artist")) S.artists.slice(0,S.artistCount).forEach((a,i)=>rows.push([`אמן אורח ${i+1}`,`${th(a.ch)}<br>${esc(a.name==="אחר"?a.other:a.name)}`]));
-    if(has("logo")) rows.push(["לוגו",`<span class="th"><i>${logoSVG(S.logo)}</i><b>אפשרות ${S.logo+1}</b></span>`]);
+    if(has("logo")) rows.push(["לוגו",`<span class="th"><i>${logoSVG(S.logo)}</i><b>אפשרות ${S.logo+1} · רקע ${S.logoBg==="blue"?"כוכבים כחול":"כוכבים שחור"}</b></span>`]);
     const ex=EXTRA.filter(([k])=>S.extra[k]).map(x=>x[1]); if(ex.length) rows.push(["שירותים נוספים",ex.join(", ")]);
     h=`<h2>רגע לפני שיוצאים לדרך</h2><p class="lead">תעיפו מבט אחרון על הכול. ברגע ששולחים, KETA מתחילה לעבוד על הסרטונים שלכם, ואי אפשר לשנות שמות או בחירות.</p>
     <table class="sum"><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]||"—"}</td></tr>`).join("")}</tbody></table>
@@ -385,7 +390,7 @@ $("main").addEventListener("click",e=>{
   else if(d.lang){ if(S.lang!==d.lang){ S.lang=d.lang; S.bride=S.groom=S.single=""; } }
   else if(d.type){ S.type=d.type; } else if(d.pack){ S.pack[d.pack]=!S.pack[d.pack]; } else if(d.extra){ S.extra[d.extra]=!S.extra[d.extra]; }
   else if(d.count){ S.artistCount=+d.count; } else if(d.logo!=null){ S.logo=+d.logo; }
-  else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
+  else if(b.dataset.logobg){ S.logoBg=b.dataset.logobg; } else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
   err=""; render();
 });
 const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,stdLine:v=>S.std.line=v,afterDjOther:v=>S.after.djOther=v};
@@ -403,7 +408,7 @@ function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null
     entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
     after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj==="אחר"?S.after.djOther.trim():S.after.dj}:null,
     artists:has("artist")?S.artists.slice(0,S.artistCount).map(a=>({ch:nm(a.ch), name:a.name==="אחר"?a.other.trim():a.name})):[],
-    logo:has("logo")?S.logo+1:null, std:has("std")?{line:S.std.line.trim()}:null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
+    logo:has("logo")?(S.logo+1)+" · רקע "+(S.logoBg==="blue"?"כוכבים כחול":"כוכבים שחור"):null, std:has("std")?{line:S.std.line.trim()}:null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
 let sending=false;
 async function sendOrder(){ if(!ORDER_ENDPOINT) return true;
   try{ const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
