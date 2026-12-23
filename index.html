@@ -49,6 +49,8 @@ input::placeholder{color:#ffffff;opacity:.2;font-weight:400}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:10px 16px}
 .chip.on{border-color:var(--accent);background:#10204f;color:var(--accent);font-weight:700}
 .group{margin-top:40px}
+.chip.soonchip{opacity:.55;cursor:default;border-style:dashed;display:inline-flex;align-items:center;gap:10px}
+.chip.soonchip em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 9px}
 .group>h3{font-weight:700;font-size:22px;margin-bottom:16px}
 .hint{font-size:17px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
@@ -254,7 +256,7 @@ function render(){
     h=`<div class="sent"><h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">באתר האמיתי, בשלב הזה ההזמנה נכנסת למערכת וההפקה יוצאת לדרך.</p><p><button class="btn" id="restart">התחלה מחדש (לבדיקה)</button></p></div>`;
   } else if(key==="details"){
     h=`<h2>קודם כל, מזל טוב!</h2><p class="lead">KETA מזמינה אתכם לבחור את הדמויות שיפתחו לכם את הערב. כמה פרטים קטנים ומתחילים. השמות שתכתבו כאן יעלו על המסך בדיוק כמו שכתבתם, אז שווה לבדוק איות.</p>
-    <div class="group"><h3>מה חוגגים?</h3><div class="chips">${TYPES.map(t=>`<button class="chip ${S.type===t?"on":""}" data-type="${t}">${t}</button>`).join("")}</div></div>
+    <div class="group"><h3>מה חוגגים?</h3><div class="chips">${TYPES.map(t=>`<button class="chip ${S.type===t?"on":""}" data-type="${t}">${t}</button>`).join("")}<button class="chip soonchip" disabled aria-disabled="true">סרטון הזמנה לבר/בת מצווה<em>בקרוב</em></button></div></div>
     <div class="lang"><span>השם על המסך:</span>
       <button data-lang="en" aria-pressed="${S.lang==="en"}">אנגלית · מומלץ</button><button data-lang="he" aria-pressed="${S.lang==="he"}">עברית</button></div>
     <div class="group grid2" style="margin-top:8px">
