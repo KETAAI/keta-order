@@ -49,6 +49,14 @@ input::placeholder{color:#ffffff;opacity:.2;font-weight:400}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:10px 16px}
 .chip.on{border-color:var(--accent);background:#10204f;color:var(--accent);font-weight:700}
 .group{margin-top:40px}
+.only{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}
+.hallbox{grid-column:1/-1;border:2px solid var(--accent);background:#10204f66;padding:18px;display:grid;gap:18px}
+.hallbox label.f{max-width:420px}.hallbox b{font-size:20px}.hallbox .hint{margin:4px 0 12px;font-size:16px}
+.chipq{display:inline-flex;align-items:stretch}
+.q{width:46px;min-height:44px;border:1px solid var(--line);border-inline-start:0;background:var(--surface);color:var(--accent);font-weight:800;font-size:20px;padding:0}
+.q:hover,.q[aria-expanded=true]{background:var(--accent);color:var(--accent-ink)}
+.help{margin-top:16px;border-inline-start:3px solid var(--accent);background:var(--raised);padding:14px 18px;max-width:62ch}
+.help .why{color:#fff;font-weight:700}.help[hidden]{display:none}.help p{margin:4px 0 0;font-size:18px}
 .chip.soonchip{opacity:.55;cursor:default;border-style:dashed;display:inline-flex;align-items:center;gap:10px}
 .chip.soonchip em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 9px}
 .group>h3{font-weight:700;font-size:22px;margin-bottom:16px}
@@ -184,11 +192,14 @@ function listFor(target){ const k=catsOf(target), ex=NOT_IN[target]||[]; return 
 function demoOf(c,target){ const k=catsOf(target)||[]; for(const x of k){ const id=(YT[c.name]||{})[x]; if(id) return id; } return null; }
 const DJS=["ADAM SELLOUK", "ADAM TEN", "ADELLA", "ADIR LAKTIVI", "ADIROS", "AHRCO", "ALICHO", "ALON HALPERIN", "ALONA APOLLONOVA", "AMIAD", "AMIR UDAI", "AMIT ELDAD", "AMIT ELIMELECH", "AMITE MUSIC", "ANTYA", "ASHER HELENA", "ASKYOURSELF", "ASLN", "ASTRAL PROJECTION", "ATALLAH KHOURY", "AVI PAKADO", "AVISHAI", "AVIV BENS - AVIV BEN SAADON", "AVIV HORESH", "BAGO", "BEN AVIV", "BEN BIBAS", "BEN GUTER", "BEN HENSON", "BEN MIREL", "BEN ZUR", "BENDA", "BENNY GAZIT", "BENNY GLAV", "BPM", "COEN", "CROCOLOKO", "DALI", "DANI & SHATS", "DANI AMORE", "DANIEL ASSOR", "DANIEL GUETTA", "DANIEL MALKI", "DANNILO", "DARCO", "DAVID ISRAELI", "DEAN MIROSHNIKOV", "DIN ADAR", "DIN GAFNI", "DINO", "DJ ALEX NYC", "ECHONOMIST", "EDEN BEN SIMON", "EFRAT NAAMAN", "EHOD SABAN", "EILAI MALKA", "ELBO", "ELDAR SHAHAR", "ELI & DANI", "ELI KADUSI", "ELI SAMUEL", "ELI ZUR & BAREL ZUR", "ELIOR ELIMELECH", "ELIRAN AZRAN", "ELIRAN MALKA", "ELKANA MARZIANO", "ELON MATANA", "EMMA EL SHIR", "ERAN KOSASHVILI", "ERAN SAYAG", "EREZ JERBI", "EREZ MALKI", "EREZ SHITRIT", "EVE HAKMON", "EYAL DAVID", "FREDI", "GAL SHIRAZI", "GAVRIEL", "GENISH", "GOLAN MALKA", "GOLDBAUM", "GOLIS & AHRCO", "GOZLAN", "HOCUS POCUS", "IDAN PEREZ", "IDO NIV", "ILAY SIDI", "IMRI BEN SADON", "IMRU", "INGADOS", "ITAY GALO", "ITAYGA", "ITZIK GOODADY", "JACOB", "JEDRI", "JENIA TARSOL", "JONI-V", "JOS & ELI", "JUV", "KANIZO", "KFIR SHELI", "KFIR ZNATI", "KINO TODO", "KOBI COHEN", "KOBI DOR", "KOBI MALKA", "KOBI SHALTIEL", "KOSTA", "KUPIDOX", "LADY L LUDA", "LIAD MORI", "LIAV", "LIAV DHAN", "LIAV YEHUDA", "LIEL HACMON", "LIOR COHEN", "LIOR EDRI", "LIOR ZEEVI", "LIRAZ SIMAN TOV", "LIRIX", "LIRON", "LIRON HADAD", "LUNO", "M2", "MANOR", "MAOR BUZAGLO", "MAOR EDRI", "MARCELA & SISI", "MARCO & POLO", "MARIKO", "MATAN AMAR", "MATAN NUNA", "ME EL", "MIA", "MIKEL M", "MISHEL", "MITA GAMI", "MIYARA", "MOGLI", "MONAR", "MONRO", "MOR AVRAHAMI", "MORAN NAGAR", "MORRIS & NATALIE WAMBA", "MOSHE", "MOSHE B", "MOSHE BUSKILA", "MOSHE KADOSH", "MOSHICO PLOTKE", "MOSHIK AFIA", "MOSHIKO MOR", "MOSHIKO STERN", "NATALIE WAMBA", "NATI BITON", "NEVOS", "NIR ROZENBERG", "NISIM KADOSH", "NITZAN MEIRI", "NIV EDRI", "NIV YEFET", "NONO - NOAH OAHYON", "NOYA CHEKORAL", "ODED EL", "ODIN BUSKILA", "OFEK BEN OR", "OFEK GOZLAN", "OFEK OHAYON", "OFEK YOM TOV", "OFIR AFUTA", "OMER KAHALON", "OMER KEINAN", "OMER PASHAREL", "OMNIA", "OMRI HAIM", "OMRI MORDECHAI", "OMRI ZELIG", "OR ASHKENAZI", "OR AYANO", "OR BARUCH", "OR MEIR", "OR PILO", "OREL EDRI", "OREN TURGEMAN", "ORIN ZION", "OZ COHEN", "PANDA", "PUMPUI MUSIC", "RAN ZIV", "RANDOREE", "RANYO", "RAZ BANJO", "RAZ SIMON", "RAZ SISSO", "RAZ YOSEF", "REBRN", "REGEV HOD", "RINAT BAR", "ROEY BRACHA", "ROI ARIS", "RON EDRI", "RONEN LAVI", "RONIUS", "ROY SHRIKI", "ROYA", "SAGI ABITBUL", "SAGI MEMI", "SAGI YAKOBI", "SAHAR SAX", "SAIMON MICHAELI", "SHAGGY", "SHAHAR BAR", "SHALOS", "SHAMA", "SHARON AMOR", "SHARON GAL - MONRO", "SHAY DAHAN", "SHIBER", "SHLOMI ATIYA", "SHLOMI ILOK", "SHLOMI SHREM", "SKAZI ASHER SWISSA", "SOUND 77", "SPACHO&LAMOR", "STANGA", "STEVE LEVI", "TAL DADON", "TAL SUISSA", "TAMIX", "TAYO", "TOMER ELIMELECH", "TURG", "UDI SHIMSHI", "URI BARZILAY", "VA MO LA", "VOX", "VOYAGE & DUSTY", "X-NOIZE", "YAGEL SOFER", "YAKIR GANON", "YAKIR MAG", "YAM GOLD", "YANIV PREISS", "YARON & BAR LUGASI", "YEONATAN RAHAMIM", "YINON ZALMAN", "YOCHAI EDRI", "YON", "YONI BARON", "YOSSI GUETTA", "YUVAL LOG", "YUVAL TAL", "ZAROS", "ZIRK"], ARTISTS=["אייל גולן", "עומר אדם", "ליאור נרקיס", "עדן בן זקן", "עדן חסון", "אושר כהן", "משה פרץ", "דודו אהרון", "שרית חדד", "איתי לוי", "פאר טסי", "קובי פרץ", "נסרין קדרי", "סטטיק", "בן אל תבורי", "נועה קירל", "אנה זק", "אודיה", "אגם בוחבוט", "ששון איפרם שאולוב", "חנן בן ארי", "ישי ריבו", "עידן רייכל", "מרגי", "שחר סאול", "טונה", "רביד פלוטניק", "נונו", "יסמין מועלם", "אליעד"];
 const PACK=[["entrance","פתיח כניסה"],["floor","פתיח רחבת ריקודים"],["after","פתיח אפטר"],["artist","הצגת אמן אורח"],["logo","עיצוב לוגו"]];
-const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops20","לופים וויזואלים 20 דקות"],["loops55","לופים וויזואלים 55 דקות"],["vj","VJ במהלך כל הערב"]];
-const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
+const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops20","לופים וויזואלים 20 דקות"],["loops55","לופים וויזואלים 55 דקות"],["vj","VJ, איש מסכים · לכל הערב"]];
+const LOOPS=["לופים וויזואלים","סרטונים ויזואליים מוכנים למסכי האולם, שמתנגנים בלופ בזמן הריקודים ומשתלבים עם האווירה ברחבה.","תכנים ייחודיים שאין בשום מקום אחר: אנחנו יוצרים אותם בעצמנו ומחדשים כל הזמן. המסכים שלכם ייראו אחרת, ברמה של מופע."];
+const HELP={loops20:LOOPS,loops55:LOOPS,vj:["VJ, איש מסכים","איש מקצוע מטעמנו שמגיע לאירוע, מתחבר למסכים של האולם ושולט בכל התוכן שעולה עליהם. כמו שדי-ג'יי מנגן בלייב, ה-VJ יוצר את הוויזואלים בלייב: בהתאם למוזיקה, לקצב ולאווירה ברחבה.","ככה המסכים חיים יחד עם הרחבה, וכל רגע בערב מקבל את הוויזואל שלו."]};
+const HALLS=[["גדול","האולם הגדול"],["קטן","האולם הקטן"],["אחד","יש שם רק אולם אחד"]];
+const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["טיק טוק","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
 const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Save the Date","אחר"];
 
-let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",phone:"",pack:{},extra:{},
+let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hallSize:"",phone:"",pack:{},extra:{},
   std:{ch:null,line:""},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
   artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
   logo:null,logoBg:"blue",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
@@ -196,6 +207,7 @@ let err="", pickTarget=null, vIndex=0, lastKey="";
 const BOOTH_URL="https://linktr.ee/keta.ai"; // gallery link for the after-party booths, to be filled in
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isStd=()=>S.type==="Save the Date";
+const hallFull=()=>{ const h=S.hall.trim(); return isStd()||!S.hallSize?h:(S.hallSize==="אחד"?h:h.replace(/[\s,\-]*\(?(ה?אולם\s+)?ה?(גדול|קטן)\)?$/,"").trim()+" "+S.hallSize).trim(); };
 const couple=()=>S.type==="חתונה"||isStd();
 const A=()=>(couple()?S.bride:S.single).trim().toUpperCase()||"NAME", B=()=>S.groom.trim().toUpperCase()||"NAME";
 const fullName=()=>couple()?`${A()} & ${B()}`:A();
@@ -252,7 +264,7 @@ function pickedHTML(id){ if(id==null) return `<p class="hint">לחצו על דמ
   const c=CH[id]; return `<div class="picked"><img src="${c.img}" alt=""><div><span class="hint">זו הדמות שבחרנו</span><br><b>${esc(c.name)}</b></div></div>`; }
 function selectHTML(id,list,val,ph){ return `<select id="${id}"><option value="">${ph}</option>${list.map(x=>`<option ${val===x?"selected":""}>${x}</option>`).join("")}<option ${val==="אחר"?"selected":""}>אחר</option></select>`; }
 
-function render(){
+function render(){ helpPin="";
   const st=steps(); S.step=Math.min(S.step,st.length-1); const [key,label]=st[S.step];
   $("rail").innerHTML=st.map(([k,l],i)=>`<button data-go="${i}" class="${i===S.step?"on":i<S.step?"done":""}" ${i>S.step?"disabled":""} aria-label="שלב ${i+1}: ${l}" title="${l}"></button>`).join("");
   let h="";
@@ -269,13 +281,15 @@ function render(){
     <div class="lang"><span>השם על המסך:</span>
       <button data-lang="en" aria-pressed="${S.lang==="en"}">אנגלית · מומלץ</button><button data-lang="he" aria-pressed="${S.lang==="he"}">עברית</button></div>
     <div class="group grid2" style="margin-top:8px">
-     ${couple()?`<label class="f">שם הכלה<input class="${S.lang==="en"?"ltr up":""}" type="text" id="bride" value="${esc(S.bride)}" placeholder="${S.lang==="en"?"MAAYAN":"מעיין"}" autocomplete="off"></label>
-      <label class="f">שם החתן<input class="${S.lang==="en"?"ltr up":""}" type="text" id="groom" value="${esc(S.groom)}" placeholder="${S.lang==="en"?"EVE":"איב"}" autocomplete="off"></label>`
-     :`<label class="f">שם החוגג/ת<input class="${S.lang==="en"?"ltr up":""}" type="text" id="single" value="${esc(S.single)}" placeholder="${S.lang==="en"?"DANIEL":"דניאל"}" autocomplete="off"></label>`}
+     ${couple()?`<label class="f"><span>שם הכלה <small class="only">(שם מלא בלבד)</small></span><input class="${S.lang==="en"?"ltr up":""}" type="text" id="bride" value="${esc(S.bride)}" placeholder="${S.lang==="en"?"MAAYAN":"מעיין"}" autocomplete="off"></label>
+      <label class="f"><span>שם החתן <small class="only">(שם מלא בלבד)</small></span><input class="${S.lang==="en"?"ltr up":""}" type="text" id="groom" value="${esc(S.groom)}" placeholder="${S.lang==="en"?"EVE":"איב"}" autocomplete="off"></label>`
+     :`<label class="f"><span>שם החוגג/ת <small class="only">(שם מלא בלבד)</small></span><input class="${S.lang==="en"?"ltr up":""}" type="text" id="single" value="${esc(S.single)}" placeholder="${S.lang==="en"?"DANIEL":"דניאל"}" autocomplete="off"></label>`}
      ${S.lang==="en"?`<label class="f">ואיך כותבים את זה בעברית?<input type="text" id="heName" value="${esc(S.heName)}" placeholder="${couple()?"מעיין ואיב":"דניאל"}" autocomplete="off"><small class="hint" style="font-size:14px;font-weight:400">לא חובה. עוזר לנו להגות את השם נכון בקריינות.</small></label>`:""}
      <label class="f">מתי זה קורה?<input type="date" id="date" value="${esc(S.date)}" min="${dayISO(0)}" max="${dayISO(365*3)}"></label>
-     <label class="f">איפה חוגגים?<input type="text" id="hall" value="${esc(S.hall)}" placeholder="שם האולם (הגדול או הקטן?)"></label>
      <label class="f">טלפון לחזרה<input class="ltr" type="tel" id="phone" value="${esc(S.phone)}" placeholder="05X-XXXXXXX"></label>
+     <div class="hallbox"><label class="f">איפה חוגגים?<input type="text" id="hall" value="${esc(S.hall)}" placeholder="שם האולם"></label>
+     ${isStd()?"":`<div role="group" aria-labelledby="hallq"><b id="hallq">באיזה אולם שם, הגדול או הקטן?</b><p class="hint">במקומות רבים יש שני אולמות, והמסכים שונים. חשוב לבחור.</p>
+      <div class="chips">${HALLS.map(([k,l])=>`<button class="chip ${S.hallSize===k?"on":""}" data-hall="${k}" aria-pressed="${S.hallSize===k}">${l}</button>`).join("")}</div></div>`}</div>
     </div>
     <div class="group"><h3>איך הגעתם אלינו?</h3><div class="chips">${SOURCES.map(x=>`<button class="chip ${S.src===x[0]?"on":""}" data-src="${x[0]}" aria-pressed="${S.src===x[0]}">${x[0]}</button>`).join("")}</div>
     ${S.src?`<label class="f" style="margin-top:14px;max-width:420px">${(SOURCES.find(x=>x[0]===S.src)||[])[1]}<input type="text" id="srcName" value="${esc(S.srcName)}" placeholder="${(SOURCES.find(x=>x[0]===S.src)||[])[2]}" autocomplete="off"></label>`:""}</div>`;
@@ -283,7 +297,8 @@ function render(){
     h=`<h2>מה סגרנו ביחד?</h2><p class="lead">סמנו רק את מה שיש לכם בחבילה, ו-KETA תיקח אתכם לבחור דמות לכל פתיח.</p>
     <div class="group"><h3>פתיחים ולוגו</h3><div class="chips">${PACK.map(([k,l])=>`<button class="chip ${S.pack[k]?"on":""}" data-pack="${k}" aria-pressed="${!!S.pack[k]}">${l}</button>`).join("")}</div></div>
     ${S.pack.artist?`<div class="group"><h3>כמה אמנים מפתיעים אתכם?</h3><div class="chips">${[1,2,3].map(n=>`<button class="chip ${S.artistCount===n?"on":""}" data-count="${n}">${n}</button>`).join("")}</div></div>`:""}
-    <div class="group"><h3>וסגרנו גם…</h3><div class="chips">${EXTRA.map(([k,l])=>`<button class="chip ${S.extra[k]?"on":""}" data-extra="${k}" aria-pressed="${!!S.extra[k]}">${l}</button>`).join("")}</div></div>`;
+    <div class="group"><h3>וסגרנו גם…</h3><div class="chips">${EXTRA.map(([k,l])=>{ const c=`<button class="chip ${S.extra[k]?"on":""}" data-extra="${k}" aria-pressed="${!!S.extra[k]}">${l}</button>`;
+      return HELP[k]?`<span class="chipq">${c}<button class="q" data-help="${k}" aria-label="מה זה ${HELP[k][0]}?" aria-expanded="false" aria-controls="help">?</button></span>`:c; }).join("")}</div><div class="help" id="help" role="status" hidden></div></div>`;
   } else if(key==="entrance"||key==="floor"){
     h=`<h2>${label}</h2><p class="lead">החלק הכיפי: מי תפתח לכם את הערב? ניתן לבחור דמות אחת בלבד. על המסך ובקריינות יופיע: <b class="ltr" dir="ltr">${esc(fullName())}</b></p>${pickedHTML(S[key])}${cardsHTML(key,S[key])}`;
   } else if(key==="std"){
@@ -312,7 +327,7 @@ function render(){
     ${S.logo!=null?`<div class="group"><h3>ועל איזה רקע?</h3><div class="chips"><button class="chip ${S.logoBg==="blue"?"on":""}" data-logobg="blue">כוכבים כחול</button><button class="chip ${S.logoBg==="black"?"on":""}" data-logobg="black">כוכבים שחור</button></div></div>
     <div class="stage"><img src="bg_${S.logoBg}.jpg" alt="" style="filter:none;transform:none"><div class="thirds"></div><div class="lg">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
   } else {
-    const rows=[["סוג האירוע",S.type],["שמות",`<span dir="ltr">${esc(fullName())}</span>`],["תאריך",S.date.split("-").reverse().join("/")],["אולם",esc(S.hall)],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):"")]];
+    const rows=[["סוג האירוע",S.type],["שמות",`<span dir="ltr">${esc(fullName())}</span>`],["תאריך",S.date.split("-").reverse().join("/")],["אולם",esc(hallFull())],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):"")]];
     const has=k=>st.some(x=>x[0]===k);
     if(has("std")) rows.push(["Save the Date","הסגנון ייבחר בהמשך"+(S.std.line.trim()?`<br>${esc(S.std.line)}`:"")]);
     if(has("entrance")) rows.push(["פתיח כניסה",th(S.entrance)]);
@@ -351,7 +366,7 @@ function validate(key){
     if((couple()?[S.bride,S.groom]:[S.single]).some(badName)) return S.lang==="en"?"את השם כותבים באותיות באנגלית בלבד. רוצים בעברית? בחרו \"עברית\" מעל השדה.":"את השם כותבים באותיות בעברית בלבד. רוצים באנגלית? בחרו \"אנגלית\" מעל השדה.";
     if(!S.date) return "מתי האירוע? חסר תאריך.";
     if(S.date<dayISO(0)) return "התאריך כבר עבר. בדקו את היום, החודש והשנה.";
-    if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
+    if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!isStd()&&!S.hallSize) return "באיזה אולם חוגגים, הגדול או הקטן? בחרו אפשרות אחת מתחת לשם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
     if(!S.src) return "רגע, איך הגעתם אלינו? בחרו אפשרות אחת.";
     if(["מפיק/ה","די-ג'יי","אולם","המלצה מחברים","אחר"].includes(S.src)&&!S.srcName.trim()) return "ודרך מי? כתבו שם בשורה שמתחת.";
     if(!/^0\d{8,9}$/.test(S.phone.replace(/[\s\-]/g,""))) return "מספר הטלפון לא נראה תקין. לדוגמה: 050-1234567.";
@@ -384,12 +399,18 @@ addEventListener("keydown",e=>{ if(!$("viewer").classList.contains("open")) retu
   if(e.key==="Escape") closeViewer(); if(e.key==="ArrowRight") stepViewer(-1); if(e.key==="ArrowLeft") stepViewer(1); });
 
 /* ---------- events ---------- */
+let helpPin="";   // "?" beside a service: hovering shows the explanation, a press keeps it open
+function showHelp(k){ const el=$("help"); if(!el) return; el.hidden=!k; el.innerHTML=k?`<b>${HELP[k][0]}</b><p>${HELP[k][1]}</p><p class="why">${HELP[k][2]}</p>`:"";
+  document.querySelectorAll(".q").forEach(b=>b.setAttribute("aria-expanded",String(b.dataset.help===k))); }
+$("main").addEventListener("pointerover",e=>{ const q=e.pointerType==="mouse"&&e.target.closest(".q"); if(q) showHelp(q.dataset.help); });
+$("main").addEventListener("pointerout",e=>{ if(e.pointerType==="mouse"&&e.target.closest(".q")) showHelp(helpPin); });
 $("main").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
   if(d.view!=null) return openViewer(+d.view,d.target);
+  if(d.help){ helpPin=helpPin===d.help?"":d.help; showHelp(helpPin); if(helpPin) $("help").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); return; }
   if(d.src){ if(S.src!==d.src){ S.src=d.src; S.srcName=""; } }
   else if(d.lang){ if(S.lang!==d.lang){ S.lang=d.lang; S.bride=S.groom=S.single=""; } }
-  else if(d.type){ S.type=d.type; } else if(d.pack){ S.pack[d.pack]=!S.pack[d.pack]; } else if(d.extra){ S.extra[d.extra]=!S.extra[d.extra]; }
+  else if(d.hall){ S.hallSize=d.hall; } else if(d.type){ S.type=d.type; } else if(d.pack){ S.pack[d.pack]=!S.pack[d.pack]; } else if(d.extra){ S.extra[d.extra]=!S.extra[d.extra]; }
   else if(d.count){ S.artistCount=+d.count; } else if(d.logo!=null){ S.logo=+d.logo; }
   else if(b.dataset.logobg){ S.logoBg=b.dataset.logobg; } else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
   err=""; render();
@@ -404,7 +425,7 @@ $("rail").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b
 $("back").onclick=()=>{ S.step=Math.max(0,S.step-1); err=""; render(); scrollTo(0,0); };
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwChNxCTsP5VY8h49w_1n83_hSrmYgAkScK9FjJirBesWzrS_4wXxASEZ_su9VkbiuX/exec";   // the web-app address of the events sheet script; empty = demo, nothing is sent
 function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null?"":CH[id].name;
-  return {v:1, type:S.type, lang:S.lang, display:fullName(), heName:(S.lang==="he"?fullName():S.heName).trim(), date:S.date, hall:S.hall.trim(), phone:S.phone.trim(),
+  return {v:1, type:S.type, lang:S.lang, display:fullName(), heName:(S.lang==="he"?fullName():S.heName).trim(), date:S.date, hall:hallFull(), phone:S.phone.trim(),
     src:S.src, srcName:S.srcName.trim(), pack:PACK.map(x=>x[0]).filter(has), extra:EXTRA.filter(x=>S.extra[x[0]]).map(x=>x[1]),
     entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
     after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj.trim().toUpperCase()}:null,
