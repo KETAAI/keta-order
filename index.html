@@ -220,7 +220,7 @@ function logoSVG(i){
     <text x="100" y="118" text-anchor="middle" font-family="Cormorant Garamond" font-size="56" ${W}>${mono}</text>`,
    `<line x1="24" y1="78" x2="80" y2="78" ${L}/><line x1="120" y1="78" x2="176" y2="78" ${L}/><circle cx="95" cy="78" r="6" ${L}/><circle cx="105" cy="78" r="6" ${L}/>
     <text x="100" y="108" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="15" letter-spacing="1.5" ${W} ${names.length>16?'textLength="150" lengthAdjust="spacingAndGlyphs"':""}>${names}</text>
-    <line x1="24" y1="126" x2="60" y2="126" ${L}/><line x1="140" y1="126" x2="176" y2="126" ${L}/>
+    <line x1="24" y1="126" x2="${S.type==="חתונה"?60:40}" y2="126" ${L}/><line x1="${S.type==="חתונה"?140:160}" y1="126" x2="176" y2="126" ${L}/>
     <text x="100" y="130" text-anchor="middle" font-family="Cinzel" font-size="9" letter-spacing="4" ${W}>${S.type==="חתונה"?"WEDDING":"CELEBRATION"}</text>`,
    `<path d="M52,44 h96 v62 q0,40 -48,58 q-48,-18 -48,-58 z" ${L} stroke-width="1.5"/><path d="M60,52 h80 v54 q0,33 -40,48 q-40,-15 -40,-48 z" ${L} stroke-width=".6"/>
     <text x="100" y="86" text-anchor="middle" font-family="Cinzel" font-size="12" letter-spacing="2" ${W}>${a}</text>
