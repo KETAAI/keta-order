@@ -50,8 +50,9 @@ input::placeholder{color:#ffffff;opacity:.2;font-weight:400}
 .chip.on{border-color:var(--accent);background:#10204f;color:var(--accent);font-weight:700}
 .group{margin-top:40px}
 .only{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}
-.hallbox{grid-column:1/-1;border:2px solid var(--accent);background:#10204f66;padding:18px;display:grid;gap:18px}
-.hallbox label.f{max-width:420px}.hallbox b{font-size:20px}.hallbox .hint{margin:4px 0 12px;font-size:16px}
+.mini{display:flex;gap:6px;margin-top:8px}
+.mini button{font-size:15px;color:var(--text);background:none;border:1px solid var(--accent);border-radius:6px;padding:4px 12px;min-height:36px}
+.mini button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .chipq{display:inline-flex;align-items:stretch}
 .q{width:46px;min-height:44px;border:1px solid var(--line);border-inline-start:0;background:var(--surface);color:var(--accent);font-weight:800;font-size:20px;padding:0}
 .q:hover,.q[aria-expanded=true]{background:var(--accent);color:var(--accent-ink)}
@@ -195,7 +196,7 @@ const PACK=[["entrance","פתיח כניסה"],["floor","פתיח רחבת רי�
 const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops20","לופים וויזואלים 20 דקות"],["loops55","לופים וויזואלים 55 דקות"],["vj","VJ, איש מסכים · לכל הערב"]];
 const LOOPS=["לופים וויזואלים","סרטונים ויזואליים מוכנים למסכי האולם, שמתנגנים בלופ בזמן הריקודים ומשתלבים עם האווירה ברחבה.","תכנים ייחודיים שאין בשום מקום אחר: אנחנו יוצרים אותם בעצמנו ומחדשים כל הזמן. המסכים שלכם ייראו אחרת, ברמה של מופע."];
 const HELP={loops20:LOOPS,loops55:LOOPS,vj:["VJ, איש מסכים","איש מקצוע מטעמנו שמגיע לאירוע, מתחבר למסכים של האולם ושולט בכל התוכן שעולה עליהם. כמו שדי-ג'יי מנגן בלייב, ה-VJ יוצר את הוויזואלים בלייב: בהתאם למוזיקה, לקצב ולאווירה ברחבה.","ככה המסכים חיים יחד עם הרחבה, וכל רגע בערב מקבל את הוויזואל שלו."]};
-const HALLS=[["גדול","האולם הגדול"],["קטן","האולם הקטן"],["אחד","יש שם רק אולם אחד"]];
+const HALLS=[["גדול","אולם גדול"],["קטן","אולם קטן"]];
 const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["טיק טוק","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
 const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Save the Date","אחר"];
 
@@ -207,7 +208,7 @@ let err="", pickTarget=null, vIndex=0, lastKey="";
 const BOOTH_URL="https://linktr.ee/keta.ai"; // gallery link for the after-party booths, to be filled in
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isStd=()=>S.type==="Save the Date";
-const hallFull=()=>{ const h=S.hall.trim(); return isStd()||!S.hallSize?h:(S.hallSize==="אחד"?h:h.replace(/[\s,\-]*\(?(ה?אולם\s+)?ה?(גדול|קטן)\)?$/,"").trim()+" "+S.hallSize).trim(); };
+const hallFull=()=>{ const h=S.hall.trim(); return isStd()||!S.hallSize?h:(h.replace(/[\s,\-]*\(?(ה?אולם\s+)?ה?(גדול|קטן)\)?$/,"").trim()+" "+S.hallSize).trim(); };
 const couple=()=>S.type==="חתונה"||isStd();
 const A=()=>(couple()?S.bride:S.single).trim().toUpperCase()||"NAME", B=()=>S.groom.trim().toUpperCase()||"NAME";
 const fullName=()=>couple()?`${A()} & ${B()}`:A();
@@ -286,10 +287,9 @@ function render(){ helpPin="";
      :`<label class="f"><span>שם החוגג/ת <small class="only">(שם מלא בלבד)</small></span><input class="${S.lang==="en"?"ltr up":""}" type="text" id="single" value="${esc(S.single)}" placeholder="${S.lang==="en"?"DANIEL":"דניאל"}" autocomplete="off"></label>`}
      ${S.lang==="en"?`<label class="f">ואיך כותבים את זה בעברית?<input type="text" id="heName" value="${esc(S.heName)}" placeholder="${couple()?"מעיין ואיב":"דניאל"}" autocomplete="off"><small class="hint" style="font-size:14px;font-weight:400">לא חובה. עוזר לנו להגות את השם נכון בקריינות.</small></label>`:""}
      <label class="f">מתי זה קורה?<input type="date" id="date" value="${esc(S.date)}" min="${dayISO(0)}" max="${dayISO(365*3)}"></label>
+     <div class="hallf"><label class="f">איפה חוגגים?<input type="text" id="hall" value="${esc(S.hall)}" placeholder="שם האולם"></label>
+     ${isStd()?"":`<div class="mini" role="group" aria-label="אולם גדול או קטן">${HALLS.map(([k,l])=>`<button data-hall="${k}" aria-pressed="${S.hallSize===k}">${l}</button>`).join("")}</div>`}</div>
      <label class="f">טלפון לחזרה<input class="ltr" type="tel" id="phone" value="${esc(S.phone)}" placeholder="05X-XXXXXXX"></label>
-     <div class="hallbox"><label class="f">איפה חוגגים?<input type="text" id="hall" value="${esc(S.hall)}" placeholder="שם האולם"></label>
-     ${isStd()?"":`<div role="group" aria-labelledby="hallq"><b id="hallq">באיזה אולם שם, הגדול או הקטן?</b><p class="hint">במקומות רבים יש שני אולמות, והמסכים שונים. חשוב לבחור.</p>
-      <div class="chips">${HALLS.map(([k,l])=>`<button class="chip ${S.hallSize===k?"on":""}" data-hall="${k}" aria-pressed="${S.hallSize===k}">${l}</button>`).join("")}</div></div>`}</div>
     </div>
     <div class="group"><h3>איך הגעתם אלינו?</h3><div class="chips">${SOURCES.map(x=>`<button class="chip ${S.src===x[0]?"on":""}" data-src="${x[0]}" aria-pressed="${S.src===x[0]}">${x[0]}</button>`).join("")}</div>
     ${S.src?`<label class="f" style="margin-top:14px;max-width:420px">${(SOURCES.find(x=>x[0]===S.src)||[])[1]}<input type="text" id="srcName" value="${esc(S.srcName)}" placeholder="${(SOURCES.find(x=>x[0]===S.src)||[])[2]}" autocomplete="off"></label>`:""}</div>`;
@@ -366,7 +366,7 @@ function validate(key){
     if((couple()?[S.bride,S.groom]:[S.single]).some(badName)) return S.lang==="en"?"את השם כותבים באותיות באנגלית בלבד. רוצים בעברית? בחרו \"עברית\" מעל השדה.":"את השם כותבים באותיות בעברית בלבד. רוצים באנגלית? בחרו \"אנגלית\" מעל השדה.";
     if(!S.date) return "מתי האירוע? חסר תאריך.";
     if(S.date<dayISO(0)) return "התאריך כבר עבר. בדקו את היום, החודש והשנה.";
-    if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!isStd()&&!S.hallSize) return "באיזה אולם חוגגים, הגדול או הקטן? בחרו אפשרות אחת מתחת לשם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
+    if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!isStd()&&!S.hallSize) return "אולם גדול או אולם קטן? בחרו מתחת לשם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
     if(!S.src) return "רגע, איך הגעתם אלינו? בחרו אפשרות אחת.";
     if(["מפיק/ה","די-ג'יי","אולם","המלצה מחברים","אחר"].includes(S.src)&&!S.srcName.trim()) return "ודרך מי? כתבו שם בשורה שמתחת.";
     if(!/^0\d{8,9}$/.test(S.phone.replace(/[\s\-]/g,""))) return "מספר הטלפון לא נראה תקין. לדוגמה: 050-1234567.";
