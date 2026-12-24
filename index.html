@@ -273,7 +273,7 @@ function render(){
       <label class="f">שם החתן<input class="${S.lang==="en"?"ltr up":""}" type="text" id="groom" value="${esc(S.groom)}" placeholder="${S.lang==="en"?"EVE":"איב"}" autocomplete="off"></label>`
      :`<label class="f">שם החוגג/ת<input class="${S.lang==="en"?"ltr up":""}" type="text" id="single" value="${esc(S.single)}" placeholder="${S.lang==="en"?"DANIEL":"דניאל"}" autocomplete="off"></label>`}
      ${S.lang==="en"?`<label class="f">ואיך כותבים את זה בעברית?<input type="text" id="heName" value="${esc(S.heName)}" placeholder="${couple()?"מעיין ואיב":"דניאל"}" autocomplete="off"><small class="hint" style="font-size:14px;font-weight:400">לא חובה. עוזר לנו להגות את השם נכון בקריינות.</small></label>`:""}
-     <label class="f">מתי זה קורה?<input type="date" id="date" value="${esc(S.date)}" min="${dayISO(1)}" max="${dayISO(365*3)}"></label>
+     <label class="f">מתי זה קורה?<input type="date" id="date" value="${esc(S.date)}" min="${dayISO(0)}" max="${dayISO(365*3)}"></label>
      <label class="f">איפה חוגגים?<input type="text" id="hall" value="${esc(S.hall)}" placeholder="שם האולם (הגדול או הקטן?)"></label>
      <label class="f">טלפון לחזרה<input class="ltr" type="tel" id="phone" value="${esc(S.phone)}" placeholder="05X-XXXXXXX"></label>
     </div>
@@ -350,7 +350,7 @@ function validate(key){
     if(couple()?!(S.bride.trim()&&S.groom.trim()):!S.single.trim()) return "רגע, חסר שם. כותבים אותו באנגלית.";
     if((couple()?[S.bride,S.groom]:[S.single]).some(badName)) return S.lang==="en"?"את השם כותבים באותיות באנגלית בלבד. רוצים בעברית? בחרו \"עברית\" מעל השדה.":"את השם כותבים באותיות בעברית בלבד. רוצים באנגלית? בחרו \"אנגלית\" מעל השדה.";
     if(!S.date) return "מתי האירוע? חסר תאריך.";
-    if(S.date<dayISO(1)) return "התאריך צריך להיות בעתיד. בדקו את היום, החודש והשנה.";
+    if(S.date<dayISO(0)) return "התאריך כבר עבר. בדקו את היום, החודש והשנה.";
     if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
     if(!S.src) return "רגע, איך הגעתם אלינו? בחרו אפשרות אחת.";
     if(["מפיק/ה","די-ג'יי","אולם","המלצה מחברים","אחר"].includes(S.src)&&!S.srcName.trim()) return "ודרך מי? כתבו שם בשורה שמתחת.";

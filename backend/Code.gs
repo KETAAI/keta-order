@@ -53,7 +53,7 @@ function ko_validate(o) {
   if (!s(o.display, 80) || !s(o.type, 30) || !s(o.hall, 80) || !s(o.phone, 20) || !s(o.src, 30)) return 'missing fields';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return 'bad date';
   var d = new Date(o.date + 'T12:00:00'), now = new Date();
-  if (isNaN(d) || d < now || d > new Date(now.getTime() + 3 * 366 * 86400000)) return 'bad date';
+  if (isNaN(d) || o.date < Utilities.formatDate(now, 'Asia/Jerusalem', 'yyyy-MM-dd') || d > new Date(now.getTime() + 3 * 366 * 86400000)) return 'bad date';
   if (JSON.stringify(o).length > 6000) return 'too long';
   return '';
 }
