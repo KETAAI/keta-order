@@ -77,7 +77,7 @@ function ko_validate(o) {
     var q = o.std, t = function (x, max) { return typeof x === 'string' && x.length <= max; };
     if (['note', 'dog', 'run'].indexOf(q.film) < 0 || !s(q.filmName, 40) || !/^[0-9a-f]{24}$/.test(q.oid) || q.ok18 !== true) return 'bad save the date';
     if (!t(q.glasses, 10) || !t(q.dogName, 40) || !t(q.heBride, 40) || !t(q.heGroom, 40) || !t(q.notes, 300)) return 'bad save the date';
-    if (!Array.isArray(q.files) || q.files.length < 8 || q.files.length > KO_FILES_PER_ORDER) return 'missing photos';
+    if (!Array.isArray(q.files) || q.files.length < 6 || q.files.length > KO_FILES_PER_ORDER) return 'missing photos';
     var have = ko_fileNames(q.oid);
     if (!q.files.every(function (n) { return KO_FILE_NAME.test(n) && have.indexOf(n) >= 0; })) return 'missing photos';
   }
