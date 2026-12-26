@@ -18,6 +18,11 @@
 .sd .sdwhy{list-style:none;margin:10px 0 0;padding:0;color:var(--bad);font-size:16px;line-height:1.4}.sd .sdwhy li{margin-top:4px}
 .sd .say{background:#fff;color:#0a0e1f;border-radius:6px;padding:20px;margin:12px 0;font-size:20px;line-height:1.6}.sd audio{width:100%;max-width:460px;display:block;margin:12px 0}
 .sd .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sd .take{display:inline-flex;align-items:center;position:relative;cursor:pointer}.sd .take:focus-within{outline:2px solid var(--accent);outline-offset:3px}.sd .okv{color:#8fe3b4;font-weight:700}.sd .badv{color:var(--bad);font-weight:700}
+.sd .person>.okv,.sd .person>.badv{margin:0 0 12px}.sd .clip{display:grid;grid-template-columns:minmax(0,460px) 44px;align-items:center;gap:4px;margin:10px 0}.sd .clip audio{margin:0}.sd .clip p{grid-column:1/-1;margin:0}.sd .say{scroll-margin-top:10px}.sd .tip{margin:10px 0 14px}
+.sd .clip .x{width:44px;height:44px;border:0;background:none;color:#fff;padding:0}.sd .clip .x::before{content:"×";font:700 26px/1 Arial}
+.sd .recb{display:inline-flex;align-items:center;gap:12px;min-height:56px;font-size:20px}.sd .recb i{width:14px;height:14px;border-radius:50%;background:#e5342b;flex:none}
+.sd .recb.stop{background:#e5342b;border-color:#e5342b;color:#fff}.sd .recb.stop i{background:#fff;border-radius:2px}.sd .quiet{background:none;border-color:transparent;padding-inline:4px;min-height:44px;color:var(--muted);text-decoration:underline;text-underline-offset:5px;font-weight:400}
+.sd .acts.live{position:sticky;bottom:96px;z-index:5;background:#0a0e1f;border:1px solid #e5342b;border-radius:6px;padding:12px;margin-bottom:12px}.sd .clock{font:800 26px/1 var(--display);font-variant-numeric:tabular-nums;min-width:62px}.sd .acts.live span{color:var(--muted);font-size:16px}
 .sd textarea{background:var(--surface);border:1px solid var(--line);padding:11px 12px;color:#fff;font:inherit;width:100%}
 .sdth{display:flex;align-items:center;gap:12px}.sdth img{width:54px;height:72px;object-fit:cover;border-radius:4px}
 #sdHelp{border:1px solid var(--line);border-radius:8px;background:#0a0e1f;color:#fff;max-width:760px;width:calc(100% - 24px);max-height:calc(100% - 24px);padding:24px}#sdHelp::backdrop{background:#000c}
