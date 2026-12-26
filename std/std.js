@@ -66,7 +66,7 @@ async function inspect(p,k){
  const b=await PhotoAI.body(c,m);if(b.hips<.35||b.knees<.35)return "לא רואים גוף מלא. צריך תמונה בעמידה, מהראש ולפחות עד הברכיים.";return m.h<34?"האדם בתמונה רחוק מדי.":""}
 // who is who: every photo is compared with the others, across both sides
 function people(){
- const all=Object.values(P).flat();all.forEach(p=>p.who="");if(!all.some(p=>p.f))return;
+ const all=Object.values(P).flat();all.forEach(p=>p.who="");P.dog.forEach((p,i)=>{if(P.dog.findIndex(q=>q.w===p.w&&q.h===p.h&&q.blob.size===p.blob.size)<i)p.who="התמונה הזאת כבר כאן. צריך תמונה אחרת."});if(!all.some(p=>p.f))return;
  const like=PhotoAI.like,ok=k=>P[k].filter(p=>!p.wait&&!p.err&&p.f),near=(p,q)=>like(p.f[0].e,q.f[0].e)>.34,avg=(p,L)=>{const x=L.filter(q=>q!==p);return x.length?x.reduce((t,q)=>t+like(p.f[0].e,q.f[0].e),0)/x.length:-1},main=(all,other)=>{const L0=all.filter(p=>!(avg(p,other)>.46&&avg(p,other)>avg(p,all))),L=L0.length?L0:all;let best=[];for(const p of L){const g=L.filter(q=>near(p,q));if(g.length>best.length)best=g}return best};
  const b=[...ok("brideFace"),...ok("brideSmile")],g=[...ok("groomFace"),...ok("groomSmile")],B=main(b,g),G=main(g,b),ref=L=>p=>Math.max(...L.filter(q=>q!==p).map(q=>like(p.f[0].e,q.f[0].e)),-1),NAME={bride:"הכלה",groom:"החתן"};
  if(b.length&&g.length&&b.every(p=>avg(p,g)>.46)&&g.every(p=>avg(p,b)>.46)){for(const p of [...b,...g])p.who="אותו אדם מופיע גם אצל הכלה וגם אצל החתן. הסירו אותו מהצד הלא נכון.";return}
