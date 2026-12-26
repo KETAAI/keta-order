@@ -73,7 +73,7 @@ function ko_validate(o) {
   var opt = function (x, max) { return x === undefined || x === null || (typeof x === 'string' && x.length <= max); };
   if (!opt(o.heName, 80) || !opt(o.srcName, 80) || !opt(o.entrance, 60) || !opt(o.floor, 60)) return 'bad fields';
   if (!Array.isArray(o.pack) || !(o.extra == null || Array.isArray(o.extra)) || !(o.artists == null || Array.isArray(o.artists))) return 'bad fields';
-  if (o.std) {
+  if (o.std && o.std.film !== undefined) {      // an order from the page as it was before the films has only a line of text
     var q = o.std, t = function (x, max) { return typeof x === 'string' && x.length <= max; };
     if (['note', 'dog', 'run'].indexOf(q.film) < 0 || !s(q.filmName, 40) || !/^[0-9a-f]{24}$/.test(q.oid) || q.ok18 !== true) return 'bad save the date';
     if (!t(q.glasses, 10) || !t(q.dogName, 40) || !t(q.heBride, 40) || !t(q.heGroom, 40) || !t(q.notes, 300)) return 'bad save the date';
@@ -144,7 +144,8 @@ function ko_summary(o) {
   if (o.after && o.after.ch) parts.push('אפטר: ' + o.after.ch + ' / ' + (o.after.name || o.display) + ' / DJ ' + o.after.dj);
   (o.artists || []).forEach(function (a, i) { parts.push('אמן ' + (i + 1) + ': ' + a.ch + ' / ' + a.name); });
   if (o.logo) parts.push('לוגו: אפשרות ' + o.logo);
-  if (o.std) {
+  if (o.std && !o.std.film) parts.push('Save the Date: סגנון עוד לא נבחר' + (o.std.line ? ' | ' + String(o.std.line).slice(0, 60) : ''));
+  if (o.std && o.std.film) {
     var q = o.std;
     parts.push('Save the Date: ' + q.filmName, q.files.length + ' קבצים (תמונות' + (q.film === 'dog' ? ' והקלטות' : '') + ')', 'משקפי ראייה: ' + q.glasses);
     if (q.dogName) parts.push('הכלב: ' + q.dogName, 'בעברית: ' + q.heBride + ' ו' + q.heGroom);
@@ -206,7 +207,7 @@ function ko_noteStd(ss, o) {
   var rows = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 2).getDisplayValues(), day = ko_sheetDate(o.date);
   for (var i = 1; i < rows.length; i++) if (rows[i][0].trim() === day && o.heName && ko_sameCouple(o.heName, rows[i][1])) {
     var c = sh.getRange(i + 1, KO_SOURCE_COL), was = String(c.getDisplayValue() || '');
-    c.setValue((was ? was + ' | ' : '') + 'KETA ORDER · Save the Date: ' + o.std.filmName);
+    c.setValue((was ? was + ' | ' : '') + 'KETA ORDER · Save the Date' + (o.std.filmName ? ': ' + o.std.filmName : ''));
     return { found: true, where: name + ' · שורה ' + (i + 1) };
   }
   return { found: false, where: 'Save the Date, לא נוספה שורה ב' + name };
