@@ -7,6 +7,7 @@
  */
 var KO_LOG_TAB = '_הזמנות KETA ORDER';
 var KO_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+var KO_DAILY_MAX = 60;                 // beyond this nothing more is written that day (a flood, not customers)
 var KO_DAILY_AUTO_LIMIT = 10;          // orders per day that go straight to production; the rest wait for approval
 var KO_SOURCE_COL = 16;                // column P: "מקור"
 var KO_NOTE_COL = 11;                  // column K: free notes
@@ -33,14 +34,16 @@ function doPost(e) {
     if (o.hp) return ko_json({ ok: true });                       // honeypot: pretend success, store nothing
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var over = ko_overDailyLimit();
+    var n = ko_countToday();
+    if (n > KO_DAILY_MAX) return ko_json({ ok: false, error: 'busy' });
+    var over = n > KO_DAILY_AUTO_LIMIT;
     var status = o.std ? 'ממתין לאישור שלך (Save the Date)' : over ? 'ממתין לאישור (תקרה יומית)' : 'חדש';     // a Save the Date film never starts by itself
     var placed = o.std ? ko_noteStd(ss, o) : ko_placeInMonthTab(ss, o);
     var log = ss.getSheetByName(KO_LOG_TAB);
     log.appendRow([
       Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm:ss'),
-      o.display, o.heName || '', ko_displayDate(o.date), o.type, o.hall, "'" + o.phone,
-      o.src + (o.srcName ? ' · ' + o.srcName : ''),
+      ko_text(o.display), ko_text(o.heName), ko_displayDate(o.date), ko_text(o.type), ko_text(o.hall), "'" + o.phone,
+      ko_text(o.src + (o.srcName ? ' · ' + o.srcName : '')),
       ko_summary(o), placed.where, placed.found ? 'כן' : 'לא נמצא ביומן האירועים', '', status
     ]);
     return ko_json({ ok: true, status: status });
@@ -56,6 +59,8 @@ function ko_json(obj) {
 }
 
 /* ---------- checks ---------- */
+// What a visitor typed is always stored as text: a value that starts like a formula must never run inside the sheet.
+function ko_text(x) { x = String(x || ''); return /^[\s]*[=+\-@']/.test(x) ? "'" + x : x; }
 function ko_validate(o) {
   if (!o || o.v !== 1) return 'bad request';
   var s = function (x, max) { return typeof x === 'string' && x.length > 0 && x.length <= max; };
@@ -64,6 +69,10 @@ function ko_validate(o) {
   var d = new Date(o.date + 'T12:00:00'), now = new Date();
   if (isNaN(d) || o.date < Utilities.formatDate(now, 'Asia/Jerusalem', 'yyyy-MM-dd') || d > new Date(now.getTime() + 3 * 366 * 86400000)) return 'bad date';
   if (JSON.stringify(o).length > 6000) return 'too long';
+  if (!/^[0-9+() -]{7,20}$/.test(o.phone)) return 'bad phone';
+  var opt = function (x, max) { return x === undefined || x === null || (typeof x === 'string' && x.length <= max); };
+  if (!opt(o.heName, 80) || !opt(o.srcName, 80) || !opt(o.entrance, 60) || !opt(o.floor, 60)) return 'bad fields';
+  if (!Array.isArray(o.pack) || !(o.extra == null || Array.isArray(o.extra)) || !(o.artists == null || Array.isArray(o.artists))) return 'bad fields';
   if (o.std) {
     var q = o.std, t = function (x, max) { return typeof x === 'string' && x.length <= max; };
     if (['note', 'dog', 'run'].indexOf(q.film) < 0 || !s(q.filmName, 40) || !/^[0-9a-f]{24}$/.test(q.oid) || q.ok18 !== true) return 'bad save the date';
@@ -75,12 +84,12 @@ function ko_validate(o) {
   return '';
 }
 
-function ko_overDailyLimit() {
+function ko_countToday() {
   var p = PropertiesService.getScriptProperties();
   var key = 'n_' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyyMMdd');
   var n = Number(p.getProperty(key) || 0) + 1;
   p.setProperty(key, String(n));
-  return n > KO_DAILY_AUTO_LIMIT;
+  return n;
 }
 
 /* ---------- writing into the month tab ---------- */
@@ -121,7 +130,7 @@ function ko_placeInMonthTab(ss, o) {
   }
   sh.insertRowAfter(after);
   var r = after + 1;
-  sh.getRange(r, 1, 1, 7).setValues([[day, o.heName || o.display, o.hall].concat(picks)]);
+  sh.getRange(r, 1, 1, 7).setValues([[day, ko_text(o.heName || o.display), ko_text(o.hall)].concat(picks)]);
   sh.getRange(r, 1).setNumberFormat('@');
   sh.getRange(r, KO_NOTE_COL).setValue('לא נמצא ביומן האירועים');
   sh.getRange(r, KO_SOURCE_COL).setValue('KETA ORDER · ' + ko_summary(o));

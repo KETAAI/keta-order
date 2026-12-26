@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KETA · בחירת פתיחים</title>
-<meta name="claude:search" content="Prototype of a Hebrew client order form for event opener videos. The client enters event details, marks what the package includes, picks an avatar character for each opener, builds a monogram logo live from the names, and confirms a final locked summary. Dark stage-style multi-step wizard with character cards and a full-screen viewer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@700;800;900&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Italiana&display=swap" rel="stylesheet">
+<!-- the page may load only from itself, talk only to the sheet script, and embed only YouTube -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="בוחרים את הדמויות, השמות והלוגו לפתיחים של האירוע שלכם. כמה דקות, והכול אצלנו.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="KETA">
+<meta property="og:title" content="KETA · בחירת פתיחים"><meta property="og:description" content="בוחרים את הדמויות, השמות והלוגו לפתיחים של האירוע שלכם. כמה דקות, והכול אצלנו.">
+<meta property="og:url" content="https://ketaai.github.io/keta-order/"><meta property="og:image" content="https://ketaai.github.io/keta-order/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ketaai.github.io/keta-order/"><link rel="icon" href="icon.png">
+<link rel="preload" as="style" href="fonts/fonts.css"><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* layout: one centred column wizard, sticky step rail on top, sticky action bar at the bottom */
 :root{
@@ -45,13 +51,15 @@ input::placeholder{color:#ffffff;opacity:.2;font-weight:400}
 .lang{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:15px;color:var(--muted)}
 .lang button{font:inherit;font-size:15px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 12px;cursor:pointer}
 .lang button[aria-pressed=true]{color:var(--text);border-color:var(--accent);background:#10204f}
-.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}.chip{min-width:46px}
+[data-lang]{min-height:44px!important}
+.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:44px;padding-top:12px;border-top:1px solid #ffffff22;font-size:15px;color:var(--muted)}.foot a{color:var(--muted);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}.foot p{margin:0;flex-basis:100%}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:10px 16px}
 .chip.on{border-color:var(--accent);background:#10204f;color:var(--accent);font-weight:700}
 .group{margin-top:40px}
 .only{font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}
 .mini{display:flex;gap:6px;margin-top:8px}
-.mini button{font-size:15px;color:var(--text);background:none;border:1px solid var(--accent);border-radius:6px;padding:4px 12px;min-height:36px}
+.mini button{font-size:15px;color:var(--text);background:none;border:1px solid var(--accent);border-radius:6px;padding:4px 12px;min-height:44px}
 .mini button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .chipq{display:inline-flex;align-items:stretch}
 .q{width:46px;min-height:44px;border:1px solid var(--line);border-inline-start:0;background:var(--surface);color:var(--accent);font-weight:800;font-size:20px;padding:0}
@@ -116,7 +124,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
 .confirm input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
 .warn{border-color:#8a4a2c;background:#1f100acc}
 .err{color:var(--bad);font-weight:700;min-height:1.5em;margin:10px 0 0}
-.err:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:40;background:var(--bad);color:#fff;padding:12px 18px;border-radius:6px;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 30px #000a;min-height:0}
+.err:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:40;background:var(--bad);color:#1a0604;padding:12px 18px;border-radius:6px;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 30px #000a;min-height:0}
 .bar{position:fixed;inset-inline:0;bottom:0;background:#06070df2;border-top:1px solid var(--line);padding:12px 16px}
 .bar div{max-width:860px;margin:0 auto;display:flex;gap:10px;justify-content:space-between}
 .btn{border-radius:0;padding:12px 26px;border:1px solid var(--line);background:var(--surface);font-weight:700}
@@ -169,7 +177,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
 .plist button:hover,.plist button:focus{background:var(--accent);color:var(--accent-ink);outline:0}
 .pick .hint{margin:10px 0 0}#djbox{scroll-margin:110px}
 table.sum.ed td{vertical-align:middle}table.sum.ed td:first-child{width:30%}table.sum.ed td:last-child{width:1%;text-align:end;padding-inline-end:0}
-.edit{border:1px solid var(--accent);background:none;color:#fff;border-radius:6px;font-size:15px;padding:4px 12px;min-height:36px;white-space:nowrap}.edit:hover{background:var(--accent);color:var(--accent-ink)}
+.edit{border:1px solid var(--accent);background:none;color:#fff;border-radius:6px;font-size:15px;padding:4px 12px;min-height:44px;white-space:nowrap}.edit:hover{background:var(--accent);color:var(--accent-ink)}
 .lgth{display:block;width:128px;height:128px;background:#000 center/cover;border:1px solid var(--line)}.lgth svg{width:100%;height:100%;display:block}
 .offer figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .offer .more{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;min-height:44px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent)}
@@ -189,6 +197,7 @@ table.sum.ed td{vertical-align:middle}table.sum.ed td:first-child{width:30%}tabl
   <header><h1>KETA</h1><span class="demo"></span></header>
   <nav class="rail" id="rail" aria-label="שלבים"></nav>
   <main id="main"></main>
+  <footer class="foot"><p>הפרטים שלכם משמשים אותנו רק כדי להכין את ההזמנה.</p><a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></footer>
 </div>
 <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0">
 <div class="bar"><div><button class="btn" id="back">חזרה</button><button class="btn main" id="next">המשך</button></div></div>
@@ -240,7 +249,7 @@ let sending=false, editing=false;   // editing: a step opened from the summary
 let err="", pickTarget=null, vIndex=0, lastKey="";
 const SHLOMI="972506590304";   // Shlomi, after-party booths
 const BOOTHS=[["eagle","נשר","EAGLE"],["tree","העץ הלבן","WHITE TREE"],["petra","פטרה","PETRA"],["maroc","מרוקאית","MOROCCO"],["green","העץ הירוק","GREEN TREE"],["tulum","טולום","TULUM"],["jungle","ג'ונגל, פיל או ראם","JUNGLE"],["bamboo","קשת מניפה","BAMBOO FAN"],["circle","עיגול עם קשת","ROUND"],["burning","ברנינג מן","BURNING MAN"],["armin","ארמין","ARMIN"],["candles","נרות","CANDLES"]];
-const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isStd=()=>S.type==="Save the Date";
 const hallFull=()=>{ const h=S.hall.trim(); return isStd()||!S.hallSize?h:(h.replace(/[\s,\-]*\(?(ה?אולם\s+)?ה?(גדול|קטן)\)?$/,"").trim()+" "+S.hallSize).trim(); };
 const couple=()=>S.type==="חתונה"||isStd();
@@ -411,8 +420,9 @@ function validate(key){
 
 /* ---------- viewer ---------- */
 let vList=[], vBooth=false;
-function openBooth(i){ vBooth=true; vIndex=i; showViewer(); $("viewer").classList.add("open"); $("vclose").focus(); }
-function openViewer(i,target){ vBooth=false; vIndex=i; pickTarget=target; vList=listFor(target).map(c=>c.id); showViewer(); $("viewer").classList.add("open"); $("vpick").focus(); }
+let vFrom=null; const behind=on=>document.querySelectorAll(".wrap,.bar").forEach(e=>e.inert=on);
+function openBooth(i){ vFrom=document.activeElement; behind(true); vBooth=true; vIndex=i; showViewer(); $("viewer").classList.add("open"); $("vclose").focus(); }
+function openViewer(i,target){ vFrom=document.activeElement; behind(true); vBooth=false; vIndex=i; pickTarget=target; vList=listFor(target).map(c=>c.id); showViewer(); $("viewer").classList.add("open"); $("vpick").focus(); }
 function showViewer(){ err=""; const eb=document.querySelector("#main .err"); if(eb) eb.textContent="";
   $("vpick").parentNode.style.visibility=vBooth?"hidden":""; $("vscreen").classList.toggle("photo",vBooth);
   if(vBooth){ const b=BOOTHS[vIndex]; $("vname").textContent=b[1]; $("vcount").textContent=(vIndex+1)+" / "+BOOTHS.length; $("vscreen").classList.remove("wide"); $("vscreen").innerHTML=`<img src="img/b_${b[0]}.jpg" alt="עמדת ${b[1]}">`; return; }
@@ -423,7 +433,7 @@ function showViewer(){ err=""; const eb=document.querySelector("#main .err"); if
     :id?`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="לצפייה בסרטון הדוגמה של ${esc(c.name)} ביוטיוב"><img src="yt/${id}.jpg" alt=""><span class="pbtn" aria-hidden="true">▶</span><em>לחצו לצפייה בסרטון הדוגמה</em></a>`
     :`<img src="${c.img}" alt=""><p>סרטון הדוגמה של הדמות הזו יעלה בקרוב</p>`; }
 function stepViewer(d){ if(vBooth){ vIndex=(vIndex+d+BOOTHS.length)%BOOTHS.length; return showViewer(); } const k=vList.indexOf(vIndex); vIndex=vList[(k+d+vList.length)%vList.length]; showViewer(); }
-function closeViewer(){ $("viewer").classList.remove("open"); $("vscreen").innerHTML=""; }
+function closeViewer(){ $("viewer").classList.remove("open"); $("vscreen").innerHTML=""; behind(false); if(vFrom&&vFrom.isConnected) vFrom.focus({preventScroll:true}); }
 $("viewer").addEventListener("click",e=>{ if(e.target.id==="viewer"||e.target.classList.contains("mid")) closeViewer(); });
 $("vclose").onclick=closeViewer; $("vprev").onclick=()=>stepViewer(-1); $("vnext").onclick=()=>stepViewer(1);
 $("vpick").onclick=()=>{ const t=pickTarget;
