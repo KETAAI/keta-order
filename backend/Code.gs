@@ -10,6 +10,12 @@ var KO_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','י�
 var KO_DAILY_AUTO_LIMIT = 10;          // orders per day that go straight to production; the rest wait for approval
 var KO_SOURCE_COL = 16;                // column P: "מקור"
 var KO_NOTE_COL = 11;                  // column K: free notes
+var KO_PHOTO_FOLDER = 'KETA Save the Date';   // private Drive folder; the production system moves the files to the couple's Dropbox folder
+var KO_KEY = '__KEY__';                // lets the production system collect the photos; filled in only in the copy that is pasted, never in a repository
+var KO_FILE_MAX = 6000000;             // bytes per file
+var KO_FILES_PER_ORDER = 30;
+var KO_FILES_PER_DAY = 400;
+var KO_FILE_NAME = /^(?:(?:brideFace|brideSmile|brideBody|groomFace|groomSmile|groomBody|both|dog)-[1-4]\.jpg|voice-(?:groom|bride)\.[a-z0-9]{2,4})$/;
 
 function doGet() {
   return ko_json({ ok: true, service: 'KETA ORDER' });
@@ -18,15 +24,18 @@ function doGet() {
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(20000);
     var o = JSON.parse(e.postData.contents);
+    if (o && o.file) return ko_json(ko_savePhoto(o.file, lock));
+    if (o && o.collect) return ko_json(ko_collect(o.collect));
+    lock.waitLock(20000);
     var problem = ko_validate(o);
     if (problem) return ko_json({ ok: false, error: problem });
     if (o.hp) return ko_json({ ok: true });                       // honeypot: pretend success, store nothing
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var status = ko_overDailyLimit() ? 'ממתין לאישור (תקרה יומית)' : 'חדש';
-    var placed = ko_placeInMonthTab(ss, o);
+    var over = ko_overDailyLimit();
+    var status = o.std ? 'ממתין לאישור שלך (Save the Date)' : over ? 'ממתין לאישור (תקרה יומית)' : 'חדש';     // a Save the Date film never starts by itself
+    var placed = o.std ? ko_noteStd(ss, o) : ko_placeInMonthTab(ss, o);
     var log = ss.getSheetByName(KO_LOG_TAB);
     log.appendRow([
       Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm:ss'),
@@ -55,6 +64,14 @@ function ko_validate(o) {
   var d = new Date(o.date + 'T12:00:00'), now = new Date();
   if (isNaN(d) || o.date < Utilities.formatDate(now, 'Asia/Jerusalem', 'yyyy-MM-dd') || d > new Date(now.getTime() + 3 * 366 * 86400000)) return 'bad date';
   if (JSON.stringify(o).length > 6000) return 'too long';
+  if (o.std) {
+    var q = o.std, t = function (x, max) { return typeof x === 'string' && x.length <= max; };
+    if (['note', 'dog', 'run'].indexOf(q.film) < 0 || !s(q.filmName, 40) || !/^[0-9a-f]{24}$/.test(q.oid) || q.ok18 !== true) return 'bad save the date';
+    if (!t(q.glasses, 10) || !t(q.dogName, 40) || !t(q.heBride, 40) || !t(q.heGroom, 40) || !t(q.notes, 300)) return 'bad save the date';
+    if (!Array.isArray(q.files) || q.files.length < 9 || q.files.length > KO_FILES_PER_ORDER) return 'missing photos';
+    var have = ko_fileNames(q.oid);
+    if (!q.files.every(function (n) { return KO_FILE_NAME.test(n) && have.indexOf(n) >= 0; })) return 'missing photos';
+  }
   return '';
 }
 
@@ -118,8 +135,73 @@ function ko_summary(o) {
   if (o.after && o.after.ch) parts.push('אפטר: ' + o.after.ch + ' / ' + (o.after.name || o.display) + ' / DJ ' + o.after.dj);
   (o.artists || []).forEach(function (a, i) { parts.push('אמן ' + (i + 1) + ': ' + a.ch + ' / ' + a.name); });
   if (o.logo) parts.push('לוגו: אפשרות ' + o.logo);
-  if (o.std) parts.push('Save the Date' + (o.std.line ? ': ' + o.std.line : ''));
+  if (o.std) {
+    var q = o.std;
+    parts.push('Save the Date: ' + q.filmName, q.files.length + ' קבצים (תמונות' + (q.film === 'dog' ? ' והקלטות' : '') + ')', 'משקפי ראייה: ' + q.glasses);
+    if (q.dogName) parts.push('הכלב: ' + q.dogName, 'בעברית: ' + q.heBride + ' ו' + q.heGroom);
+    if (q.notes) parts.push('הערה: ' + q.notes.replace(/\s*[|\n]\s*/g, ' '));
+    parts.push('מזהה: ' + q.oid);
+  }
   if (o.extra && o.extra.length) parts.push('גם: ' + o.extra.join(', '));
   if (o.boothLead) parts.push('מתעניינים בעמדת אפטר');
   return parts.join(' | ');
 }
+
+/* ---------- Save the Date: the couple's photos ---------- */
+function ko_folder(parent, name, make) {
+  var it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : make ? parent.createFolder(name) : null;
+}
+function ko_orderFolder(oid, make) {
+  var root = ko_folder(DriveApp.getRootFolder(), KO_PHOTO_FOLDER, make);
+  return root && ko_folder(root, oid, make);
+}
+function ko_fileNames(oid) {
+  var f = ko_orderFolder(oid, false), out = [];
+  if (f) for (var it = f.getFiles(); it.hasNext();) out.push(it.next().getName());
+  return out;
+}
+
+// One file per request: {oid, name, data(base64)}. Sending the same name again replaces the earlier one.
+function ko_savePhoto(f, lock) {
+  if (!f || !/^[0-9a-f]{24}$/.test(f.oid) || !KO_FILE_NAME.test(f.name) || typeof f.data !== 'string') return { ok: false, error: 'bad file' };
+  if (f.data.length < 200 || f.data.length > KO_FILE_MAX * 4 / 3 + 8) return { ok: false, error: 'bad size' };
+  var bytes = Utilities.base64Decode(f.data), jpg = /\.jpg$/.test(f.name);
+  if (jpg && !((bytes[0] & 255) === 255 && (bytes[1] & 255) === 216 && (bytes[2] & 255) === 255)) return { ok: false, error: 'not a photo' };
+  lock.waitLock(20000);
+  var p = PropertiesService.getScriptProperties(), key = 'f_' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyyMMdd'), n = Number(p.getProperty(key) || 0) + 1;
+  if (n > KO_FILES_PER_DAY) return { ok: false, error: 'daily limit' };
+  p.setProperty(key, String(n));
+  var dir = ko_orderFolder(f.oid, true), old = dir.getFilesByName(f.name), names = ko_fileNames(f.oid);
+  if (names.indexOf(f.name) < 0 && names.length >= KO_FILES_PER_ORDER) return { ok: false, error: 'too many files' };
+  while (old.hasNext()) old.next().setTrashed(true);
+  dir.createFile(Utilities.newBlob(bytes, jpg ? 'image/jpeg' : 'application/octet-stream', f.name));
+  return { ok: true };
+}
+
+// Used only by the production system: list an order's files, read one, or move the folder to Drive's trash once everything is in Dropbox.
+function ko_collect(c) {
+  if (KO_KEY.length < 32 || c.key !== KO_KEY || !/^[0-9a-f]{24}$/.test(c.oid)) return { ok: false, error: 'no' };
+  var dir = ko_orderFolder(c.oid, false);
+  if (!dir) return { ok: false, error: 'no folder' };
+  if (c.done === true) { dir.setTrashed(true); return { ok: true }; }
+  if (!c.name) return { ok: true, files: ko_fileNames(c.oid) };
+  var it = dir.getFilesByName(String(c.name));
+  return it.hasNext() ? { ok: true, data: Utilities.base64Encode(it.next().getBlob().getBytes()) } : { ok: false, error: 'no file' };
+}
+
+// If the event is already in the month tab, mark it there. Never adds a row and never touches the opener columns.
+function ko_noteStd(ss, o) {
+  var name = ko_tabName(o.date), sh = ss.getSheetByName(name);
+  if (!sh) return { found: false, where: 'אין לשונית "' + name + '"' };
+  var rows = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 2).getDisplayValues(), day = ko_sheetDate(o.date);
+  for (var i = 1; i < rows.length; i++) if (rows[i][0].trim() === day && o.heName && ko_sameCouple(o.heName, rows[i][1])) {
+    var c = sh.getRange(i + 1, KO_SOURCE_COL), was = String(c.getDisplayValue() || '');
+    c.setValue((was ? was + ' | ' : '') + 'KETA ORDER · Save the Date: ' + o.std.filmName);
+    return { found: true, where: name + ' · שורה ' + (i + 1) };
+  }
+  return { found: false, where: 'Save the Date, לא נוספה שורה ב' + name };
+}
+
+// Run once by hand from the editor after pasting this version, so Google asks for the permission to save photos.
+function ko_allowPhotos() { ko_folder(DriveApp.getRootFolder(), KO_PHOTO_FOLDER, true); }

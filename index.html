@@ -182,6 +182,7 @@ table.sum.ed td{vertical-align:middle}table.sum.ed td:first-child{width:30%}tabl
 @media (max-width:560px){.offer .pct,.offer .pct b{text-align:right}.offer figcaption b{font-size:18px}.offer figcaption i{letter-spacing:.12em;font-size:11px}table.sum.ed td{padding-inline:4px}}
 @media (prefers-reduced-motion:no-preference){.card,.chip,.logo{transition:border-color .15s}}
 </style>
+<link rel="stylesheet" href="std/std.css">
 </head>
 <body>
 <div class="wrap">
@@ -201,6 +202,14 @@ table.sum.ed td{vertical-align:middle}table.sum.ed td:first-child{width:30%}tabl
   <div class="bot"><button class="btn main" id="vpick">זו הדמות שלנו</button></div>
 </div>
 
+<dialog id="sdHelp" aria-labelledby="sdHelpT">
+<div class="head"><h2 id="sdHelpT">איזה תמונות צריך להעלות?</h2><button class="btn" id="sdHelpX">סגירה</button></div>
+<p class="lead">הסרטון נבנה מהפנים שלכם. ככל שהתמונות ברורות יותר, אתם תיראו יותר אתם.</p>
+<h3>הכלה</h3><div class="good"><figure><img src="std/img/ex_b1.jpg" alt="צילום פנים מקרוב של אישה" loading="lazy"><b>פנים, ישר למצלמה</b><span>פנים רגועות, לבד בתמונה, בצל או ליד חלון.</span></figure><figure><img src="std/img/ex_b2.jpg" alt="פנים של אישה מעט מהצד" loading="lazy"><b>פנים, קצת מהצד</b><span>עוד זווית, בלי פילטר.</span></figure><figure><div class="smile">חיוך</div><b>פנים, בחיוך</b><span>אותו צילום מקרוב, עם חיוך אמיתי ושיניים.</span></figure><figure><img src="std/img/ex_b3.jpg" alt="אישה ברחוב בגוף מלא" loading="lazy"><b>גוף מלא</b><span>בעמידה, בבגדים רגילים, לפחות עד הברכיים.</span></figure></div><h3>החתן</h3><div class="good"><figure><img src="std/img/ex_g1.jpg" alt="צילום פנים מקרוב של גבר" loading="lazy"><b>פנים, ישר למצלמה</b><span>פנים רגועות, לבד בתמונה, בצל או ליד חלון.</span></figure><figure><img src="std/img/ex_g2.jpg" alt="פנים של גבר מעט מהצד" loading="lazy"><b>פנים, קצת מהצד</b><span>עוד זווית, בלי פילטר.</span></figure><figure><div class="smile">חיוך</div><b>פנים, בחיוך</b><span>אותו צילום מקרוב, עם חיוך אמיתי ושיניים.</span></figure><figure><img src="std/img/ex_g3.jpg" alt="גבר ברחוב בגוף מלא" loading="lazy"><b>גוף מלא</b><span>בעמידה, בבגדים רגילים, לפחות עד הברכיים.</span></figure></div><h3>שניכם ביחד</h3><div class="good"><figure><img src="std/img/ex_t2.jpg" alt="גבר ואישה עומדים זה ליד זה בגוף מלא" loading="lazy"><b>עומדים זה ליד זה</b><span>ככה נדע את הפרש הגובה.</span></figure></div>
+<h3>ומה לא?</h3><ul><li>שמש חזקה על הפנים, מצח מכווץ או עיניים עצומות למחצה</li><li>פנים שנחתכות בקצה התמונה</li><li>משקפי שמש, כובע או יד על הפנים</li><li>פילטרים ואפליקציות יופי</li><li>תמונה חשוכה, מטושטשת או צילום מסך</li><li>תמונה קבוצתית שבה הפנים קטנות</li><li>תמונה ישנה. חשוב שהשיער והזקן יהיו כמו היום</li></ul>
+<p class="hint">סך הכול לפחות 9 תמונות. אפשר ישר מהגלריה בטלפון, הכי טוב את הקובץ המקורי ולא מוואטסאפ. כל תמונה נבדקת אצלכם במכשיר, ואם משהו לא מתאים תראו למה. האנשים בדוגמאות נוצרו בבינה מלאכותית.</p>
+</dialog>
+<script src="std/std.js"></script>
 <script>
 const NAMES=["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","MELENA","SOLINA","RIHANA","LIZI","SEYFAN","ROSE","ZINA","JULLY","LORA","ZUMA","LION","BECHY","JESS","KIRA","EDNA","ELLA","ANGEL","ברסלב","מלך האריות","בית המקדש","CHIKITA","AMARA","TEKNA","ASTRA","AQUA","ZORO","ZEUS","KATALINA","KRISTY","VEGA","SIREN","TITAN","ZARA","ARIA"];
 const CH=NAMES.map((n,i)=>({id:i,name:n,img:"img/c"+String(i).padStart(2,"0")+".jpg"}));
@@ -224,7 +233,7 @@ const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה
 const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Save the Date","אחר"];
 
 let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hallSize:"",phone:"",pack:{},extra:{},
-  std:{ch:null,line:""},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
+  std:{...SD.EMPTY},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
   artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
   logo:null,logoBg:"blue",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 let sending=false, editing=false;   // editing: a step opened from the summary
@@ -239,7 +248,7 @@ const A=()=>(couple()?S.bride:S.single).trim().toUpperCase()||"NAME", B=()=>S.gr
 const fullName=()=>couple()?`${A()} & ${B()}`:A();
 
 function steps(){
-  if(isStd()) return [["details","פרטי האירוע"],["std","Save the Date"],["summary","סיכום ואישור"]];
+  if(isStd()) return [["details","פרטי האירוע"],...SD.steps(),["summary","סיכום ואישור"]];
   const s=[["details","פרטי האירוע"],["pack","החבילה שלנו"]];
   for(const [k,l] of PACK) if(S.pack[k]) s.push([k,l]);
   s.push(["summary","סיכום ואישור"]); return s;
@@ -291,7 +300,8 @@ function offerHTML(title,text,foot){ return `<aside class="offer"><div class="ey
       <div class="pics all" id="boothAll" ${boothOpen?"":"hidden"}>${BOOTHS.slice(3).map((b,i)=>boothPic(b,i+3)).join("")}</div>${foot}</aside>`; }
 function contactHTML(){ const t=`היי שלומי, הגענו דרך המערכת שלכם ונשמח לשמוע פרטים לגבי עמדת אפטר, עם הטבת ה-20% הנחה ללקוחות AVATAR AI.\n${fullName()}, ${S.date.split("-").reverse().join(".")}, ${hallFull()}`;
   return `<div class="talk"><b>רוצים לשמוע פרטים? שלומי מחכה לכם</b><div><a class="cta wa" href="https://wa.me/${SHLOMI}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">וואטסאפ לשלומי</a><a class="cta tel" href="tel:+${SHLOMI}">שיחה לשלומי</a></div></div>`; }
-function sentHead(){ return S.sent?`<h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">הבחירה שלכם אצלנו, וההפקה יוצאת לדרך. כשהסרטונים מוכנים, שולחים לכם אותם.</p>`
+function sentHead(){ return S.sent&&isStd()?`<h2>קיבלנו, מזל טוב!</h2><p class="lead" style="margin:0 auto">התמונות והבחירה שלכם אצלנו. נעבור עליהן ונחזור אליכם לטלפון שהשארתם, לפני שמתחילים.</p>`:S.sent?`<h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">הבחירה שלכם אצלנו, וההפקה יוצאת לדרך. כשהסרטונים מוכנים, שולחים לכם אותם.</p>`
+  :isStd()?`<div class="think" aria-hidden="true"><i></i><i></i><i></i></div><h2>שולחים את התמונות שלכם…</h2><p class="lead" id="sdUp" style="margin:0 auto">מעלים את התמונות</p><p class="hint">זה יכול לקחת דקה או שתיים. לא לסגור את הדף.</p>`
   :`<div class="think" aria-hidden="true"><i></i><i></i><i></i></div><h2>מעדכנים את הפרטים שלכם…</h2><p class="lead" style="margin:0 auto">עוד כמה שניות וזה אצלנו. לא לסגור את הדף.${S.extra.booth?"":" בינתיים, הצצה להטבה שמחכה לכם:"}</p>`; }
 
 /* ---------- rendering ---------- */
@@ -335,15 +345,7 @@ function render(){ helpPin="";
       return HELP[k]?`<span class="chipq">${c}<button class="q" data-help="${k}" aria-label="מה זה ${HELP[k][0]}?" aria-expanded="false" aria-controls="help">?</button></span>`:c; }).join("")}</div><div class="help" id="help" role="status" hidden></div></div>`;
   } else if(key==="entrance"||key==="floor"){
     h=`<h2>${label}</h2><p class="lead">החלק הכיפי: מי תפתח לכם את הערב? ניתן לבחור דמות אחת בלבד. על המסך ובקריינות יופיע: <b class="ltr" dir="ltr">${esc(fullName())}</b></p>${pickedHTML(S[key])}${cardsHTML(key,S[key])}`;
-  } else if(key==="std"){
-    const d=S.date.split("-").reverse().join(".");
-    h=`<h2>Save the Date</h2><p class="lead">ההזמנה הראשונה שהאורחים שלכם יקבלו, עם השמות והתאריך שלכם.</p>
-    <div class="row"><h3>מה יופיע בסרטון</h3><table class="sum"><tbody>
-      <tr><td>שמות</td><td><span dir="ltr">${esc(fullName())}</span></td></tr><tr><td>תאריך</td><td>${d}</td></tr><tr><td>איפה</td><td>${esc(S.hall)}</td></tr></tbody></table>
-      <p class="hint" style="margin:10px 0 0">משהו לא נכון? חוזרים לשלב הראשון ומתקנים שם.</p></div>
-    <label class="f">משפט קצר משלכם (לא חובה)<input type="text" id="stdLine" maxlength="40" value="${esc(S.std.line)}" placeholder="למשל: שריינו את התאריך!"></label>
-    <div class="group"><h3>הסגנונות בדרך</h3><p class="hint">כאן יופיעו סגנונות ה-Save the Date לבחירה.</p>
-    <div class="cards">${[1,2,3,4,5,6].map(i=>`<div class="soon"><span>סגנון ${i}<br>בקרוב</span></div>`).join("")}</div></div>`;
+  } else if(isStd()&&key!=="summary"){ h=SD.view(key);
   } else if(key==="after"){
     h=`<h2>פתיח אפטר</h2><p class="lead">כאן הרחבה נדלקת. ניתן לבחור דמות אחת בלבד, והיא תכריז על שני שמות: שלכם ושל הדי-ג'יי.</p>
     <div class="group"><h3>מי מציגה את האפטר?</h3>${pickedHTML(S.after.ch)}${cardsHTML("after",S.after.ch)}</div>
@@ -361,26 +363,26 @@ function render(){ helpPin="";
   } else {
     const rows=[["סוג האירוע",S.type,"details"],["שמות",`<span dir="ltr">${esc(fullName())}</span>`,"details"],["תאריך",S.date.split("-").reverse().join("/"),"details"],["אולם",esc(hallFull()),"details"],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`,"details"],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):""),"details"]];
     const has=k=>st.some(x=>x[0]===k);
-    if(has("std")) rows.push(["Save the Date","הסגנון ייבחר בהמשך"+(S.std.line.trim()?`<br>${esc(S.std.line)}`:""),"std"]);
+    if(isStd()) rows.push(...SD.rows());
     if(has("entrance")) rows.push(["פתיח כניסה",th(S.entrance),"entrance"]);
     if(has("floor")) rows.push(["פתיח רחבת ריקודים",th(S.floor),"floor"]);
     if(has("after")) rows.push(["פתיח אפטר",`${th(S.after.ch)}<br><span dir="ltr">${esc(S.after.name||fullName())}</span> · ${esc(S.after.dj.trim().toUpperCase())}`,"after"]);
     if(has("artist")) S.artists.slice(0,S.artistCount).forEach((a,i)=>rows.push([`אמן אורח ${i+1}`,`${th(a.ch)}<br>${esc(a.name)}`,"artist"]));
     if(has("logo")) rows.push(["לוגו",`<span class="lgth" style="background-image:url(bg_${S.logoBg}.jpg)">${logoSVG(S.logo)}</span>`,"logo"]);
     const ex=EXTRA.filter(([k])=>S.extra[k]).map(x=>x[1]); if(ex.length) rows.push(["שירותים נוספים",ex.join(", "),"pack"]);
-    h=`<h2>רגע לפני שיוצאים לדרך</h2><p class="lead">תעיפו מבט אחרון על הכול. ברגע ששולחים, KETA מתחילה לעבוד על הסרטונים שלכם, ואי אפשר לשנות שמות או בחירות.</p>
+    h=`<h2>רגע לפני שיוצאים לדרך</h2><p class="lead">${isStd()?"תעיפו מבט אחרון על הכול. אחרי השליחה אנחנו עוברים על התמונות, ומדברים איתכם לפני שמתחילים.":"תעיפו מבט אחרון על הכול. ברגע ששולחים, KETA מתחילה לעבוד על הסרטונים שלכם, ואי אפשר לשנות שמות או בחירות."}</p>
     <table class="sum ed"><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]||"—"}</td><td><button class="edit" data-edit="${r[2]}" aria-label="${r[2]==="logo"?"שינוי":"עריכה"}: ${r[0]}">${r[2]==="logo"?"שינוי":"עריכה"}</button></td></tr>`).join("")}</tbody></table>
     ${S.extra.booth?"":offerHTML("ומה עם עמדת אפטר?","יש רגע אחד בערב שבו כל הטלפונים עולים לאוויר. סגרתם איתנו AI, אז את הרגע הזה אתם מקבלים בהנחה.",`<label class="lead1"><input type="checkbox" id="boothLead" ${S.boothLead?"checked":""}>מעניין אותנו, דברו איתנו</label>`)}
     <div class="final"><div class="eyebrow">◆ אישור אחרון</div><h3>עוד רגע מסיימים</h3>
-    <p class="lead">נשאר רק לאשר. סמנו את ${isStd()?"התיבה":"שתי התיבות"} למטה, ואז לוחצים "סיימנו, זה סופי".</p></div>
-    ${isStd()?"":`<label class="confirm"><input type="checkbox" id="ok1" ${S.ok1?"checked":""}><span>סימנתי רק את מה שסגרנו בחבילה.</span></label>`}
+    <p class="lead">נשאר רק לאשר. סמנו את שתי התיבות למטה, ואז לוחצים "סיימנו, זה סופי".</p></div>
+    ${isStd()?`<label class="confirm"><input type="checkbox" id="okUse" data-sdck="okUse" ${S.std.okUse?"checked":""}><span>שנינו מעל גיל 18, התמונות שלנו, ושנינו מסכימים ש-KETA תשתמש בהן כדי ליצור את הסרטון שלנו בבינה מלאכותית.</span></label>`:`<label class="confirm"><input type="checkbox" id="ok1" ${S.ok1?"checked":""}><span>סימנתי רק את מה שסגרנו בחבילה.</span></label>`}
     <label class="confirm warn"><input type="checkbox" id="ok2" ${S.ok2?"checked":""}><span>השמות והבחירות סופיים. ברור לי שאחרי השליחה אי אפשר לשנות.</span></label>`;
   }
   const now=key+"|"+(S.sent||sending), enter=lastKey!==now; lastKey=now;
   $("main").innerHTML=`<section class="step ${enter?"enter":""}">${S.sent||sending?"":`<div class="eyebrow">◆ <span dir="ltr">${String(S.step+1).padStart(2,"0")} / ${String(st.length).padStart(2,"0")}</span></div>`}${h}<p class="err" role="alert">${esc(err)}</p></section>`;
   const last=S.step===st.length-1;
   $("back").disabled=S.step===0; $("back").hidden=editing; $("next").innerHTML=last?"סיימנו, זה סופי":editing?"שמירה וחזרה לסיכום":`<small>הבא</small>${esc(st[S.step+1][1])}<i aria-hidden="true">←</i>`;
-  $("next").disabled=(last&&!((S.ok1||isStd())&&S.ok2));
+  $("next").disabled=(last&&!((isStd()?S.std.okUse:S.ok1)&&S.ok2));
   document.querySelector(".bar").style.display=S.sent||sending?"none":"";
 }
 
@@ -398,6 +400,7 @@ function validate(key){
     if(["מפיק/ה","די-ג'יי","אולם","המלצה מחברים","אחר"].includes(S.src)&&!S.srcName.trim()) return "ודרך מי? כתבו שם בשורה שמתחת.";
     if(!/^0\d{8,9}$/.test(S.phone.replace(/[\s\-]/g,""))) return "מספר הטלפון לא נראה תקין. לדוגמה: 050-1234567.";
   }
+  if(isStd()) return SD.validate(key);
   if(key==="pack"&&!PACK.some(([k])=>S.pack[k])&&!EXTRA.some(([k])=>S.extra[k])) return "סמנו לפחות דבר אחד שסגרנו.";
   if((key==="entrance"||key==="floor")&&S[key]==null) return "עוד לא בחרתם דמות.";
   if(key==="after"){ if(S.after.ch==null) return "עוד לא בחרתם דמות לאפטר."; if(!S.after.dj.trim()) return "מי הדי-ג'יי? חסר שם."; if(/[^A-Za-z0-9 .&\-']/.test(S.after.dj)) return "את שם הדי-ג'יי כותבים באנגלית."; }
@@ -437,6 +440,7 @@ $("main").addEventListener("pointerover",e=>{ const q=e.pointerType==="mouse"&&e
 $("main").addEventListener("pointerout",e=>{ if(e.pointerType==="mouse"&&e.target.closest(".q")) showHelp(helpPin); });
 $("main").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
+  if(SD.click(d)) return;
   if(d.view!=null) return openViewer(+d.view,d.target);
   if(d.name!=null){ setName(d.for,d.name); $(d.for).value=d.name; closeLists(); return; }
   if(d.list){ const o=$(d.list+"List").hidden; closeLists(); if(o) openList(d.list,true); return; }
@@ -451,7 +455,7 @@ $("main").addEventListener("click",e=>{
   else if(b.dataset.logobg){ S.logoBg=b.dataset.logobg; } else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
   err=""; render();
 });
-const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,afterDj:v=>S.after.dj=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,stdLine:v=>S.std.line=v,afterDjOther:v=>S.after.djOther=v};
+const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,afterDj:v=>S.after.dj=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,afterDjOther:v=>S.after.djOther=v};
 $("main").addEventListener("input",e=>{ const t=e.target;
   if(isName(t)){ setName(t.id,t.value); openList(t.id); } else if(FIELDS[t.id]) FIELDS[t.id](t.value); });
 $("main").addEventListener("change",e=>{ const t=e.target;
@@ -465,16 +469,17 @@ function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null
     entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
     after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj.trim().toUpperCase()}:null,
     artists:has("artist")?S.artists.slice(0,S.artistCount).map(a=>({ch:nm(a.ch), name:a.name.trim()})):[],
-    logo:has("logo")?(S.logo+1)+" · רקע "+(S.logoBg==="blue"?"כוכבים כחול":"כוכבים שחור"):null, std:has("std")?{line:S.std.line.trim()}:null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
-async function sendOrder(){ if(!ORDER_ENDPOINT) return true;
-  try{ const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
+    logo:has("logo")?(S.logo+1)+" · רקע "+(S.logoBg==="blue"?"כוכבים כחול":"כוכבים שחור"):null, std:isStd()?SD.payload():null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
+const sendTell=(i,n)=>{ const e=$("sdUp"); if(e) e.textContent=`מעלים את התמונות: ${i} מתוך ${n}`; };
+async function sendOrder(){ if(!ORDER_ENDPOINT){ if(isStd()) await SD.pretend(sendTell); return true; }
+  try{ if(isStd()) await SD.upload(ORDER_ENDPOINT,sendTell); const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function firstBad(){ const st=steps(); for(let i=0;i<st.length-1;i++) if(validate(st[i][0])) return i; return -1; }   // after an edit, or before sending, every step is checked again
 $("next").onclick=async()=>{ if(sending) return; const st=steps(), last=S.step===st.length-1; err=validate(st[S.step][0]);
   if(!err&&(last||editing)){ const b=firstBad(); if(b>=0){ editing=true; S.step=b; err=validate(st[b][0]); render(); scrollTo(0,0); return; } }
   if(!err){ if(last){ sending=true; boothOpen=false; render(); scrollTo(0,0);
       const [ok]=await Promise.all([sendOrder(),wait(S.extra.booth?2500:6000)]); sending=false; if(ok){ S.sent=true; lastKey=st[S.step][0]+"|true"; $("sentHead").innerHTML=sentHead(); return; } err="לא הצלחנו לשלוח את הבחירה. בדקו את החיבור לאינטרנט ונסו שוב."; }
-    else if(editing){ editing=false; S.step=st.length-1; } else S.step++; scrollTo(0,0); } render(); if(err&&/די-ג'יי\?|באנגלית/.test(err)&&$("djbox")) $("djbox").scrollIntoView({block:"center"}); };
+    else if(editing){ editing=false; S.step=st.length-1; } else S.step++; scrollTo(0,0); if((steps()[S.step]||[])[0]==="photos") SD.warm().catch(()=>{}); } render(); if(err&&/די-ג'יי\?|באנגלית/.test(err)&&$("djbox")) $("djbox").scrollIntoView({block:"center"}); };
 
 /* ---------- name lists (DJs, artists) ---------- */
 const listOf=id=>id==="afterDj"?DJS:ARTISTS.concat(DJS);
@@ -489,7 +494,8 @@ $("main").addEventListener("keydown",e=>{ const p=e.target.closest(".pick"); if(
   if(e.key==="Escape") closeLists(); else if(e.key==="Enter"&&isName(e.target)) closeLists(); else if(e.key==="Tab"&&isName(e.target)) closeLists();
   else if(e.key==="ArrowDown"&&o.length){ e.preventDefault(); (o[i+1]||o[0]).focus(); } else if(e.key==="ArrowUp"&&i>=0){ e.preventDefault(); (o[i-1]||p.querySelector("input")).focus(); } });
 
-function start(d){ if(d&&d.type) S=Object.assign(S,d); render(); }
+SD.wire();
+function start(d){ if(d&&d.type){ S=Object.assign(S,d); S.std={...SD.EMPTY,...S.std}; } render(); }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
