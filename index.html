@@ -254,15 +254,14 @@ let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hall
   logo:null,logoTone:"white",logoBg:"black",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 /* ---------- the gift page (gift.html, built from this file by make_gift.py): couples get a logo for free, then see what else there is ---------- */
 const GIFT=/\/gift(\.html)?$/.test(location.pathname);
-const PARTNERS={shlomi:"שלומי סעדון",avi:"אבי כהן"};   // ?p=<key> says who gave the gift. Only names written here are ever shown.
+const PARTNERS={shlomi:"שלומי סעדון",avi:"אבי כהן"};   // ?p=<key> says who gave the gift. Only for our own list: the couple sees KETA alone (Avi).
 const giver=()=>{ const k=new URLSearchParams(location.search).get("p")||""; return Object.hasOwn(PARTNERS,k)?{key:k,name:PARTNERS[k]}:{key:"",name:""}; };
 const KETA_WA=()=>SHLOMI;    // openers too: couples write to Shlomi (Avi)
 const GSHOW=["MELENA","אדם וחוה","ברסלב"];   // chosen by Avi
 const G={id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join(""),mail:false,want:new Set()};
-const giftWho=()=>{ const n=giver().name; return n?`KETA ו${/^[A-Za-z0-9]/.test(n)?"-":""}${esc(n)}`:"KETA"; };
 const giftStage=(svg,bg,cls)=>`<div class="stage gst ${cls||""}"><img src="bg_${bg}.jpg" alt="" style="filter:none;transform:none"><div class="lg ${cls==="own"?"own":""}">${svg}</div></div>`;
 const giftTry=()=>typeof LOGOS==="undefined"?"":LOGOS.svg(6,{a:S.bride.trim().toUpperCase()||"NOA",b:S.groom.trim().toUpperCase()||"DANIEL",date:S.date,wedding:true});
-function giftDetails(){ return `<h2>קיבלתם לוגו לחתונה, במתנה</h2><p class="lead">מזל טוב! ${giftWho()} ${giver().name?"מפנקים":"מפנקת"} אתכם בלוגו משלכם. כותבים שמות, בוחרים עיצוב, וזה שלכם.</p>
+function giftDetails(){ return `<h2>קיבלתם לוגו לחתונה, במתנה</h2><p class="lead">מזל טוב! חברת KETA מפנקת אתכם בלוגו משלכם. כותבים שמות, בוחרים עיצוב, וזה שלכם.</p>
     <div id="gtry">${giftStage(giftTry(),"blue")}</div>
     <ul class="gets"><li><b>סרטון לוגו</b><span>זז על מסכי האולם</span></li><li><b>לוגו לבן</b><span>על רקע שקוף</span></li><li><b>לוגו שחור</b><span>להזמנות ולשלטים</span></li></ul>
     <div class="group grid2">
