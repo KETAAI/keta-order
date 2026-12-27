@@ -247,7 +247,7 @@ const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Sav
 let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hallSize:"",phone:"",pack:{},extra:{},
   std:{...SD.EMPTY},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
   artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
-  logo:null,logoTone:"white",logoBg:"blue",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
+  logo:null,logoTone:"white",logoBg:"black",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 let sending=false, editing=false;   // editing: a step opened from the summary
 let err="", pickTarget=null, vIndex=0, lastKey="";
 const SHLOMI="972506590304";   // Shlomi, after-party booths
@@ -269,7 +269,7 @@ function steps(){
 // The drawings are in logos.js, shared with the logo video. It loads beside the page; if it is late, the screen is drawn again when it arrives.
 // Logo 14 comes with its own cream background, so it is shown only with the light ones and no background is offered for it.
 // The couple first picks white on dark or black on light, and then sees only the backgrounds that suit it.
-const BGS={white:[["blue","כוכבים כחול"],["black","כוכבים שחור"],["goldleaves","עלים ופרחי זהב"]],black:[["butterflies","פרחים ופרפרים"],["marble","שיש ורוד וזהב"],["beige","בז' נקי"]]};
+const BGS={white:[["black","כוכבים שחור"],["blue","כוכבים כחול"],["goldleaves","עלים ופרחי זהב"]],black:[["butterflies","פרחים ופרפרים"],["marble","שיש ורוד וזהב"],["beige","בז' נקי"]]};
 const ownBg=i=>i===13,bgKey=()=>ownBg(S.logo)?"mosaic":S.logoBg,bgName=()=>ownBg(S.logo)?"פסיפס פרחים":BGS[S.logoTone].find(x=>x[0]===S.logoBg)[1],inBlack=i=>S.logoTone==="black"&&!ownBg(i);
 function logoSVG(i){ return typeof LOGOS==="undefined"?"":LOGOS.svg(i,{a:A(),b:couple()?B():"",date:S.date,wedding:S.type==="חתונה",black:inBlack(i)}); }
 
