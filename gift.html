@@ -254,9 +254,9 @@ let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hall
   logo:null,logoTone:"white",logoBg:"black",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 /* ---------- the gift page (gift.html, built from this file by make_gift.py): couples get a logo for free, then see what else there is ---------- */
 const GIFT=/\/gift(\.html)?$/.test(location.pathname);
-const PARTNERS={};   // ?p=<key> says who gave the gift. Only names written here are ever shown.
+const PARTNERS={shlomi:"שלומי סעדון",avi:"אבי כהן"};   // ?p=<key> says who gave the gift. Only names written here are ever shown.
 const giver=()=>{ const k=new URLSearchParams(location.search).get("p")||""; return Object.hasOwn(PARTNERS,k)?{key:k,name:PARTNERS[k]}:{key:"",name:""}; };
-const KETA_WA="";    // WhatsApp of KETA for the openers; empty = the button is not shown
+const KETA_WA=()=>SHLOMI;    // openers too: couples write to Shlomi (Avi)
 const GSHOW=["MELENA","אדם וחוה","ברסלב"];   // chosen by Avi
 const G={id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join(""),mail:false,want:new Set()};
 const giftWho=()=>{ const n=giver().name; return n?`KETA ו${/^[A-Za-z0-9]/.test(n)?"-":""}${esc(n)}`:"KETA"; };
@@ -277,8 +277,8 @@ function giftSummary(){ return `<h2>זה הלוגו שלכם</h2><p class="lead"
     <table class="sum ed" style="margin-top:18px"><tbody>${[["שמות",`<span dir="ltr">${esc(fullName())}</span>`,"details"],["תאריך",S.date.split("-").reverse().join("/"),"details"],["אולם",esc(S.hall.trim()),"details"],["וואטסאפ",`<span dir="ltr">${esc(S.phone)}</span>`,"details"],["עיצוב","לוגו "+(S.logo+1)+" · "+bgName(),"logo"]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><button class="edit" data-edit="${x[2]}" aria-label="עריכה: ${x[0]}">עריכה</button></td></tr>`).join("")}</tbody></table>
     <label class="confirm warn"><input type="checkbox" id="ok2" ${S.ok2?"checked":""}><span>השמות והתאריך כתובים נכון. ברור לנו שאחרי השליחה אי אפשר לשנות.</span></label>
     <label class="confirm soft"><input type="checkbox" id="gmail" ${G.mail?"checked":""}><span>נשמח לקבל מ-KETA הצעות והטבות לחתונה בוואטסאפ. <small>לא חובה, ואפשר להפסיק בכל רגע.</small></span></label>`; }
-function giftTalk(){ if(!KETA_WA) return ""; const w=[...G.want].map(i=>CH[i].name), t=`היי KETA, קיבלנו מכם לוגו במתנה ונשמח לשמוע על סרטוני פתיחה לחתונה.${w.length?"\nאהבנו את: "+w.join(", "):""}\n${fullName()}, ${S.date.split("-").reverse().join(".")}, ${S.hall.trim()}`;
-  return `<a class="gwa" data-gwa href="https://wa.me/${KETA_WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${w.length?"דברו איתנו על "+esc(w.join(", ")):"רוצים סרטון כזה עם השמות שלכם"}</a>`; }
+function giftTalk(){ if(!KETA_WA()) return ""; const w=[...G.want].map(i=>CH[i].name), t=`היי שלומי, קיבלנו לוגו במתנה מ-KETA ונשמח לשמוע על סרטוני פתיחה לחתונה.${w.length?"\nאהבנו את: "+w.join(", "):""}\n${fullName()}, ${S.date.split("-").reverse().join(".")}, ${S.hall.trim()}`;
+  return `<a class="gwa" data-gwa href="https://wa.me/${KETA_WA()}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${w.length?"דברו איתנו על "+esc(w.join(", ")):"רוצים סרטון כזה עם השמות שלכם"}</a>`; }
 function giftSent(){ return `<div class="sent" role="status"><h2>תודה רבה, הלוגו בדרך אליכם!</h2><p class="lead" style="margin:0 auto">אנחנו מכינים את הסרטון והקבצים, ושולחים לוואטסאפ שהשארתם.</p></div>
     ${giftStage(logoSVG(S.logo),bgKey(),ownBg(S.logo)?"own":"")}
     <section class="gup"><div class="eyebrow">◆ והערב רק מתחיל</div><h2>ומה אם מישהו יכריז על השמות שלכם?</h2>
