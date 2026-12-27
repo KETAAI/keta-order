@@ -47,5 +47,5 @@ const LOGOS={dir:"",list:[0,1,2,3,4,5,6,7,13],own:i=>i===13,M:{"ink":{"P":[[-0.0
    ,,,,,
    // 14 mosaic medallion
    ()=>mosaic("mosaic2",1498,1917,31,52,"w14")];
-  return `<svg viewBox="0 0 200 200" direction="ltr" role="img" aria-label="לוגו אפשרות ${i+1}">${T[i]?T[i]():""}</svg>`;
+  return `<svg viewBox="0 0 200 200" direction="ltr" role="img" aria-label="לוגו אפשרות ${i+1}">${T[i]?o.black?T[i]().replace(/="#fff"/g,'="#000"'):T[i]():""}</svg>`;
 }};
