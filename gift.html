@@ -254,7 +254,7 @@ let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hall
   logo:null,logoTone:"white",logoBg:"black",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 /* ---------- the gift page (gift.html, built from this file by make_gift.py): couples get a logo for free, then see what else there is ---------- */
 const GIFT=/\/gift(\.html)?$/.test(location.pathname);
-const PARTNERS={shlomi:"שלומי סעדון",avi:"אבי כהן"};   // ?p=<key> says who gave the gift. Only for our own list: the couple sees KETA alone (Avi).
+const PARTNERS={};   // ?p=<key> says who gave the gift. Only for our own list: the couple sees KETA alone (Avi).
 const giver=()=>{ const k=new URLSearchParams(location.search).get("p")||""; return Object.hasOwn(PARTNERS,k)?{key:k,name:PARTNERS[k]}:{key:"",name:""}; };
 const KETA_WA=()=>SHLOMI;    // openers too: couples write to Shlomi (Avi)
 const GSHOW=["MELENA","אדם וחוה","ברסלב"];   // chosen by Avi
