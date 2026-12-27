@@ -12,7 +12,7 @@
 <meta property="og:title" content="KETA · בחירת פתיחים"><meta property="og:description" content="בוחרים את הדמויות, השמות והלוגו לפתיחים של האירוע שלכם. כמה דקות, והכול אצלנו.">
 <meta property="og:url" content="https://ketaai.github.io/keta-order/"><meta property="og:image" content="https://ketaai.github.io/keta-order/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ketaai.github.io/keta-order/"><link rel="icon" href="icon.png">
-<script defer src="logos.js?v=19" onload="document.querySelector('.logos,.lgth')&&render();document.querySelector('#gtry .lg')&&(document.querySelector('#gtry .lg').innerHTML=giftTry())"></script><link rel="preload" as="style" href="fonts/fonts.css?v=19"><link rel="stylesheet" href="fonts/fonts.css?v=19">
+<script defer src="logos.js?v=19" onload="document.querySelector('.logos,.lgth')&&render();giftPaint()"></script><link rel="preload" as="style" href="fonts/fonts.css?v=19"><link rel="stylesheet" href="fonts/fonts.css?v=19">
 <style>
 /* layout: one centred column wizard, sticky step rail on top, sticky action bar at the bottom */
 :root{
@@ -123,7 +123,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
 .final h3{font-size:32px;margin-bottom:6px}
 .final .lead{margin-bottom:14px}
 .onotes{margin-top:28px}.onotes .hint{margin:4px 0 10px}#orderNotes{display:block;width:100%;box-sizing:border-box;min-height:110px;resize:vertical;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;color:var(--text);font:inherit;font-size:16px;line-height:1.5}
-.rail[hidden]{display:none}.gst{border-radius:8px;box-shadow:0 18px 50px #0009}.gets{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gets li{border-top:2px solid var(--accent);padding:10px 2px 0}.gets b,.gets span{display:block;line-height:1.3}.gets b{font-size:18px}.gets span{font-size:15px;color:var(--muted)}
+.rail[hidden]{display:none}.gst .lg{transition:opacity .35s}.gst .lg.out{opacity:0}.gpick{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 10px}.gpick b{font-size:20px}.gpick span{font-size:16px;color:var(--muted)}.gths{display:grid;grid-template-columns:repeat(4,minmax(0,150px));gap:8px;margin-bottom:12px}.gths button{aspect-ratio:1;padding:0;background:#000;border:1px solid var(--line);color:var(--text,#fff);font:inherit;font-weight:700;font-size:18px;cursor:pointer;min-width:0}.gths button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.gths svg{width:100%;height:100%;display:block}.gst{border-radius:8px;box-shadow:0 18px 50px #0009}.gets{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gets li{border-top:2px solid var(--accent);padding:10px 2px 0}.gets b,.gets span{display:block;line-height:1.3}.gets b{font-size:18px}.gets span{font-size:15px;color:var(--muted)}
 .confirm.soft{font-weight:500}.confirm.soft small{display:block;color:var(--muted);font-size:15px}
 .gup{margin:64px 0 40px}.gup h2{margin-bottom:10px}.gvids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.gvid{position:relative;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000}.gvid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.gvid i{position:absolute;bottom:10px;inset-inline-end:10px;width:38px;height:38px;z-index:1;border-radius:50%;background:#fffffff0;color:#000;display:grid;place-items:center;font-style:normal;font-size:14px;padding-inline-start:2px}.gvid b{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 8px;text-align:right;background:linear-gradient(transparent,#000d);font-family:var(--display);font-size:18px}.gvid.on{border-color:var(--accent)}.gvid em{position:absolute;top:8px;inset-inline-start:8px;background:var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;font-size:14px;padding:2px 10px;border-radius:99px}
 .gwa{display:block;margin-top:18px;background:#1fa855;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:16px;border-radius:8px}@media (min-width:700px){.gvids{grid-template-columns:repeat(3,1fr)}}@media (max-width:699px){.gvids{grid-template-columns:1fr}.gvid i{width:54px;height:54px;font-size:20px}.gvid b{font-size:22px}}
@@ -260,9 +260,14 @@ const KETA_WA=()=>SHLOMI;    // openers too: couples write to Shlomi (Avi)
 const GSHOW=["MELENA","אדם וחוה","ברסלב"];   // chosen by Avi
 const G={id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join(""),mail:false,want:new Set()};
 const giftStage=(svg,bg,cls)=>`<div class="stage gst ${cls||""}"><img src="bg_${bg}.jpg" alt="" style="filter:none;transform:none"><div class="lg ${cls==="own"?"own":""}">${svg}</div></div>`;
-const giftTry=()=>typeof LOGOS==="undefined"?"":LOGOS.svg(6,{a:S.bride.trim().toUpperCase()||"NOA",b:S.groom.trim().toUpperCase()||"DANIEL",date:S.date,wedding:true});
-function giftDetails(){ return `<h2>קיבלתם לוגו לחתונה, במתנה</h2><p class="lead">מזל טוב! חברת KETA מפנקת אתכם בלוגו משלכם. כותבים שמות, בוחרים עיצוב, וזה שלכם.</p>
-    <div id="gtry">${giftStage(giftTry(),"blue")}</div>
+// The opening shows that there is a choice: the big logo changes by itself, and a row under it shows more of the designs. A tap shows that one and stops the changing.
+const GTHUMB=[0,2,3], GALL=[6,0,2,3,4,1,5,7]; let gAt=0, gStop=false;
+const giftTry=i=>typeof LOGOS==="undefined"?"":LOGOS.svg(i??GALL[gAt],{a:S.bride.trim().toUpperCase()||"NOA",b:S.groom.trim().toUpperCase()||"DANIEL",date:S.date||"2027-06-10",wedding:true});
+function giftPaint(stageOnly){ const g=$("gtry"); if(!g) return; g.querySelector(".lg").innerHTML=giftTry(); g.querySelectorAll("[data-gd]").forEach(b=>{ const i=+b.dataset.gd; if(!stageOnly&&i>=0) b.innerHTML=giftTry(i); b.classList.toggle("on",i===GALL[gAt]||(i<0&&!GTHUMB.includes(GALL[gAt])&&gAt>0)); }); }
+if(GIFT&&!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(()=>{ const g=$("gtry"); if(gStop||!g||document.hidden) return; const l=g.querySelector(".lg"); l.classList.add("out"); setTimeout(()=>{ gAt=(gAt+1)%GALL.length; giftPaint(true); l.classList.remove("out"); },350); },2600);
+const giftRow=()=>`<div class="gpick"><b>${GALL.length} עיצובים לבחירה</b><span>כותבים שמות, ובמסך הבא בוחרים</span></div><div class="gths">${GTHUMB.map(i=>`<button type="button" data-gd="${i}" aria-label="הצגת עיצוב ${i+1}">${giftTry(i)}</button>`).join("")}<button type="button" data-gd="-1" aria-label="הצגת עיצוב נוסף">עוד ${GALL.length-GTHUMB.length}</button></div>`;
+function giftDetails(){ return `<h2>קיבלתם לוגו לחתונה, במתנה</h2><p class="lead">מזל טוב! חברת KETA מפנקת אתכם בלוגו עם השמות שלכם.</p>
+    <div id="gtry">${giftRow()}${giftStage(giftTry(),"blue")}</div>
     <ul class="gets"><li><b>סרטון לוגו</b><span>זז על מסכי האולם</span></li><li><b>לוגו לבן</b><span>על רקע שקוף</span></li><li><b>לוגו שחור</b><span>להזמנות ולשלטים</span></li></ul>
     <div class="group grid2">
      <label class="f"><span>שם הכלה, באנגלית</span><input class="ltr up" type="text" id="bride" value="${esc(S.bride)}" placeholder="NOA" autocomplete="off"></label>
@@ -492,7 +497,7 @@ $("main").addEventListener("click",e=>{
 });
 const FIELDS={orderNotes:v=>S.notes=v,bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,afterDj:v=>S.after.dj=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,afterDjOther:v=>S.after.djOther=v};
 $("main").addEventListener("input",e=>{ const t=e.target;
-  if(isName(t)){ setName(t.id,t.value); openList(t.id); } else if(FIELDS[t.id]) FIELDS[t.id](t.value); if(GIFT&&$("gtry")&&/^(bride|groom|date)$/.test(t.id)) $("gtry").querySelector(".lg").innerHTML=giftTry(); });
+  if(isName(t)){ setName(t.id,t.value); openList(t.id); } else if(FIELDS[t.id]) FIELDS[t.id](t.value); if(GIFT&&$("gtry")&&/^(bride|groom|date)$/.test(t.id)) giftPaint(); });
 $("main").addEventListener("change",e=>{ const t=e.target;
   if(t.id==="ok1"||t.id==="ok2"){ S[t.id]=t.checked; render(); } else if(t.id==="boothLead"){ S.boothLead=t.checked; } else if(t.id==="gmail"){ G.mail=t.checked; } });
 $("rail").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&!S.sent&&!sending){ editing=false; S.step=+b.dataset.go; err=""; render(); } });
@@ -535,6 +540,7 @@ SD.wire();
 if(GIFT){ BGS.white.unshift(BGS.white.splice(1,1)[0]); S.logoBg="blue";   // here the blue stars come first (Avi)
   document.querySelector(".foot p").textContent="הפרטים שלכם משמשים אותנו רק כדי להכין ולשלוח לכם את הלוגו."; S.phone=""; }
 // Pressing the WhatsApp button also marks the couple as interested on KETA's side; nothing waits for it.
+$("main").addEventListener("click",e=>{ const b=e.target.closest("[data-gd]"); if(!b) return; const i=+b.dataset.gd; gStop=true; if(i>=0) gAt=GALL.indexOf(i); else do gAt=(gAt+1)%GALL.length; while(GTHUMB.includes(GALL[gAt])); giftPaint(true); });
 $("main").addEventListener("click",e=>{ if(e.target.closest("[data-gwa]")&&ORDER_ENDPOINT) fetch(ORDER_ENDPOINT,{method:"POST",keepalive:true,body:JSON.stringify({giftWant:{id:G.id,want:[...G.want].map(i=>CH[i].name)}})}).catch(()=>{}); });
 function start(d){ if(d&&d.type){ S=Object.assign(S,d); S.std={...SD.EMPTY,...S.std}; } render(); }
 window.claude?.hot?.snapshot?.(()=>S);
