@@ -266,7 +266,7 @@ function steps(){
 }
 
 // The drawings are in logos.js, shared with the logo video. It loads beside the page; if it is late, the screen is drawn again when it arrives.
-// Logo 14 comes with its own cream background, so the stars are not offered for it.
+// Logo 14 comes with its own cream background, so it is shown only with the light ones and no background is offered for it.
 // The couple first picks white on dark or black on light, and then sees only the backgrounds that suit it.
 const BGS={white:[["blue","כוכבים כחול"],["black","כוכבים שחור"],["goldleaves","עלים ופרחי זהב"]],black:[["butterflies","פרחים ופרפרים"],["marble","שיש ורוד וזהב"],["beige","בז' נקי"]]};
 const ownBg=i=>i===13,bgKey=()=>ownBg(S.logo)?"mosaic":S.logoBg,bgName=()=>ownBg(S.logo)?"פסיפס פרחים":BGS[S.logoTone].find(x=>x[0]===S.logoBg)[1],inBlack=i=>S.logoTone==="black"&&!ownBg(i);
@@ -340,7 +340,7 @@ function render(){ helpPin="";
   } else if(key==="logo"){
     h=`<h2>הלוגו שלכם, כבר מוכן</h2><p class="lead">KETA כבר בנתה אותו מהשמות שכתבתם. בחרו את הסגנון שהכי אתם ותראו אותו על המסך.</p>
     <div class="tones" role="group" aria-label="צבע הלוגו">${[["white","לוגו לבן","על רקע כהה"],["black","לוגו שחור","על רקע בהיר"]].map(([k,n,x])=>`<button class="tone ${k} ${S.logoTone===k?"on":""}" data-logotone="${k}" aria-pressed="${S.logoTone===k}"><b>${n}</b><span>${x}</span></button>`).join("")}</div>
-    <div class="logos">${[0,1,2,3,4,5,6,7,13].map(i=>`<button class="logo ${ownBg(i)?"own ":inBlack(i)?"light ":""}${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
+    <div class="logos">${[0,1,2,3,4,5,6,7,13].filter(i=>S.logoTone==="black"||!ownBg(i)).map(i=>`<button class="logo ${ownBg(i)?"own ":inBlack(i)?"light ":""}${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
     ${S.logo!=null?`${ownBg(S.logo)?`<p class="hint">הלוגו הזה מגיע עם רקע פרחים משלו.</p>`:`<div class="group"><h3>ועל איזה רקע?</h3><div class="bgs">${BGS[S.logoTone].map(([k,n])=>`<button class="bgb ${S.logoBg===k?"on":""}" data-logobg="${k}" aria-pressed="${S.logoBg===k}"><img src="bg_${k}.jpg" alt=""><span>${n}</span></button>`).join("")}</div></div>`}
     <div class="stage ${ownBg(S.logo)||S.logoTone==="black"?"lt":""}"><img src="bg_${bgKey()}.jpg" alt="" style="filter:none;transform:none"><div class="thirds"></div><div class="lg ${ownBg(S.logo)?"own":""}">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
   } else {
@@ -437,7 +437,7 @@ $("main").addEventListener("click",e=>{
   else if(d.lang){ if(S.lang!==d.lang){ S.lang=d.lang; S.bride=S.groom=S.single=""; } }
   else if(d.hall){ S.hallSize=d.hall; } else if(d.type){ S.type=d.type; } else if(d.pack){ S.pack[d.pack]=!S.pack[d.pack]; } else if(d.extra){ S.extra[d.extra]=!S.extra[d.extra]; }
   else if(d.count){ S.artistCount=+d.count; } else if(d.logo!=null){ S.logo=+d.logo; }
-  else if(b.dataset.logobg){ S.logoBg=b.dataset.logobg; } else if(b.dataset.logotone){ if(S.logoTone!==b.dataset.logotone){ S.logoTone=b.dataset.logotone; S.logoBg=BGS[S.logoTone][0][0]; } } else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
+  else if(b.dataset.logobg){ S.logoBg=b.dataset.logobg; } else if(b.dataset.logotone){ if(S.logoTone!==b.dataset.logotone){ S.logoTone=b.dataset.logotone; S.logoBg=BGS[S.logoTone][0][0]; if(S.logoTone==="white"&&S.logo!=null&&ownBg(S.logo)) S.logo=null; } } else if(b.id==="restart"){ S.sent=false; S.step=0; S.ok1=S.ok2=false; } else return;
   err=""; render();
 });
 const FIELDS={bride:v=>S.bride=v,groom:v=>S.groom=v,single:v=>S.single=v,date:v=>S.date=v,hall:v=>S.hall=v,phone:v=>S.phone=v,afterName:v=>S.after.name=v,afterDj:v=>S.after.dj=v,heName:v=>S.heName=v,srcName:v=>S.srcName=v,afterDjOther:v=>S.after.djOther=v};
