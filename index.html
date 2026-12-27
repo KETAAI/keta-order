@@ -333,7 +333,7 @@ function render(){ helpPin="";
       <div class="group">${pickedHTML(a.ch)}${cardsHTML("artist"+i,a.ch)}</div></div>`).join("");
   } else if(key==="logo"){
     h=`<h2>הלוגו שלכם, כבר מוכן</h2><p class="lead">KETA כבר בנתה אותו מהשמות שכתבתם. בחרו את הסגנון שהכי אתם ותראו אותו על המסך.</p>
-    <div class="logos">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<button class="logo ${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
+    <div class="logos">${[0,1,2,3,4,5,6,7,9].map(i=>`<button class="logo ${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
     ${S.logo!=null?`<div class="group"><h3>ועל איזה רקע?</h3><div class="chips"><button class="chip ${S.logoBg==="blue"?"on":""}" data-logobg="blue">כוכבים כחול</button><button class="chip ${S.logoBg==="black"?"on":""}" data-logobg="black">כוכבים שחור</button></div></div>
     <div class="stage"><img src="bg_${S.logoBg}.jpg" alt="" style="filter:none;transform:none"><div class="thirds"></div><div class="lg">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
   } else {
