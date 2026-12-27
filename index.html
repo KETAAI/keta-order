@@ -12,7 +12,7 @@
 <meta property="og:title" content="KETA · בחירת פתיחים"><meta property="og:description" content="בוחרים את הדמויות, השמות והלוגו לפתיחים של האירוע שלכם. כמה דקות, והכול אצלנו.">
 <meta property="og:url" content="https://ketaai.github.io/keta-order/"><meta property="og:image" content="https://ketaai.github.io/keta-order/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ketaai.github.io/keta-order/"><link rel="icon" href="icon.png">
-<script defer src="logos.js?v=17" onload="document.querySelector('.logos,.lgth')&&render()"></script><link rel="preload" as="style" href="fonts/fonts.css?v=17"><link rel="stylesheet" href="fonts/fonts.css?v=17">
+<script defer src="logos.js?v=18" onload="document.querySelector('.logos,.lgth')&&render()"></script><link rel="preload" as="style" href="fonts/fonts.css?v=18"><link rel="stylesheet" href="fonts/fonts.css?v=18">
 <style>
 /* layout: one centred column wizard, sticky step rail on top, sticky action bar at the bottom */
 :root{
@@ -89,7 +89,7 @@ input::placeholder{color:#ffffff;opacity:.2;font-weight:400}
 .logo svg,.stage svg{width:100%;height:100%;display:block}
 .stage{position:relative;border-radius:0;overflow:hidden;aspect-ratio:16/9;background:#000;margin-top:16px}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.45);transform:scale(1.2)}
-.stage .lg{position:absolute;inset:15% 25% 21%}.stage .lg.own{inset:13% 25% 19%}.logo.cream{background:#fbf7f0}.stage.lt .thirds{filter:invert(1)}.logo.own{background:#efe7da url(bg_mosaic.jpg) center/cover}
+.stage .lg{position:absolute;inset:15% 25% 21%}.stage .lg.own{inset:13% 25% 19%}.stage.lt .thirds{filter:invert(1)}.logo.own{background:#efe7da url(bg_mosaic.jpg) center/cover}
 .stage .thirds{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,#fff3 33.2%,#fff3 33.4%,transparent 33.4%,transparent 66.6%,#fff3 66.6%,#fff3 66.8%,transparent 66.8%)}
 table.sum{width:100%;border-collapse:collapse}
 table.sum td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -264,9 +264,9 @@ function steps(){
 }
 
 // The drawings are in logos.js, shared with the logo video. It loads beside the page; if it is late, the screen is drawn again when it arrives.
-// Two logos come with their own cream background, so the stars are not offered for them. The first half-moon can also be in colour, on plain cream.
-const ownBg=i=>i===12||i===13,bgKey=()=>ownBg(S.logo)?"mosaic":S.logoBg==="cream"&&S.logo!==14?"blue":S.logoBg,inColor=i=>i===14&&S.logo===14&&S.logoBg==="cream";
-function logoSVG(i){ return typeof LOGOS==="undefined"?"":LOGOS.svg(i,{a:A(),b:couple()?B():"",date:S.date,wedding:S.type==="חתונה",light:inColor(i)}); }
+// Logo 14 comes with its own cream background, so the stars are not offered for it.
+const ownBg=i=>i===13,bgKey=()=>ownBg(S.logo)?"mosaic":S.logoBg;
+function logoSVG(i){ return typeof LOGOS==="undefined"?"":LOGOS.svg(i,{a:A(),b:couple()?B():"",date:S.date,wedding:S.type==="חתונה"}); }
 
 function boothPic(b,i){ return `<figure><button data-booth="${i}" aria-label="הגדלת התמונה: עמדת ${b[1]}"><img src="img/b_${b[0]}.jpg" alt="עמדת ${b[1]}" loading="lazy"></button><figcaption><b>${b[1]}</b><i>${b[2]}</i></figcaption></figure>`; }
 let boothOpen=false;
@@ -335,8 +335,8 @@ function render(){ helpPin="";
       <div class="group">${pickedHTML(a.ch)}${cardsHTML("artist"+i,a.ch)}</div></div>`).join("");
   } else if(key==="logo"){
     h=`<h2>הלוגו שלכם, כבר מוכן</h2><p class="lead">KETA כבר בנתה אותו מהשמות שכתבתם. בחרו את הסגנון שהכי אתם ותראו אותו על המסך.</p>
-    <div class="logos">${[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15].map(i=>`<button class="logo ${ownBg(i)?"own ":inColor(i)?"cream ":""}${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
-    ${S.logo!=null?`${ownBg(S.logo)?`<p class="hint">הלוגו הזה מגיע עם רקע פרחים משלו.</p>`:`<div class="group"><h3>ועל איזה רקע?</h3><div class="chips"><button class="chip ${bgKey()==="blue"?"on":""}" data-logobg="blue">כוכבים כחול</button><button class="chip ${S.logoBg==="black"?"on":""}" data-logobg="black">כוכבים שחור</button>${S.logo===14?`<button class="chip ${S.logoBg==="cream"?"on":""}" data-logobg="cream">קרם, לוגו בצבע</button>`:""}</div></div>`}
+    <div class="logos">${[0,1,2,3,4,5,6,7,13].map(i=>`<button class="logo ${ownBg(i)?"own ":""}${S.logo===i?"on":""}" data-logo="${i}" aria-pressed="${S.logo===i}">${logoSVG(i)}</button>`).join("")}</div>
+    ${S.logo!=null?`${ownBg(S.logo)?`<p class="hint">הלוגו הזה מגיע עם רקע פרחים משלו.</p>`:`<div class="group"><h3>ועל איזה רקע?</h3><div class="chips"><button class="chip ${bgKey()==="blue"?"on":""}" data-logobg="blue">כוכבים כחול</button><button class="chip ${S.logoBg==="black"?"on":""}" data-logobg="black">כוכבים שחור</button></div></div>`}
     <div class="stage ${bgKey()==="blue"||bgKey()==="black"?"":"lt"}"><img src="bg_${bgKey()}.jpg" alt="" style="filter:none;transform:none"><div class="thirds"></div><div class="lg ${ownBg(S.logo)?"own":""}">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
   } else {
     const rows=[["סוג האירוע",S.type,"details"],["שמות",`<span dir="ltr">${esc(fullName())}</span>`,"details"],["תאריך",S.date.split("-").reverse().join("/"),"details"],["אולם",esc(hallFull()),"details"],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`,"details"],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):""),"details"]];
@@ -449,7 +449,7 @@ function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null
     entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
     after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj.trim().toUpperCase()}:null,
     artists:has("artist")?S.artists.slice(0,S.artistCount).map(a=>({ch:nm(a.ch), name:a.name.trim()})):[],
-    logo:has("logo")?(S.logo+1)+" · רקע "+({blue:"כוכבים כחול",black:"כוכבים שחור",mosaic:"פסיפס פרחים",cream:"קרם, לוגו בצבע"})[bgKey()]:null, std:isStd()?SD.payload():null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
+    logo:has("logo")?(S.logo+1)+" · רקע "+({blue:"כוכבים כחול",black:"כוכבים שחור",mosaic:"פסיפס פרחים"})[bgKey()]:null, std:isStd()?SD.payload():null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
 const sendTell=(i,n)=>{ const e=$("sdUp"); if(e) e.textContent=`מעלים את התמונות: ${i} מתוך ${n}`; };
 async function sendOrder(){ if(!ORDER_ENDPOINT){ if(isStd()) await SD.pretend(sendTell); return true; }
   try{ if(isStd()) await SD.upload(ORDER_ENDPOINT,sendTell); const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
