@@ -126,7 +126,7 @@ table.sum td:first-child{color:var(--muted);width:38%}
 .rail[hidden]{display:none}.gst{border-radius:8px;box-shadow:0 18px 50px #0009}.gets{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gets li{border-top:2px solid var(--accent);padding:10px 2px 0}.gets b,.gets span{display:block;line-height:1.3}.gets b{font-size:18px}.gets span{font-size:15px;color:var(--muted)}
 .confirm.soft{font-weight:500}.confirm.soft small{display:block;color:var(--muted);font-size:15px}
 .gup{margin:64px 0 40px}.gup h2{margin-bottom:10px}.gvids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.gvid{position:relative;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000}.gvid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.gvid i{position:absolute;bottom:10px;inset-inline-end:10px;width:38px;height:38px;z-index:1;border-radius:50%;background:#fffffff0;color:#000;display:grid;place-items:center;font-style:normal;font-size:14px;padding-inline-start:2px}.gvid b{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 8px;text-align:right;background:linear-gradient(transparent,#000d);font-family:var(--display);font-size:18px}.gvid.on{border-color:var(--accent)}.gvid em{position:absolute;top:8px;inset-inline-start:8px;background:var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;font-size:14px;padding:2px 10px;border-radius:99px}
-.gwa{display:block;margin-top:18px;background:#1fa855;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:16px;border-radius:8px}@media (min-width:700px){.gvids{grid-template-columns:repeat(3,1fr)}}@media (max-width:699px){.gvid:first-child,.gvid:nth-child(4){grid-column:1/-1}.gvid:first-child i,.gvid:nth-child(4) i{width:54px;height:54px;font-size:20px}}
+.gwa{display:block;margin-top:18px;background:#1fa855;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:16px;border-radius:8px}@media (min-width:700px){.gvids{grid-template-columns:repeat(3,1fr)}}@media (max-width:699px){.gvids{grid-template-columns:1fr}.gvid i{width:54px;height:54px;font-size:20px}.gvid b{font-size:22px}}
 .confirm{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:0;padding:14px;margin-top:12px;font-weight:600}
 .confirm input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
 .warn{border-color:#8a4a2c;background:#1f100acc}
@@ -251,19 +251,19 @@ const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Sav
 let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hallSize:"",phone:"",pack:{},extra:{},
   std:{...SD.EMPTY},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
   artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
-  logo:null,logoTone:"white",logoBg:"blue",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
+  logo:null,logoTone:"white",logoBg:"black",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 /* ---------- the gift page (gift.html, built from this file by make_gift.py): couples get a logo for free, then see what else there is ---------- */
 const GIFT=/\/gift(\.html)?$/.test(location.pathname);
 const PARTNERS={};   // ?p=<key> says who gave the gift. Only names written here are ever shown.
 const giver=()=>{ const k=new URLSearchParams(location.search).get("p")||""; return Object.hasOwn(PARTNERS,k)?{key:k,name:PARTNERS[k]}:{key:"",name:""}; };
 const KETA_WA="";    // WhatsApp of KETA for the openers; empty = the button is not shown
-const GSHOW=["SEYFAN","SOLINA","ANGEL","LORA","ASTRA","BECHY"];
+const GSHOW=["MELENA","אדם וחוה","ברסלב"];   // chosen by Avi
 const G={id:[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join(""),mail:false,want:new Set()};
 const giftWho=()=>{ const n=giver().name; return n?`KETA ו${/^[A-Za-z0-9]/.test(n)?"-":""}${esc(n)}`:"KETA"; };
 const giftStage=(svg,bg,cls)=>`<div class="stage gst ${cls||""}"><img src="bg_${bg}.jpg" alt="" style="filter:none;transform:none"><div class="lg ${cls==="own"?"own":""}">${svg}</div></div>`;
 const giftTry=()=>typeof LOGOS==="undefined"?"":LOGOS.svg(6,{a:S.bride.trim().toUpperCase()||"NOA",b:S.groom.trim().toUpperCase()||"DANIEL",date:S.date,wedding:true});
 function giftDetails(){ return `<h2>קיבלתם לוגו לחתונה, במתנה</h2><p class="lead">מזל טוב! ${giftWho()} ${giver().name?"מפנקים":"מפנקת"} אתכם בלוגו משלכם. כותבים שמות, בוחרים עיצוב, וזה שלכם.</p>
-    <div id="gtry">${giftStage(giftTry(),"goldleaves")}</div>
+    <div id="gtry">${giftStage(giftTry(),"blue")}</div>
     <ul class="gets"><li><b>סרטון לוגו</b><span>זז על מסכי האולם</span></li><li><b>לוגו לבן</b><span>על רקע שקוף</span></li><li><b>לוגו שחור</b><span>להזמנות ולשלטים</span></li></ul>
     <div class="group grid2">
      <label class="f"><span>שם הכלה, באנגלית</span><input class="ltr up" type="text" id="bride" value="${esc(S.bride)}" placeholder="NOA" autocomplete="off"></label>
@@ -281,7 +281,7 @@ function giftTalk(){ if(!KETA_WA) return ""; const w=[...G.want].map(i=>CH[i].na
   return `<a class="gwa" data-gwa href="https://wa.me/${KETA_WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${w.length?"דברו איתנו על "+esc(w.join(", ")):"רוצים סרטון כזה עם השמות שלכם"}</a>`; }
 function giftSent(){ return `<div class="sent" role="status"><h2>תודה רבה, הלוגו בדרך אליכם!</h2><p class="lead" style="margin:0 auto">אנחנו מכינים את הסרטון והקבצים, ושולחים לוואטסאפ שהשארתם.</p></div>
     ${giftStage(logoSVG(S.logo),bgKey(),ownBg(S.logo)?"own":"")}
-    <section class="gup"><div class="eyebrow">◆ והערב רק מתחיל</div><h2>ומה אם מישהי תכריז על השמות שלכם?</h2>
+    <section class="gup"><div class="eyebrow">◆ והערב רק מתחיל</div><h2>ומה אם מישהו יכריז על השמות שלכם?</h2>
     <p class="lead">סרטון פתיחה שנבנה רק לכם: דמות שעולה על המסכים, אומרת את השמות שלכם בקול, ומכניסה אתכם לאולם. לחצו לצפייה.</p>
     <div class="gvids">${GSHOW.map(n=>CH.find(c=>c.name===n)).map(c=>`<button class="gvid ${G.want.has(c.id)?"on":""}" data-view="${c.id}" data-target="gift"><img src="yt/${demoOf(c,"gift")}.jpg" alt="" loading="lazy"><i aria-hidden="true">▶</i><b dir="auto">${esc(c.name)}</b>${G.want.has(c.id)?"<em>אהבנו</em>":""}</button>`).join("")}</div><div id="gtalk">${giftTalk()}</div></section>
     <aside class="offer"><div class="eyebrow">◆ ולאפטר</div><div class="otop"><div><h3>הרגע שכל הטלפונים עולים לאוויר</h3><p>עמדות אפטר שהופכות את הרחבה למועדון. סוגרים איתנו סרטון פתיחה? העמדה בהנחה.</p></div><div class="pct"><b>20%</b><span>הנחה על העמדה</span></div></div>
@@ -310,7 +310,7 @@ function steps(){
 // The drawings are in logos.js, shared with the logo video. It loads beside the page; if it is late, the screen is drawn again when it arrives.
 // Logo 14 comes with its own cream background, so it is shown only with the light ones and no background is offered for it.
 // The couple first picks white on dark or black on light, and then sees only the backgrounds that suit it.
-const BGS={white:[["blue","כוכבים כחול"],["black","כוכבים שחור"],["goldleaves","עלים ופרחי זהב"]],black:[["butterflies","פרחים ופרפרים"],["marble","שיש ורוד וזהב"],["beige","בז' נקי"]]};
+const BGS={white:[["black","כוכבים שחור"],["blue","כוכבים כחול"],["goldleaves","עלים ופרחי זהב"]],black:[["butterflies","פרחים ופרפרים"],["marble","שיש ורוד וזהב"],["beige","בז' נקי"]]};
 const ownBg=i=>i===13,bgKey=()=>ownBg(S.logo)?"mosaic":S.logoBg,bgName=()=>ownBg(S.logo)?"פסיפס פרחים":BGS[S.logoTone].find(x=>x[0]===S.logoBg)[1],inBlack=i=>S.logoTone==="black"&&!ownBg(i);
 function logoSVG(i){ return typeof LOGOS==="undefined"?"":LOGOS.svg(i,{a:A(),b:couple()?B():"",date:S.date,wedding:S.type==="חתונה",black:inBlack(i)}); }
 
@@ -533,7 +533,8 @@ $("main").addEventListener("keydown",e=>{ const p=e.target.closest(".pick"); if(
   else if(e.key==="ArrowDown"&&o.length){ e.preventDefault(); (o[i+1]||o[0]).focus(); } else if(e.key==="ArrowUp"&&i>=0){ e.preventDefault(); (o[i-1]||p.querySelector("input")).focus(); } });
 
 SD.wire();
-if(GIFT){ document.querySelector(".foot p").textContent="הפרטים שלכם משמשים אותנו רק כדי להכין ולשלוח לכם את הלוגו."; S.phone=""; }
+if(GIFT){ BGS.white.unshift(BGS.white.splice(1,1)[0]); S.logoBg="blue";   // here the blue stars come first (Avi)
+  document.querySelector(".foot p").textContent="הפרטים שלכם משמשים אותנו רק כדי להכין ולשלוח לכם את הלוגו."; S.phone=""; }
 // Pressing the WhatsApp button also marks the couple as interested on KETA's side; nothing waits for it.
 $("main").addEventListener("click",e=>{ if(e.target.closest("[data-gwa]")&&ORDER_ENDPOINT) fetch(ORDER_ENDPOINT,{method:"POST",keepalive:true,body:JSON.stringify({giftWant:{id:G.id,want:[...G.want].map(i=>CH[i].name)}})}).catch(()=>{}); });
 function start(d){ if(d&&d.type){ S=Object.assign(S,d); S.std={...SD.EMPTY,...S.std}; } render(); }
