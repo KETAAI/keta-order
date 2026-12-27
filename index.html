@@ -12,7 +12,7 @@
 <meta property="og:title" content="KETA · בחירת פתיחים"><meta property="og:description" content="בוחרים את הדמויות, השמות והלוגו לפתיחים של האירוע שלכם. כמה דקות, והכול אצלנו.">
 <meta property="og:url" content="https://ketaai.github.io/keta-order/"><meta property="og:image" content="https://ketaai.github.io/keta-order/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ketaai.github.io/keta-order/"><link rel="icon" href="icon.png">
-<link rel="preload" as="style" href="fonts/fonts.css"><link rel="stylesheet" href="fonts/fonts.css">
+<script defer src="logos.js" onload="document.querySelector('.logos,.lgth')&&render()"></script><link rel="preload" as="style" href="fonts/fonts.css"><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* layout: one centred column wizard, sticky step rail on top, sticky action bar at the bottom */
 :root{
@@ -263,41 +263,8 @@ function steps(){
   s.push(["summary","סיכום ואישור"]); return s;
 }
 
-/* ---------- live logo templates (rebuilt approximations) ---------- */
-function logoSVG(i){
-  const a=esc(A()), b=esc(B()), ia=a[0], ib=b[0], two=couple();
-  const d=S.date?S.date.split("-").reverse().join(" . "):"DD . MM . YYYY";
-  const names=two?`${a} &amp; ${b}`:a, W='fill="#fff"', L='stroke="#fff" fill="none"';
-  const mono=two?`${ia}<tspan dx="14" font-size="60" dy="-6">|</tspan><tspan dx="14" dy="6">${ib}</tspan>`:ia;
-  const T=[
-   `<defs><path id="c1" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/><path id="c2" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>
-    <text font-family="Cinzel" font-size="9" letter-spacing="3" ${W}><textPath href="#c1" startOffset="50%" text-anchor="middle">${names}</textPath></text>
-    <text font-family="Cinzel" font-size="8" letter-spacing="3" ${W}><textPath href="#c2" startOffset="50%" text-anchor="middle">${d}</textPath></text>
-    <text x="100" y="118" text-anchor="middle" font-family="Cormorant Garamond" font-size="56" ${W}>${mono}</text>`,
-   `<line x1="24" y1="78" x2="80" y2="78" ${L}/><line x1="120" y1="78" x2="176" y2="78" ${L}/><circle cx="95" cy="78" r="6" ${L}/><circle cx="105" cy="78" r="6" ${L}/>
-    <text x="100" y="108" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="15" letter-spacing="1.5" ${W} ${names.length>16?'textLength="150" lengthAdjust="spacingAndGlyphs"':""}>${names}</text>
-    <line x1="24" y1="126" x2="${S.type==="חתונה"?60:40}" y2="126" ${L}/><line x1="${S.type==="חתונה"?140:160}" y1="126" x2="176" y2="126" ${L}/>
-    <text x="100" y="130" text-anchor="middle" font-family="Cinzel" font-size="9" letter-spacing="4" ${W}>${S.type==="חתונה"?"WEDDING":"CELEBRATION"}</text>`,
-   `<path d="M52,44 h96 v62 q0,40 -48,58 q-48,-18 -48,-58 z" ${L} stroke-width="1.5"/><path d="M60,52 h80 v54 q0,33 -40,48 q-40,-15 -40,-48 z" ${L} stroke-width=".6"/>
-    <text x="100" y="86" text-anchor="middle" font-family="Cinzel" font-size="12" letter-spacing="2" ${W}>${a}</text>
-    ${two?`<text x="100" y="104" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" ${W}>&amp;</text><text x="100" y="122" text-anchor="middle" font-family="Cinzel" font-size="12" letter-spacing="2" ${W}>${b}</text>`:""}`,
-   `<text x="100" y="62" text-anchor="middle" font-family="Great Vibes" font-size="15" ${W}>${S.type==="חתונה"?"The Wedding":"The Celebration"}</text>
-    <text x="${two?88:100}" y="124" text-anchor="middle" font-family="Italiana" font-size="68" ${W}>${ia}</text>${two?`<text x="114" y="132" text-anchor="middle" font-family="Italiana" font-size="68" ${W} opacity=".85">${ib}</text>`:""}
-    <text x="100" y="158" text-anchor="middle" font-family="Cinzel" font-size="10" letter-spacing="3" ${W}>${names}</text>`,
-   `<rect x="62" y="30" width="76" height="104" rx="6" ${L}/><rect x="56" y="24" width="88" height="116" rx="10" ${L} stroke-width=".5" stroke-dasharray="2 3"/>
-    <text x="100" y="${two?78:98}" text-anchor="middle" font-family="Cormorant Garamond" font-size="44" ${W}>${ia}</text>${two?`<text x="100" y="120" text-anchor="middle" font-family="Cormorant Garamond" font-size="44" ${W}>${ib}</text>`:""}
-    <text x="100" y="164" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="12" letter-spacing="1" ${W}>${names}</text>`,
-   `<rect x="68" y="26" width="64" height="100" rx="32" ${L} stroke-width="1.4"/><rect x="74" y="32" width="52" height="88" rx="26" ${L} stroke-width=".5"/>
-    <text x="100" y="${two?70:90}" text-anchor="middle" font-family="Italiana" font-size="30" ${W}>${ia}</text>${two?`<line x1="88" y1="78" x2="112" y2="78" ${L} stroke-width=".7"/><text x="100" y="108" text-anchor="middle" font-family="Italiana" font-size="30" ${W}>${ib}</text>`:""}
-    <text x="100" y="158" text-anchor="middle" font-family="Italiana" font-size="15" ${W} ${names.length>14?'textLength="150" lengthAdjust="spacingAndGlyphs"':""}>${names}</text>`,
-   `<path d="M100,26 l52,18 v44 q0,34 -52,56 q-52,-22 -52,-56 v-44 z" ${L}/>
-    <text x="${two?90:100}" y="102" text-anchor="middle" font-family="Cormorant Garamond" font-size="54" ${W} opacity=".9">${ia}</text>${two?`<text x="112" y="116" text-anchor="middle" font-family="Cormorant Garamond" font-size="54" ${W}>${ib}</text>`:""}
-    <text x="100" y="170" text-anchor="middle" font-family="Cinzel" font-size="9" letter-spacing="4" ${W}>${names}</text>`,
-   `<ellipse cx="100" cy="84" rx="40" ry="56" ${L} stroke-width="1.3"/><ellipse cx="100" cy="84" rx="46" ry="62" ${L} stroke-width=".5" stroke-dasharray="1 4"/>
-    <text x="100" y="${two?78:98}" text-anchor="middle" font-family="Great Vibes" font-size="38" ${W}>${ia}</text>${two?`<text x="100" y="116" text-anchor="middle" font-family="Great Vibes" font-size="38" ${W}>${ib}</text>`:""}
-    <text x="100" y="170" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="11" letter-spacing="2" ${W}>${names}</text>`];
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="לוגו אפשרות ${i+1}">${T[i]}</svg>`;
-}
+// The drawings are in logos.js, shared with the logo video. It loads beside the page; if it is late, the screen is drawn again when it arrives.
+function logoSVG(i){ return typeof LOGOS==="undefined"?"":LOGOS.svg(i,{a:A(),b:couple()?B():"",date:S.date,wedding:S.type==="חתונה"}); }
 
 function boothPic(b,i){ return `<figure><button data-booth="${i}" aria-label="הגדלת התמונה: עמדת ${b[1]}"><img src="img/b_${b[0]}.jpg" alt="עמדת ${b[1]}" loading="lazy"></button><figcaption><b>${b[1]}</b><i>${b[2]}</i></figcaption></figure>`; }
 let boothOpen=false;
