@@ -208,7 +208,7 @@ table.sum.ed td{vertical-align:middle}table.sum.ed td:first-child{width:30%}tabl
     <div class="screen" id="vscreen"></div>
     <button dir="ltr" class="nav" id="vnext" aria-label="הבא">‹</button>
   </div>
-  <div class="bot"><button class="btn main" id="vpick">זו הדמות שלנו</button></div>
+  <div class="bot"><button class="btn main" id="vpick">זה הפתיח שבחרנו</button></div>
 </div>
 
 <dialog id="sdHelp" aria-labelledby="sdHelpT">
@@ -319,7 +319,7 @@ function cardsHTML(target,sel){
   return `<div class="cards">${L.map(c=>`<button class="card ${sel===c.id?"on":""}" data-view="${c.id}" data-target="${target}"><img src="${c.img}" alt="" loading="lazy">${demoOf(c,target)?`<i class="play" aria-hidden="true">▶ לצפייה</i>`:""}<span>${esc(c.name)}</span></button>`).join("")}</div>`;
 }
 function pickedHTML(id){ if(id==null) return `<p class="hint">לחצו על דמות כדי לראות אותה מקרוב ולצפות בסרטון הדוגמה שלה. מצאתם את האחת? בוחרים באותו מסך.</p>`;
-  const c=CH[id]; return `<div class="picked"><img src="${c.img}" alt=""><div><span class="hint">זו הדמות שבחרנו</span><br><b>${esc(c.name)}</b></div></div>`; }
+  const c=CH[id]; return `<div class="picked"><img src="${c.img}" alt=""><div><span class="hint">זה הפתיח שבחרנו</span><br><b>${esc(c.name)}</b></div></div>`; }
 function pickerHTML(id,val,ph,label,ltr){ return `<div class="pick"><label class="f" for="${id}">${label}</label><div class="pickrow"><input class="${ltr?"ltr up":""}" type="text" id="${id}" value="${esc(val)}" placeholder="${ph}" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="${id}List"><button data-list="${id}" aria-label="פתיחת הרשימה" tabindex="-1">▾</button></div>
   <div class="plist" id="${id}List" role="listbox" hidden></div><p class="hint">בוחרים מהרשימה, או מתחילים לכתוב. לא מצאתם? כתבו את השם המלא באנגלית.</p></div>`; }
 
