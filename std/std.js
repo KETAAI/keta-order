@@ -151,4 +151,4 @@ function wire(){const M=$("main");mkPick("img","image/*",true,add);mkPick("snd",
  M.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.sdck){D()[d.sdck]=t.checked;if(d.sdck==="okUse")keep()}});
  M.addEventListener("dragover",e=>{if(e.target.closest(".sd .add"))e.preventDefault()});M.addEventListener("drop",e=>{const a=e.target.closest(".sd .add");if(a){e.preventDefault();add(a.dataset.up,[...e.dataTransfer.files])}});
  $("sdHelpX").onclick=()=>$("sdHelp").close();$("sdHelp").addEventListener("click",e=>{if(e.target===$("sdHelp"))$("sdHelp").close()})}
-return {EMPTY:{film:"",glasses:"",dogName:"",heBride:"",heGroom:"",notes:"",vBride:false,vGroom:false,okUse:false,oid:""},steps,view,heNames,heFull,heErr,validate,rows,click,wire,warm,upload,pretend,payload,count}})();
+return {load,b64,EMPTY:{film:"",glasses:"",dogName:"",heBride:"",heGroom:"",notes:"",vBride:false,vGroom:false,okUse:false,oid:""},steps,view,heNames,heFull,heErr,validate,rows,click,wire,warm,upload,pretend,payload,count}})();
