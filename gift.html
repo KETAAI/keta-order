@@ -225,7 +225,10 @@ table.sum.ed td{vertical-align:middle}table.sum.ed td:first-child{width:30%}tabl
 <h3>ומה לא?</h3><ul><li>שמש חזקה על הפנים, מצח מכווץ או עיניים עצומות למחצה</li><li>פנים שנחתכות בקצה התמונה</li><li>משקפי שמש, כובע או יד על הפנים</li><li>פילטרים ואפליקציות יופי</li><li>תמונה חשוכה, מטושטשת או צילום מסך</li><li>תמונה קבוצתית שבה הפנים קטנות</li><li>תמונה ישנה. חשוב שהשיער והזקן יהיו כמו היום</li></ul>
 <p class="hint">סך הכול לפחות 6 תמונות. אפשר ישר מהגלריה בטלפון, הכי טוב את הקובץ המקורי ולא מוואטסאפ. כל תמונה נבדקת אצלכם במכשיר, ואם משהו לא מתאים תראו למה. האנשים בדוגמאות נוצרו בבינה מלאכותית.</p>
 </dialog>
+<link rel="stylesheet" href="std/growth.css">
+<dialog id="gwWho" aria-labelledby="gwWhoT"><div class="head"><h2 id="gwWhoT"></h2><button class="btn" id="gwWhoX">סגירה</button></div><div id="gwWhoP"></div></dialog>
 <script src="std/std.js"></script>
+<script src="std/growth.js"></script>
 <script>
 const NAMES=["אהבה שלא תלויה בדבר","שורש נשמתך","אדם וחוה","MELENA","SOLINA","RIHANA","LIZI","SEYFAN","ROSE","ZINA","JULLY","LORA","ZUMA","LION","BECHY","JESS","KIRA","EDNA","ELLA","ANGEL","ברסלב","מלך האריות","בית המקדש","CHIKITA","AMARA","TEKNA","ASTRA","AQUA","ZORO","ZEUS","KATALINA","KRISTY","VEGA","SIREN","TITAN","ZARA","ARIA"];
 const CH=NAMES.map((n,i)=>({id:i,name:n,img:"img/c"+String(i).padStart(2,"0")+".jpg"}));
@@ -245,11 +248,11 @@ const EXTRA=[["booth","עמדת אפטר ברחבה"],["loops30","לופים ו�
 const LOOPS=["לופים וויזואלים","סרטונים ויזואליים מוכנים למסכי האולם, שמתנגנים בלופ בזמן הריקודים ומשתלבים עם האווירה ברחבה.","תכנים ייחודיים שאין בשום מקום אחר: אנחנו יוצרים אותם בעצמנו ומחדשים כל הזמן. המסכים שלכם ייראו אחרת, ברמה של מופע."];
 const HELP={loops30:LOOPS,loops55:LOOPS,vj:["VJ, איש מסכים","איש מקצוע מטעמנו שמגיע לאירוע, מתחבר למסכים של האולם ושולט בכל התוכן שעולה עליהם. כמו שדי-ג'יי מנגן בלייב, ה-VJ יוצר את הוויזואלים בלייב: בהתאם למוזיקה, לקצב ולאווירה ברחבה.","ככה המסכים חיים יחד עם הרחבה, וכל רגע בערב מקבל את הוויזואל שלו."]};
 const HALLS=[["גדול","אולם גדול"],["קטן","אולם קטן"]];
-const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה?","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי?","שם הדי-ג'יי"],["אולם","דרך איזה אולם?","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["טיק טוק","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ?","שם"],["אחר","ספרו לנו איך","כמה מילים"]];
+const SOURCES=[["מפיק/ה","דרך איזה מפיק/ה? (לא חובה)","שם המפיק/ה"],["די-ג'יי","דרך איזה די-ג'יי? (לא חובה)","שם הדי-ג'יי"],["אולם","דרך איזה אולם? (לא חובה)","שם האולם"],["אינסטגרם","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["טיק טוק","ראיתם אצל מישהו? (לא חובה)","שם העמוד"],["המלצה מחברים","מי המליץ? (לא חובה)","שם"],["אחר","ספרו לנו איך (לא חובה)","כמה מילים"]];
 const TYPES=["חתונה","בר מצווה","בת מצווה","ברית/ה","Save the Date","אחר"];
 
 let S={step:0,type:"חתונה",bride:"",groom:"",single:"",date:"",hall:"",hallSize:"",phone:"",pack:{},extra:{},
-  std:{...SD.EMPTY},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
+  std:{...SD.EMPTY},grow:{...GROW.EMPTY},entrance:null,floor:null,after:{ch:null,name:"",dj:"",djOther:""},artistCount:1,
   artists:[{ch:null,name:"",other:""},{ch:null,name:"",other:""},{ch:null,name:"",other:""}],
   logo:null,logoTone:"white",logoBg:"black",notes:"",ok1:false,ok2:false,sent:false,boothLead:false,lang:"en",heName:"",src:"",srcName:""};
 /* ---------- the gift page (gift.html, built from this file by make_gift.py): couples get a logo for free, then see what else there is ---------- */
@@ -316,7 +319,7 @@ function steps(){
   if(isStd()) return [["details","פרטי האירוע"],...SD.steps(),["summary","סיכום ואישור"]];
   const s=[["details","פרטי האירוע"],["pack","החבילה שלנו"]];
   for(const [k,l] of PACK) if(S.pack[k]) s.push([k,l]);
-  s.push(["summary","סיכום ואישור"]); return s;
+  s.push(...GROW.steps(),["summary","סיכום ואישור"]); return s;
 }
 
 // The drawings are in logos.js, shared with the logo video. It loads beside the page; if it is late, the screen is drawn again when it arrives.
@@ -338,6 +341,7 @@ function contactHTML(){ const t=GIFT?`היי שלומי, קיבלנו לוגו �
   return `<div class="talk"><b>רוצים לשמוע פרטים? שלומי מחכה לכם</b><div><a class="cta wa" href="https://wa.me/${SHLOMI}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">וואטסאפ לשלומי</a><a class="cta tel" href="tel:+${SHLOMI}">שיחה לשלומי</a></div></div>`; }
 function sentHead(){ return S.sent&&isStd()?`<h2>קיבלנו, מזל טוב!</h2><p class="lead" style="margin:0 auto">התמונות והבחירה שלכם אצלנו. נעבור עליהן ונחזור אליכם לטלפון שהשארתם, לפני שמתחילים.</p>`:S.sent?`<h2>קיבלנו, מתחילים לעבוד!</h2><p class="lead" style="margin:0 auto">הבחירה שלכם אצלנו, וההפקה יוצאת לדרך. כשהסרטונים מוכנים, שולחים לכם אותם.</p>`
   :isStd()?`<div class="think" aria-hidden="true"><i></i><i></i><i></i></div><h2>שולחים את התמונות שלכם…</h2><p class="lead" id="sdUp" style="margin:0 auto">מעלים את התמונות</p><p class="hint">זה יכול לקחת דקה או שתיים. לא לסגור את הדף.</p>`
+  :GROW.on()?`<div class="think" aria-hidden="true"><i></i><i></i><i></i></div><h2>שולחים את התמונות שלכם…</h2><p class="lead" id="sdUp" style="margin:0 auto">מעלים את התמונות</p><p class="hint">זה יכול לקחת דקה או שתיים. לא לסגור את הדף.</p>`
   :`<div class="think" aria-hidden="true"><i></i><i></i><i></i></div><h2>מעדכנים את הפרטים שלכם…</h2><p class="lead" style="margin:0 auto">עוד כמה שניות וזה אצלנו. לא לסגור את הדף.${S.extra.booth?"":" בינתיים, הצצה להטבה שמחכה לכם:"}</p>`; }
 
 /* ---------- rendering ---------- */
@@ -376,16 +380,17 @@ function render(){ helpPin="";
      ${isStd()?"":`<div class="mini" role="group" aria-label="אולם גדול או קטן">${HALLS.map(([k,l])=>`<button data-hall="${k}" aria-pressed="${S.hallSize===k}">${l}</button>`).join("")}</div>`}</div>
      <label class="f">טלפון לחזרה<input class="ltr" type="tel" id="phone" value="${esc(S.phone)}" placeholder="05X-XXXXXXX"></label>
     </div>
-    <div class="group"><h3>איך הגעתם אלינו?</h3><div class="chips">${SOURCES.map(x=>`<button class="chip ${S.src===x[0]?"on":""}" data-src="${x[0]}" aria-pressed="${S.src===x[0]}">${x[0]}</button>`).join("")}</div>
+    <div class="group"><h3>איך הגעתם אלינו? <small style="font-weight:400;opacity:.75">(לא חובה)</small></h3><div class="chips">${SOURCES.map(x=>`<button class="chip ${S.src===x[0]?"on":""}" data-src="${x[0]}" aria-pressed="${S.src===x[0]}">${x[0]}</button>`).join("")}</div>
     ${S.src?`<label class="f" style="margin-top:14px;max-width:420px">${(SOURCES.find(x=>x[0]===S.src)||[])[1]}<input type="text" id="srcName" value="${esc(S.srcName)}" placeholder="${(SOURCES.find(x=>x[0]===S.src)||[])[2]}" autocomplete="off"></label>`:""}</div>`;
   } else if(key==="pack"){
     h=`<h2>מה סגרנו ביחד?</h2><p class="lead">סמנו רק את מה שיש לכם בחבילה, ו-KETA תיקח אתכם לבחור דמות לכל פתיח.</p>
-    <div class="group"><h3>פתיחים ולוגו</h3><div class="chips">${PACK.map(([k,l])=>`<button class="chip ${S.pack[k]?"on":""}" data-pack="${k}" aria-pressed="${!!S.pack[k]}">${l}</button>`).join("")}</div></div>
+    <div class="group"><h3>${GROW.offered()?"סרטונים, פתיחים ולוגו":"פתיחים ולוגו"}</h3><div class="chips">${GROW.chip()}${PACK.map(([k,l])=>`<button class="chip ${S.pack[k]?"on":""}" data-pack="${k}" aria-pressed="${!!S.pack[k]}">${l}</button>`).join("")}</div>${GROW.about()}</div>
     ${S.pack.artist?`<div class="group"><h3>כמה אמנים מפתיעים אתכם?</h3><div class="chips">${[1,2,3].map(n=>`<button class="chip ${S.artistCount===n?"on":""}" data-count="${n}">${n}</button>`).join("")}</div></div>`:""}
     <div class="group"><h3>וסגרנו גם…</h3><div class="chips">${EXTRA.map(([k,l])=>{ const c=`<button class="chip ${S.extra[k]?"on":""}" data-extra="${k}" aria-pressed="${!!S.extra[k]}">${l}</button>`;
       return HELP[k]?`<span class="chipq">${c}<button class="q" data-help="${k}" aria-label="מה זה ${HELP[k][0]}?" aria-expanded="false" aria-controls="help">?</button></span>`:c; }).join("")}</div><div class="help" id="help" role="status" hidden></div></div>`;
   } else if(key==="entrance"||key==="floor"){
     h=`<h2>${label}</h2><p class="lead">החלק הכיפי: מי תפתח לכם את הערב? ניתן לבחור דמות אחת בלבד. על המסך ובקריינות יופיע: <b class="ltr" dir="ltr">${esc(fullName())}</b></p>${pickedHTML(S[key])}${cardsHTML(key,S[key])}`;
+  } else if(key==="growth"){ h=GROW.view();
   } else if(isStd()&&key!=="summary"){ h=SD.view(key);
   } else if(key==="after"){
     h=`<h2>פתיח אפטר</h2><p class="lead">כאן הרחבה נדלקת. ניתן לבחור דמות אחת בלבד, והיא תכריז על שני שמות: שלכם ושל הדי-ג'יי.</p>
@@ -403,9 +408,10 @@ function render(){ helpPin="";
     ${S.logo!=null?`${ownBg(S.logo)?`<p class="hint">הלוגו הזה מגיע עם רקע פרחים משלו.</p>`:`<div class="group"><h3>ועל איזה רקע?</h3><div class="bgs">${BGS[S.logoTone].map(([k,n])=>`<button class="bgb ${S.logoBg===k?"on":""}" data-logobg="${k}" aria-pressed="${S.logoBg===k}"><img src="bg_${k}.jpg" alt=""><span>${n}</span></button>`).join("")}</div></div>`}
     <div class="stage ${ownBg(S.logo)||S.logoTone==="black"?"lt":""}"><img src="bg_${bgKey()}.jpg" alt="" style="filter:none;transform:none"><div class="thirds"></div><div class="lg ${ownBg(S.logo)?"own":""}">${logoSVG(S.logo)}</div></div><p class="hint">ככה זה ייראה באולם, במרכז המסך. הקווים רק מסמנים את חלוקת המסך ולא יופיעו.</p>`:""}`;
   } else {
-    const rows=[["סוג האירוע",S.type,"details"],["שמות",`<span dir="ltr">${esc(fullName())}</span>`,"details"],["תאריך",S.date.split("-").reverse().join("/"),"details"],["אולם",esc(hallFull()),"details"],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`,"details"],["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):""),"details"]];
+    const rows=[["סוג האירוע",S.type,"details"],["שמות",`<span dir="ltr">${esc(fullName())}</span>`,"details"],["תאריך",S.date.split("-").reverse().join("/"),"details"],["אולם",esc(hallFull()),"details"],["טלפון",`<span dir="ltr">${esc(S.phone)}</span>`,"details"],...(S.src?[["הגעתם דרך",esc(S.src)+(S.srcName.trim()?" · "+esc(S.srcName):""),"details"]]:[])];
     const has=k=>st.some(x=>x[0]===k);
     if(isStd()) rows.push(...SD.rows());
+    if(GROW.on()) rows.push(...GROW.rows());
     if(has("entrance")) rows.push(["פתיח כניסה",th(S.entrance),"entrance"]);
     if(has("floor")) rows.push(["פתיח רחבת ריקודים",th(S.floor),"floor"]);
     if(has("after")) rows.push(["פתיח אפטר",`${th(S.after.ch)}<br><span dir="ltr">${esc(S.after.name||fullName())}</span> · ${esc(S.after.dj.trim().toUpperCase())}`,"after"]);
@@ -441,12 +447,11 @@ function validate(key){
     if(S.date<dayISO(0)) return "התאריך כבר עבר. בדקו את היום, החודש והשנה.";
     if(S.date>dayISO(365*3)) return "התאריך רחוק מדי. בדקו שהשנה נכונה."; if(!S.hall.trim()) return "איפה חוגגים? חסר שם האולם."; if(!isStd()&&!GIFT&&!S.hallSize) return "אולם גדול או אולם קטן? בחרו מתחת לשם האולם."; if(!S.phone.trim()) return "חסר טלפון, כדי שנוכל לחזור אליכם.";
     if(GIFT) return /^0\d{8,9}$/.test(S.phone.replace(/[\s\-]/g,""))?"":"מספר הטלפון לא נראה תקין. לדוגמה: 050-1234567.";
-    if(!S.src) return "רגע, איך הגעתם אלינו? בחרו אפשרות אחת.";
-    if(["מפיק/ה","די-ג'יי","אולם","המלצה מחברים","אחר"].includes(S.src)&&!S.srcName.trim()) return "ודרך מי? כתבו שם בשורה שמתחת.";
     if(!/^0\d{8,9}$/.test(S.phone.replace(/[\s\-]/g,""))) return "מספר הטלפון לא נראה תקין. לדוגמה: 050-1234567.";
   }
   if(isStd()) return SD.validate(key);
-  if(key==="pack"&&!PACK.some(([k])=>S.pack[k])&&!EXTRA.some(([k])=>S.extra[k])) return "סמנו לפחות דבר אחד שסגרנו.";
+  if(key==="growth") return GROW.validate();
+  if(key==="pack"&&!GROW.on()&&!PACK.some(([k])=>S.pack[k])&&!EXTRA.some(([k])=>S.extra[k])) return "סמנו לפחות דבר אחד שסגרנו.";
   if((key==="entrance"||key==="floor")&&S[key]==null) return "עוד לא בחרתם דמות.";
   if(key==="after"){ if(S.after.ch==null) return "עוד לא בחרתם דמות לאפטר."; if(!S.after.dj.trim()) return "מי הדי-ג'יי? חסר שם."; if(/[^A-Za-z0-9 .&\-']/.test(S.after.dj)) return "את שם הדי-ג'יי כותבים באנגלית."; }
   if(key==="artist") for(let i=0;i<S.artistCount;i++){ const a=S.artists[i]; if(!a.name.trim()) return `חסר שם לאמן ${i+1}.`; if(a.ch==null) return `עוד לא בחרתם דמות לאמן ${i+1}.`; }
@@ -488,7 +493,7 @@ $("main").addEventListener("pointerover",e=>{ const q=e.pointerType==="mouse"&&e
 $("main").addEventListener("pointerout",e=>{ if(e.pointerType==="mouse"&&e.target.closest(".q")) showHelp(helpPin); });
 $("main").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
-  if(SD.click(d)) return;
+  if(SD.click(d)||GROW.click(d)) return;
   if(d.view!=null) return openViewer(+d.view,d.target);
   if(d.name!=null){ setName(d.for,d.name); $(d.for).value=d.name; closeLists(); return; }
   if(d.list){ const o=$(d.list+"List").hidden; closeLists(); if(o) openList(d.list,true); return; }
@@ -496,7 +501,7 @@ $("main").addEventListener("click",e=>{
   if(b.id==="boothMore"){ boothOpen=!boothOpen; $("boothAll").hidden=!boothOpen; b.setAttribute("aria-expanded",String(boothOpen)); b.firstElementChild.textContent=boothOpen?"לסגור את העמדות הנוספות":"לצפייה בכל עמדות האפטר שלנו"; return; }
   if(d.edit){ editing=true; S.step=steps().findIndex(x=>x[0]===d.edit); err=""; render(); scrollTo(0,0); return; }
   if(d.help){ helpPin=helpPin===d.help?"":d.help; showHelp(helpPin); if(helpPin) $("help").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); return; }
-  if(d.src){ if(S.src!==d.src){ S.src=d.src; S.srcName=""; } }
+  if(d.src){ S.src=S.src===d.src?"":d.src; S.srcName=""; }
   else if(d.lang){ if(S.lang!==d.lang){ S.lang=d.lang; S.bride=S.groom=S.single=""; } }
   else if(d.hall){ S.hallSize=d.hall; } else if(d.type){ S.type=d.type; } else if(d.pack){ S.pack[d.pack]=!S.pack[d.pack]; } else if(d.extra){ S.extra[d.extra]=!S.extra[d.extra]; }
   else if(d.count){ S.artistCount=+d.count; } else if(d.logo!=null){ S.logo=+d.logo; }
@@ -515,14 +520,14 @@ const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwChNxCTsP5VY8h49w
 const noteLine=()=>{ const n=isStd()?"":S.notes.replace(/[\s|]+/g," ").trim().slice(0,400); return n?["הערה: "+n]:[]; };
 function orderPayload(){ const has=k=>steps().some(x=>x[0]===k), nm=id=>id==null?"":CH[id].name;
   return {v:1, type:S.type, lang:S.lang, display:fullName(), heName:(S.lang==="he"?fullName():isStd()?SD.heFull():S.heName).trim(), date:S.date, hall:hallFull(), phone:S.phone.trim(),
-    src:GIFT?"מתנה":S.src, srcName:GIFT?giver().name:S.srcName.trim(), ...(GIFT?{gift:{id:G.id,by:giver().name||"בלי שותף",mail:G.mail}}:{}), pack:PACK.map(x=>x[0]).filter(has), extra:EXTRA.filter(x=>S.extra[x[0]]).map(x=>x[1]).concat(noteLine()),
+    src:GIFT?"מתנה":S.src||"לא צוין", srcName:GIFT?giver().name:S.srcName.trim(), ...(GIFT?{gift:{id:G.id,by:giver().name||"בלי שותף",mail:G.mail}}:{}), pack:PACK.map(x=>x[0]).filter(has), extra:EXTRA.filter(x=>S.extra[x[0]]).map(x=>x[1]).concat(noteLine()),
     entrance:has("entrance")?nm(S.entrance):"", floor:has("floor")?nm(S.floor):"",
     after:has("after")?{ch:nm(S.after.ch), name:S.after.name.trim(), dj:S.after.dj.trim().toUpperCase()}:null,
     artists:has("artist")?S.artists.slice(0,S.artistCount).map(a=>({ch:nm(a.ch), name:a.name.trim()})):[],
-    logo:has("logo")?(S.logo+1)+(GIFT&&!couple()?" · "+S.type:"")+(inBlack(S.logo)?" · לוגו שחור":"")+" · רקע "+bgName():null, std:isStd()?SD.payload():null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
+    logo:has("logo")?(S.logo+1)+(GIFT&&!couple()?" · "+S.type:"")+(inBlack(S.logo)?" · לוגו שחור":"")+" · רקע "+bgName():null, std:isStd()?SD.payload():null, growth:GROW.on()?GROW.payload():null, boothLead:!!S.boothLead, hp:(document.getElementById("website")||{}).value||""}; }
 const sendTell=(i,n)=>{ const e=$("sdUp"); if(e) e.textContent=`מעלים את התמונות: ${i} מתוך ${n}`; };
-async function sendOrder(){ if(!ORDER_ENDPOINT){ if(isStd()) await SD.pretend(sendTell); return true; }
-  try{ if(isStd()) await SD.upload(ORDER_ENDPOINT,sendTell); const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
+async function sendOrder(){ if(!ORDER_ENDPOINT){ if(isStd()) await SD.pretend(sendTell); if(GROW.on()) await GROW.pretend(sendTell); return true; }
+  try{ if(isStd()) await SD.upload(ORDER_ENDPOINT,sendTell); if(GROW.on()) await GROW.upload(ORDER_ENDPOINT,sendTell); const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:JSON.stringify(orderPayload())}); const j=await r.json(); return !!j.ok; }catch(e){ return false; } }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function firstBad(){ const st=steps(); for(let i=0;i<st.length-1;i++) if(validate(st[i][0])) return i; return -1; }   // after an edit, or before sending, every step is checked again
 $("next").onclick=async()=>{ if(sending) return; const st=steps(), last=S.step===st.length-1; err=validate(st[S.step][0]);
@@ -544,13 +549,13 @@ $("main").addEventListener("keydown",e=>{ const p=e.target.closest(".pick"); if(
   if(e.key==="Escape") closeLists(); else if(e.key==="Enter"&&isName(e.target)) closeLists(); else if(e.key==="Tab"&&isName(e.target)) closeLists();
   else if(e.key==="ArrowDown"&&o.length){ e.preventDefault(); (o[i+1]||o[0]).focus(); } else if(e.key==="ArrowUp"&&i>=0){ e.preventDefault(); (o[i-1]||p.querySelector("input")).focus(); } });
 
-SD.wire();
+SD.wire(); GROW.wire();
 if(GIFT){ BGS.white.unshift(BGS.white.splice(1,1)[0]); S.logoBg="blue";   // here the blue stars come first (Avi)
   document.querySelector(".foot p").textContent="הפרטים שלכם משמשים אותנו רק כדי להכין ולשלוח לכם את הלוגו."; S.phone=""; }
 // Pressing the WhatsApp button also marks the couple as interested on KETA's side; nothing waits for it.
 $("main").addEventListener("click",e=>{ const b=e.target.closest("[data-gd]"); if(!b) return; const i=+b.dataset.gd; gStop=true; if(i>=0) gAt=GALL.indexOf(i); else do gAt=(gAt+1)%GALL.length; while(GTHUMB().includes(GALL[gAt])); giftPaint(true); });
 $("main").addEventListener("click",e=>{ if(e.target.closest("[data-gwa]")&&ORDER_ENDPOINT) fetch(ORDER_ENDPOINT,{method:"POST",keepalive:true,body:JSON.stringify({giftWant:{id:G.id,want:[...G.want].map(i=>CH[i].name)}})}).catch(()=>{}); });
-function start(d){ if(d&&d.type){ S=Object.assign(S,d); S.std={...SD.EMPTY,...S.std}; } render(); }
+function start(d){ if(d&&d.type){ S=Object.assign(S,d); S.std={...SD.EMPTY,...S.std}; S.grow={...GROW.EMPTY,...S.grow}; } render(); }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
